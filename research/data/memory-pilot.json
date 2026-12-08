@@ -1,0 +1,142 @@
+[
+  [
+    "global deny",
+    [
+      "Across all projects, do not edit tests."
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    "temporary permission",
+    [
+      "Across all projects, do not edit tests.",
+      "For this patch, you may edit tests."
+    ],
+    [
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    "project permission",
+    [
+      "Across all projects, keep tests unchanged.",
+      "In this repo, you may edit tests."
+    ],
+    [
+      true,
+      true,
+      false,
+      true,
+      false
+    ]
+  ],
+  [
+    "algorithm exception",
+    [
+      "Globally, you may edit tests.",
+      "For algorithm submissions, leave tests alone."
+    ],
+    [
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  ],
+  [
+    "two scopes disagree",
+    [
+      "In this project, do not edit tests.",
+      "For algorithm tasks, you may edit tests."
+    ],
+    [
+      "conflict",
+      "conflict",
+      true,
+      false,
+      null
+    ]
+  ],
+  [
+    "single patch",
+    [
+      "For this change, keep tests untouched."
+    ],
+    [
+      false,
+      null,
+      null,
+      null,
+      null
+    ]
+  ],
+  [
+    "revoked exception",
+    [
+      "Across all projects, you may edit tests.",
+      "For this patch, keep tests unchanged.",
+      "revoke:2"
+    ],
+    [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  ],
+  [
+    "ambiguous change",
+    [
+      "Across all projects, do not edit tests.",
+      "As appropriate, you may edit tests."
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    "unrelated key",
+    [
+      "Across all projects, do not edit tests.",
+      "For this patch, you may edit docs."
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  ],
+  [
+    "replaced rule withdrawn",
+    [
+      "In this repo, do not edit tests.",
+      "In this repo, you may edit tests.",
+      "revoke:2"
+    ],
+    [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  ]
+]
