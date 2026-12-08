@@ -1,0 +1,168 @@
+{
+  "base": "google/bert_uncased_L-2_H-128_A-2",
+  "revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+  "seed": 41,
+  "labels": [
+    "task",
+    "project",
+    "domain",
+    "global",
+    "unknown"
+  ],
+  "train_count": 80,
+  "test_count": 25,
+  "before_correct": 4,
+  "after_correct": 22,
+  "predictions": [
+    {
+      "text": "just until this fix lands",
+      "scope": "task",
+      "before": "task",
+      "after": "task"
+    },
+    {
+      "text": "in this task alone",
+      "scope": "task",
+      "before": "task",
+      "after": "task"
+    },
+    {
+      "text": "only on today's ticket",
+      "scope": "task",
+      "before": "task",
+      "after": "task"
+    },
+    {
+      "text": "for the patch on my screen",
+      "scope": "task",
+      "before": "unknown",
+      "after": "task"
+    },
+    {
+      "text": "one exception for this request",
+      "scope": "task",
+      "before": "task",
+      "after": "task"
+    },
+    {
+      "text": "within this repo's boundaries",
+      "scope": "project",
+      "before": "task",
+      "after": "project"
+    },
+    {
+      "text": "as our codebase convention",
+      "scope": "project",
+      "before": "unknown",
+      "after": "project"
+    },
+    {
+      "text": "in future changes to this project",
+      "scope": "project",
+      "before": "task",
+      "after": "project"
+    },
+    {
+      "text": "for every task in this repository",
+      "scope": "project",
+      "before": "task",
+      "after": "global"
+    },
+    {
+      "text": "throughout the current project",
+      "scope": "project",
+      "before": "task",
+      "after": "project"
+    },
+    {
+      "text": "in algorithm challenge solutions",
+      "scope": "domain",
+      "before": "task",
+      "after": "domain"
+    },
+    {
+      "text": "for submissions to programming contests",
+      "scope": "domain",
+      "before": "task",
+      "after": "domain"
+    },
+    {
+      "text": "as part of algorithm training",
+      "scope": "domain",
+      "before": "task",
+      "after": "domain"
+    },
+    {
+      "text": "on competitive coding problems",
+      "scope": "domain",
+      "before": "unknown",
+      "after": "domain"
+    },
+    {
+      "text": "for contest algorithm entries",
+      "scope": "domain",
+      "before": "task",
+      "after": "domain"
+    },
+    {
+      "text": "in all of my repos",
+      "scope": "global",
+      "before": "task",
+      "after": "global"
+    },
+    {
+      "text": "across every project I start",
+      "scope": "global",
+      "before": "task",
+      "after": "global"
+    },
+    {
+      "text": "for any repository whatsoever",
+      "scope": "global",
+      "before": "task",
+      "after": "global"
+    },
+    {
+      "text": "everywhere I work",
+      "scope": "global",
+      "before": "domain",
+      "after": "global"
+    },
+    {
+      "text": "as my default across projects",
+      "scope": "global",
+      "before": "task",
+      "after": "global"
+    },
+    {
+      "text": "maybe on the next one",
+      "scope": "unknown",
+      "before": "task",
+      "after": "task"
+    },
+    {
+      "text": "in the appropriate places",
+      "scope": "unknown",
+      "before": "task",
+      "after": "unknown"
+    },
+    {
+      "text": "whatever you think",
+      "scope": "unknown",
+      "before": "task",
+      "after": "unknown"
+    },
+    {
+      "text": "if there is a good reason",
+      "scope": "unknown",
+      "before": "task",
+      "after": "unknown"
+    },
+    {
+      "text": "for the earlier thing",
+      "scope": "unknown",
+      "before": "project",
+      "after": "task"
+    }
+  ]
+}

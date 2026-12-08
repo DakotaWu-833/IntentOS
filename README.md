@@ -52,3 +52,7 @@ The reference compiler accepts a scope clause, comma, and one tests/docs instruc
 The replay dataset contains labeled context probes grouped by correction history. The baselines use the latest preference per key everywhere, or remember it only in the originating context. These are deterministic engineering baselines. No human study has been run.
 
 See [release notes](RELEASES.md) and [delivery plan](ROADMAP.md).
+
+## English intent training
+
+The optional LoRA adapter suggests the scope of unfamiliar English clauses. See the [model card and SDK example](research/MODEL_CARD.md) for installation, weights, evaluation and limitations.

@@ -44,8 +44,12 @@ def compile_intent(text: str, context: Context, provider: ScopeProvider) -> Inte
     verb = action["verb"]
     if (verb in {"leave", "keep"}) != bool(action["ending"]):
         return Intent(source=raw, question="Should the agent edit these files or preserve them?")
-    scope = provider.predict(clauses[0], context)
+    scope = ExplicitScope().predict(clauses[0], context)
     if scope == Scope.UNKNOWN:
+        proposal = provider.predict(clauses[0], context)
+        if proposal != Scope.UNKNOWN:
+            return Intent(source=raw, suggested_scope=proposal,
+                          question=f"Should this apply at {proposal.value} scope, or somewhere else?")
         return Intent(source=raw, question="Is this for one task, this project, a domain, or all projects?")
     # The domain cue can name a different domain than the current task.
     if scope == Scope.DOMAIN and (ExplicitScope().predict(clauses[0], context) != Scope.DOMAIN
