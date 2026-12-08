@@ -1,0 +1,45 @@
+{
+  "dev": {
+    "correct_total": {
+      "pair": [
+        8,
+        8
+      ],
+      "single": [
+        2,
+        2
+      ],
+      "clarify": [
+        6,
+        6
+      ]
+    },
+    "misses": [],
+    "partial": [],
+    "unexpected_write": [],
+    "leak": []
+  },
+  "test": {
+    "correct_total": {
+      "pair": [
+        7,
+        9
+      ],
+      "single": [
+        2,
+        2
+      ],
+      "clarify": [
+        5,
+        5
+      ]
+    },
+    "misses": [
+      "cpython-5",
+      "fedora-pytest-notebook-4"
+    ],
+    "partial": [],
+    "unexpected_write": [],
+    "leak": []
+  }
+}

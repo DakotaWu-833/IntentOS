@@ -14,4 +14,8 @@ jobs:
       - run: pytest -q
       - run: python research/replay.py > replay.json
       - run: python -c 'import json; r=json.load(open("replay.json")); assert r["correct"]["scope_aware"] == r["probes"]'
+      - name: Check whole-sentence decisions and scope boundaries
+        run: |
+          python research/compound_replay.py > /tmp/compound.json
+          diff -u research/results/compound-v0.4.json /tmp/compound.json
       - run: intentos demo

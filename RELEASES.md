@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.4.0 — Atomic English compound corrections
+
+The SDK and REST endpoint accept two explicit English test/documentation edit preferences with one shared scope. A successful pair creates two independently revocable rules in one revision. Unsupported or conflicting clauses return a clarification question before either rule is written.
+
+On 16 project-separated evaluation cases, whole-sentence correctness rose from 7/16 at v0.3.0 to 14/16. Explicit and indirect pairs together improved from 0/9 to 7/9. The two missed pairs used indirect permission language. Both prompted clarification. These figures come from a small, predominantly authored fixture set. The English model weights are unchanged.
+
 ## v0.3.0 — Scope clarification replies
 
 When a supported English instruction omits its scope, the SDK and REST API return the parsed action and ask where it applies. The host can send the original correction with a short scope reply. An explicit answer commits one rule and records both sentences. Ambiguous answers and model suggestions keep the revision unchanged. A stale revision still returns a conflict.

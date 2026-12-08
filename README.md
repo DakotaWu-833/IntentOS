@@ -47,7 +47,25 @@ The REST factory `intentos.api.create_app(memory, identify)` accepts the host's 
 
 ## Scope and evidence
 
-The reference compiler accepts an explicit scope and one tests/docs instruction, such as “In this repo, keep docs unchanged.” It can also ask for a missing scope. An ambiguous sentence returns a question and leaves the revision unchanged. Revocation targets an active rule ID and includes a request ID and expected revision. Reuse the same request ID when retrying a committed correction.
+The reference compiler accepts an explicit scope and one or two tests/docs edit preferences. It can also ask for a missing scope. An ambiguous sentence returns a question and leaves the revision unchanged. Revocation targets an active rule ID and includes a request ID and expected revision. Reuse the same request ID when retrying a committed correction.
+
+### Apply two preferences together
+
+```python
+text = "For this patch, leave the tests alone, but you can update the docs."
+revision = memory.contract(who, ctx).revision
+intent, committed = memory.correct(who, ctx, text, "feedback-184", revision)
+if committed is not None:
+    assert [(a.key, a.value) for a in intent.actions] == [
+        ("tests.edit", False), ("docs.edit", True)
+    ]
+    contract = memory.contract(who, ctx)
+    docs_rule_id = contract.rules["docs.edit"].id
+```
+
+The existing corrections endpoint accepts the same text. For a pair, the response contains two ordered entries in `intent.actions` and a shared `intent.scope`. The single-action `key` and `value` fields are null on the pair. In the contract each rule has its own key, value, and integer ID. Both retain the complete source sentence. Use a rule's ID to revoke it and the contract revision for optimistic locking. These numbers can differ.
+
+Use an explicit verb for each artifact and join the clauses with “and” or “but”. Both must share one scope. One event commits both preferences, and retrying that request returns the original revision. An unsupported clause, a conditional exception, or competing scopes prompts clarification before either preference takes effect.
 
 ### Answer a scope question
 
@@ -64,11 +82,11 @@ if prompt.accepts_scope_reply:
 
 The host keeps the original text, identity, context, request ID, and expected revision while the question is open. Pending turns live in the host. A REST client sends the same body to `POST /v1/corrections` with an added `scope_reply` field. The initial response includes `intent.accepts_scope_reply = true` and `revision = null`. A committed rule retains both `intent.source` and `intent.scope_reply`.
 
-Users can answer “this task”, “this project”, “this domain”, or “all projects”. “This domain” refers to the host's original context. If the model suggests a scope, the user can select any explicit scope. Compound or conditional instructions need a complete restatement. On a revision conflict, re-read the contract and review the pending correction before resubmitting it.
+Users can answer “this task”, “this project”, “this domain”, or “all projects”. “This domain” refers to the host's original context. If the model suggests a scope, the user can select any explicit scope. The same reply flow works when both recognized actions lack a shared scope. On a revision conflict, re-read the contract and review the pending correction before resubmitting it.
 
 The replay dataset contains labeled context probes grouped by correction history. The baselines use the latest preference per key everywhere, or remember it only in the originating context. These are deterministic engineering baselines. No human study has been run.
 
-See [release notes](RELEASES.md) and [delivery plan](ROADMAP.md).
+See the [compound correction evaluation](research/COMPOUND_EVAL.md), [release notes](RELEASES.md), and [delivery plan](ROADMAP.md).
 
 ## English intent training
 
