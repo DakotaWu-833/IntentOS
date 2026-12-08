@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.3.0 — Scope clarification replies
+
+When a supported English instruction omits its scope, the SDK and REST API return the parsed action and ask where it applies. The host can send the original correction with a short scope reply. An explicit answer commits one rule and records both sentences. Ambiguous answers and model suggestions keep the revision unchanged. A stale revision still returns a conflict.
+
+Existing single-turn rules retain their stored and wire formats. The same v0.2 English adapter can suggest a scope for an unfamiliar reply. This release adds no new training data or weights.
+
 ## v0.2.0 — English intent training pilot
 
 Adds a trained LoRA adapter, an optional SDK provider, training and evaluation data, a reproducible training entry point and per-example results. Model-only scope guesses generate clarification without mutating memory. The adapter classified 22/25 held-out authored clauses correctly. See the model card for the three mistakes and benchmark limitations.

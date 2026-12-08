@@ -33,27 +33,58 @@ ACTION = re.compile(
 )
 
 
-def compile_intent(text: str, context: Context, provider: ScopeProvider) -> Intent:
+SCOPE_QUESTION = "Should this apply to this task, this project, this domain, or all projects?"
+REPLY_SCOPES = {scope.value: scope for scope in Scope if scope != Scope.UNKNOWN}
+REPLY_SCOPES.update(dict.fromkeys(("this domain", "for this domain", "in this domain"), Scope.DOMAIN))
+
+
+def _reply_cue(reply: str) -> str:
+    cue = reply.lower().rstrip(".!").strip()
+    qualified = re.fullmatch(r"(?:just |only )?(this (?:task|patch|change|repo|repository|project|domain))(?: only)?", cue)
+    return qualified[1] if qualified else cue
+
+
+def compile_intent(text: str, context: Context, provider: ScopeProvider,
+                   *, scope_reply: str | None = None) -> Intent:
     raw = text.strip()
     if not 0 < len(raw) <= 4096:
         raise ValueError("Feedback must contain 1 to 4096 characters.")
-    clauses = [part.strip(" .!?") for part in raw.lower().replace("’", "'").split(",")]
+    reply = scope_reply.strip() if scope_reply is not None else None
+    if reply is not None and not 0 < len(reply) <= 256:
+        raise ValueError("A scope reply must contain 1 to 256 characters.")
+    parts = raw.lower().replace("’", "'").split(",")
+    # Preserve the v0.2 scoped grammar when replaying a one-turn correction.
+    punctuation = " .!?" if len(parts) == 2 else " .!"
+    clauses = [part.strip(punctuation) for part in parts]
     action = ACTION.fullmatch(clauses[-1])
-    if not action or len(clauses) != 2:
+    if not action or len(clauses) > 2:
         return Intent(source=raw, question="Which files may change, and where should this apply?")
     verb = action["verb"]
     if (verb in {"leave", "keep"}) != bool(action["ending"]):
         return Intent(source=raw, question="Should the agent edit these files or preserve them?")
-    scope = ExplicitScope().predict(clauses[0], context)
+    bare_action = len(clauses) == 1
+    if reply is not None and not bare_action:
+        return Intent(source=raw, question="Please restate the complete correction with its intended scope.")
+    fields = dict(source=raw, key="tests.edit" if action["object"].startswith("test") else "docs.edit",
+                  value=verb.startswith(("allow", "you ")), scope_reply=reply)
+    if bare_action and reply is None:
+        return Intent(**fields, accepts_scope_reply=True, question=SCOPE_QUESTION)
+
+    cue = _reply_cue(reply) if reply is not None else clauses[0]
+    scope = ExplicitScope().predict(cue, context)
+    pending_fields = fields if bare_action else {"source": raw}
+    if scope == Scope.DOMAIN and context.domain != "algorithms":
+        return Intent(**pending_fields, accepts_scope_reply=bare_action,
+                      question="Which task domain does this preference refer to?")
+    if bare_action and scope == Scope.UNKNOWN:
+        scope = REPLY_SCOPES.get(cue, Scope.UNKNOWN)
     if scope == Scope.UNKNOWN:
-        proposal = provider.predict(clauses[0], context)
+        proposal = provider.predict(cue, context)
+        question = SCOPE_QUESTION
         if proposal != Scope.UNKNOWN:
-            return Intent(source=raw, suggested_scope=proposal,
-                          question=f"Should this apply at {proposal.value} scope, or somewhere else?")
-        return Intent(source=raw, question="Is this for one task, this project, a domain, or all projects?")
-    # The domain cue can name a different domain than the current task.
-    if scope == Scope.DOMAIN and (ExplicitScope().predict(clauses[0], context) != Scope.DOMAIN
-                                  or context.domain != "algorithms"):
-        return Intent(source=raw, question="Which task domain does this preference refer to?")
-    return Intent(source=raw, key="tests.edit" if action["object"].startswith("test") else "docs.edit",
-                  value=verb.startswith(("allow", "you ")), scope=scope)
+            question = f"My suggested scope is {proposal.value}. {SCOPE_QUESTION}"
+        if not bare_action:
+            question += " Restate the correction with the intended scope."
+        return Intent(**pending_fields, accepts_scope_reply=bare_action,
+                      suggested_scope=proposal if proposal != Scope.UNKNOWN else None, question=question)
+    return Intent(**fields, scope=scope)

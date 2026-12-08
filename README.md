@@ -47,7 +47,24 @@ The REST factory `intentos.api.create_app(memory, identify)` accepts the host's 
 
 ## Scope and evidence
 
-The reference compiler accepts a scope clause, comma, and one tests/docs instruction. For example: “In this repo, keep docs unchanged.” An ambiguous sentence returns a question and leaves the revision unchanged. Revocation targets an active rule ID and includes a request ID and expected revision. Reuse the same request ID only for retries of the same input.
+The reference compiler accepts an explicit scope and one tests/docs instruction, such as “In this repo, keep docs unchanged.” It can also ask for a missing scope. An ambiguous sentence returns a question and leaves the revision unchanged. Revocation targets an active rule ID and includes a request ID and expected revision. Reuse the same request ID when retrying a committed correction.
+
+### Answer a scope question
+
+```python
+text = "Leave the tests alone."
+expected = memory.contract(who, ctx).revision
+args = (who, ctx, text, "feedback-183", expected)
+prompt, revision = memory.correct(*args)
+if prompt.accepts_scope_reply:
+    print(prompt.question)
+    # In an interactive host this string comes from the user's next message.
+    intent, revision = memory.correct(*args, scope_reply="Just this task.")
+```
+
+The host keeps the original text, identity, context, request ID, and expected revision while the question is open. Pending turns live in the host. A REST client sends the same body to `POST /v1/corrections` with an added `scope_reply` field. The initial response includes `intent.accepts_scope_reply = true` and `revision = null`. A committed rule retains both `intent.source` and `intent.scope_reply`.
+
+Users can answer “this task”, “this project”, “this domain”, or “all projects”. “This domain” refers to the host's original context. If the model suggests a scope, the user can select any explicit scope. Compound or conditional instructions need a complete restatement. On a revision conflict, re-read the contract and review the pending correction before resubmitting it.
 
 The replay dataset contains labeled context probes grouped by correction history. The baselines use the latest preference per key everywhere, or remember it only in the originating context. These are deterministic engineering baselines. No human study has been run.
 

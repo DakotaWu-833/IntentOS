@@ -36,3 +36,10 @@ def test_reloaded_weights_reproduce_every_recorded_prediction():
         assert model.predict(row["text"], CTX) == row["after"]
     intent = ScopeMem(provider=model).compile("In future changes to this project, keep docs unchanged.", CTX)
     assert intent.suggested_scope == Scope.PROJECT and intent.question
+    memory = ScopeMem(provider=model)
+    args = (Identity(tenant="team", user="owner"), CTX, "Keep docs unchanged.", "reply-1", 0)
+    suggestion, revision = memory.correct(*args, scope_reply="In future changes to this project")
+    assert suggestion.suggested_scope == Scope.PROJECT and suggestion.accepts_scope_reply
+    assert revision is None and memory.contract(args[0], CTX).revision == 0
+    confirmed, revision = memory.correct(*args, scope_reply="Just this task")
+    assert confirmed.scope == Scope.TASK and revision == 1

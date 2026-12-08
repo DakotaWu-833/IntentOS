@@ -13,6 +13,7 @@ class Feedback(ContractModel):
     text: str = Field(min_length=1, max_length=4096)
     request_id: str = Field(min_length=1, max_length=128)
     expected: int = Field(ge=0)
+    scope_reply: str | None = Field(None, min_length=1, max_length=256)
 
 
 def create_app(memory: ScopeMem, identify: Callable[..., Identity]) -> FastAPI:
@@ -22,7 +23,7 @@ def create_app(memory: ScopeMem, identify: Callable[..., Identity]) -> FastAPI:
     def correct(request: Feedback, who: Identity = Depends(identify)):
         try:
             intent, revision = memory.correct(who, request.context, request.text, request.request_id,
-                                              request.expected)
+                                              request.expected, scope_reply=request.scope_reply)
         except RevisionConflict as exc:
             raise HTTPException(409, str(exc)) from exc
         return {"intent": intent, "revision": revision}
