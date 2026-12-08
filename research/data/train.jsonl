@@ -1,0 +1,80 @@
+{"text":"only this time","scope":"task"}
+{"text":"just this once","scope":"task"}
+{"text":"in the current task","scope":"task"}
+{"text":"for this patch","scope":"task"}
+{"text":"on this change only","scope":"task"}
+{"text":"until this ticket closes","scope":"task"}
+{"text":"during today's fix","scope":"task"}
+{"text":"one time only","scope":"task"}
+{"text":"for this request","scope":"task"}
+{"text":"for now","scope":"task"}
+{"text":"for this single edit","scope":"task"}
+{"text":"on this attempt","scope":"task"}
+{"text":"for the current bug fix","scope":"task"}
+{"text":"for this task","scope":"task"}
+{"text":"while working on this ticket","scope":"task"}
+{"text":"for this patch alone","scope":"task"}
+{"text":"in this repository","scope":"project"}
+{"text":"for this project","scope":"project"}
+{"text":"throughout this repo","scope":"project"}
+{"text":"as a project convention","scope":"project"}
+{"text":"for all changes in this codebase","scope":"project"}
+{"text":"repo-wide","scope":"project"}
+{"text":"here in this repository","scope":"project"}
+{"text":"on this project's tickets","scope":"project"}
+{"text":"across this workspace project","scope":"project"}
+{"text":"as long as we work on this repo","scope":"project"}
+{"text":"for the current codebase","scope":"project"}
+{"text":"in this project by default","scope":"project"}
+{"text":"for future work in this repository","scope":"project"}
+{"text":"on every branch of this repo","scope":"project"}
+{"text":"for this repo only","scope":"project"}
+{"text":"project-wide","scope":"project"}
+{"text":"for algorithm submissions","scope":"domain"}
+{"text":"in algorithm tasks","scope":"domain"}
+{"text":"when solving coding challenges","scope":"domain"}
+{"text":"on algorithm exercises","scope":"domain"}
+{"text":"for competitive programming tasks","scope":"domain"}
+{"text":"when submitting contest solutions","scope":"domain"}
+{"text":"on coding challenge problems","scope":"domain"}
+{"text":"for algorithm practice","scope":"domain"}
+{"text":"whenever solving an algorithm puzzle","scope":"domain"}
+{"text":"for algorithmic exercises only","scope":"domain"}
+{"text":"in algorithm competitions","scope":"domain"}
+{"text":"while doing algorithm problems","scope":"domain"}
+{"text":"during coding contests","scope":"domain"}
+{"text":"for programming contest entries","scope":"domain"}
+{"text":"in coding challenges","scope":"domain"}
+{"text":"when preparing algorithm submissions","scope":"domain"}
+{"text":"for all projects","scope":"global"}
+{"text":"globally","scope":"global"}
+{"text":"across every repository","scope":"global"}
+{"text":"as my universal default","scope":"global"}
+{"text":"in every repo","scope":"global"}
+{"text":"regardless of project","scope":"global"}
+{"text":"across all my work","scope":"global"}
+{"text":"for any project from now on","scope":"global"}
+{"text":"as a standing rule everywhere","scope":"global"}
+{"text":"everywhere by default","scope":"global"}
+{"text":"for all repositories","scope":"global"}
+{"text":"in every workspace","scope":"global"}
+{"text":"in every project","scope":"global"}
+{"text":"for every repo I own","scope":"global"}
+{"text":"across repositories","scope":"global"}
+{"text":"across all future tasks","scope":"global"}
+{"text":"it depends","scope":"unknown"}
+{"text":"maybe","scope":"unknown"}
+{"text":"like before","scope":"unknown"}
+{"text":"same idea","scope":"unknown"}
+{"text":"unless necessary","scope":"unknown"}
+{"text":"when it makes sense","scope":"unknown"}
+{"text":"as discussed","scope":"unknown"}
+{"text":"for the usual ones","scope":"unknown"}
+{"text":"make it nicer","scope":"unknown"}
+{"text":"this is complicated","scope":"unknown"}
+{"text":"if appropriate","scope":"unknown"}
+{"text":"only when safe","scope":"unknown"}
+{"text":"as needed","scope":"unknown"}
+{"text":"when you think it fits","scope":"unknown"}
+{"text":"the normal way","scope":"unknown"}
+{"text":"not sure yet","scope":"unknown"}
