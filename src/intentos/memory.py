@@ -1,0 +1,130 @@
+"""Transactional event log. The host binds Identity before creating a session."""
+import json
+from contextlib import nullcontext
+from threading import RLock
+
+from sqlalchemy import (JSON, Column, Integer, MetaData, String, Table, UniqueConstraint,
+                        and_, create_engine, insert, select)
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.pool import StaticPool
+
+from .compiler import ExplicitScope, ScopeProvider, compile_intent
+from .types import Context, Contract, Identity, Intent, Rule, Scope
+
+
+class RevisionConflict(ValueError):
+    pass
+
+
+metadata = MetaData()
+events = Table(
+    "memory_events", metadata,
+    Column("tenant", String(128), primary_key=True),
+    Column("subject", String(128), primary_key=True),
+    Column("revision", Integer, primary_key=True),
+    Column("request_id", String(128), nullable=False),
+    Column("payload", JSON, nullable=False),
+    UniqueConstraint("tenant", "subject", "request_id"),
+)
+
+
+def conditions(scope: Scope, context: Context) -> dict[str, str]:
+    fields = {Scope.TASK: ("project", "task"), Scope.PROJECT: ("project",),
+              Scope.DOMAIN: ("domain",), Scope.GLOBAL: ()}[scope]
+    return {key: getattr(context, key) for key in fields}
+
+
+class ScopeMem:
+    def __init__(self, url: str = "sqlite://", provider: ScopeProvider | None = None):
+        options = {}
+        if url in {"sqlite://", "sqlite:///:memory:"}:
+            options = {"poolclass": StaticPool, "connect_args": {"check_same_thread": False}}
+        self._lock = RLock() if options else nullcontext()
+        self.engine = create_engine(url, **options)
+        metadata.create_all(self.engine)
+        self.provider = provider or ExplicitScope()
+
+    def compile(self, text: str, context: Context) -> Intent:
+        return compile_intent(text, context, self.provider)
+
+    def _owner(self, who: Identity):
+        return and_(events.c.tenant == who.tenant, events.c.subject == who.user)
+
+    def _history(self, conn, who):
+        return conn.execute(select(events).where(self._owner(who))
+                            .order_by(events.c.revision)).mappings().all()
+
+    @staticmethod
+    def _active(history):
+        rules = {}
+        for row in history:
+            payload = row["payload"]
+            if "target" in payload:
+                rules.pop(payload["target"], None)
+            else:
+                for old in list(rules.values()):
+                    if old.intent.key == payload["intent"]["key"] and old.conditions == payload["conditions"]:
+                        del rules[old.id]
+                rules[row["revision"]] = Rule(id=row["revision"], intent=Intent(**payload["intent"]),
+                                              conditions=payload["conditions"])
+        return rules
+
+    def _append(self, who, request_id, expected, payload):
+        if not request_id.strip() or len(request_id) > 128:
+            raise ValueError("A request ID of 1 to 128 characters is required.")
+        def retry(row):
+            if row["payload"] != payload:
+                raise RevisionConflict("Request ID already used for a different update.")
+            return row["revision"]
+        try:
+            with self._lock, self.engine.begin() as conn:
+                history = self._history(conn, who)
+                for row in history:
+                    if row["request_id"] == request_id:
+                        return retry(row)
+                if expected != len(history):
+                    raise RevisionConflict("Stale revision. Re-read the contract.")
+                if "target" in payload and payload["target"] not in self._active(history):
+                    raise ValueError("Target is not an active rule.")
+                revision = expected + 1
+                conn.execute(insert(events).values(tenant=who.tenant, subject=who.user,
+                             revision=revision, request_id=request_id, payload=payload))
+                return revision
+        except IntegrityError as exc:
+            with self._lock, self.engine.connect() as conn:
+                duplicate = conn.execute(select(events).where(self._owner(who),
+                                         events.c.request_id == request_id)).mappings().first()
+                if duplicate:
+                    return retry(duplicate)
+            raise RevisionConflict("Concurrent update. Re-read the contract.") from exc
+
+    def correct(self, who: Identity, context: Context, text: str, request_id: str, expected: int):
+        intent = self.compile(text, context)
+        if intent.question:
+            return intent, None
+        payload = {"intent": intent.model_dump(mode="json"), "conditions": conditions(intent.scope, context)}
+        return intent, self._append(who, request_id, expected, payload)
+
+    def revoke(self, who: Identity, target: int, request_id: str, expected: int) -> int:
+        return self._append(who, request_id, expected, {"target": target})
+
+    def contract(self, who: Identity, context: Context) -> Contract:
+        with self._lock, self.engine.connect() as conn:
+            history = self._history(conn, who)
+        # A newer correction replaces only the identical scope and key.
+        latest = {}
+        for rule in self._active(history).values():
+            if all(getattr(context, k) == v for k, v in rule.conditions.items()):
+                latest[rule.intent.key, json.dumps(rule.conditions, sort_keys=True)] = rule
+        grouped = {}
+        for rule in latest.values():
+            grouped.setdefault(rule.intent.key, []).append(rule)
+        chosen, conflicts = {}, []
+        for key, candidates in grouped.items():
+            maximal = [r for r in candidates if not any(
+                r.conditions.items() < other.conditions.items() for other in candidates)]
+            if len({r.intent.value for r in maximal}) > 1:
+                conflicts.append(key)
+            else:
+                chosen[key] = max(maximal, key=lambda r: r.id)
+        return Contract(revision=len(history), rules=chosen, conflicts=sorted(conflicts))
