@@ -28,10 +28,19 @@ class Scope(StrEnum):
     UNKNOWN = "unknown"
 
 
+EditKey = Literal["tests.edit", "docs.edit"]
+
+
+class EditAction(ContractModel):
+    key: EditKey
+    value: bool
+
+
 class Intent(ContractModel):
     source: str
-    key: Literal["tests.edit", "docs.edit"] | None = None
+    key: EditKey | None = None
     value: bool | None = None
+    actions: tuple[EditAction, EditAction] | tuple[()] = ()
     scope: Scope = Scope.UNKNOWN
     suggested_scope: Scope | None = None
     question: str | None = None
@@ -42,11 +51,19 @@ class Intent(ContractModel):
     def _serialize(self, handler):
         # One-turn intents retain their v0.2 wire and event representation.
         data = handler(self)
+        if not self.actions:
+            data.pop("actions", None)
         if not self.accepts_scope_reply:
             data.pop("accepts_scope_reply", None)
         if self.scope_reply is None:
             data.pop("scope_reply", None)
         return data
+
+    def rule_intents(self) -> tuple["Intent", ...]:
+        if not self.actions:
+            return (self,)
+        return tuple(self.model_copy(update={"actions": (), "key": a.key, "value": a.value})
+                     for a in self.actions)
 
 
 class Rule(ContractModel):

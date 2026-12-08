@@ -2,7 +2,7 @@
 import re
 from typing import Protocol
 
-from .types import Context, Intent, Scope
+from .types import Context, EditAction, Intent, Scope
 
 
 class ScopeProvider(Protocol):
@@ -27,10 +27,23 @@ class ExplicitScope:
 # silently disappear when lowering a sentence into a persistent rule.
 ACTION = re.compile(
     r"(?:please )?(?P<verb>do not (?:edit|change|touch)|don't (?:edit|change|touch)|"
-    r"leave|keep|allow (?:editing|changes to)|you (?:may|can) (?:edit|change)) "
+    r"leave|keep|allow (?:editing|changes to)|you (?:may|can) (?:edit|change|update)) "
     r"(?:the )?(?P<object>tests?|test files|documentation|docs)"
     r"(?P<ending> alone| unchanged| untouched)?", re.I
 )
+JOIN = re.compile(r"(?:,\s*|\s+)(?:and|but)\s+")
+CLARIFY_ACTIONS = "Please restate both file-edit preferences and the scope they share."
+
+
+def _edit_action(text: str) -> EditAction | None:
+    match = ACTION.fullmatch(text)
+    if match is None:
+        return None
+    verb = match["verb"]
+    if (verb in {"leave", "keep"}) != bool(match["ending"]):
+        return None
+    return EditAction(key="tests.edit" if match["object"].startswith("test") else "docs.edit",
+                      value=verb.startswith(("allow", "you ")))
 
 
 SCOPE_QUESTION = "Should this apply to this task, this project, this domain, or all projects?"
@@ -52,25 +65,34 @@ def compile_intent(text: str, context: Context, provider: ScopeProvider,
     reply = scope_reply.strip() if scope_reply is not None else None
     if reply is not None and not 0 < len(reply) <= 256:
         raise ValueError("A scope reply must contain 1 to 256 characters.")
-    parts = raw.lower().replace("’", "'").split(",")
-    # Preserve the v0.2 scoped grammar when replaying a one-turn correction.
-    punctuation = " .!?" if len(parts) == 2 else " .!"
-    clauses = [part.strip(punctuation) for part in parts]
-    action = ACTION.fullmatch(clauses[-1])
-    if not action or len(clauses) > 2:
+    pieces = JOIN.split(raw.lower().replace("’", "'"))
+    compound = len(pieces) > 1
+    if compound and (len(pieces) != 2 or "?" in raw):
+        return Intent(source=raw, question=CLARIFY_ACTIONS)
+    clauses = pieces[0].split(",")
+    if len(clauses) > 2:
         return Intent(source=raw, question="Which files may change, and where should this apply?")
-    verb = action["verb"]
-    if (verb in {"leave", "keep"}) != bool(action["ending"]):
-        return Intent(source=raw, question="Should the agent edit these files or preserve them?")
     bare_action = len(clauses) == 1
+    # Keep the punctuation accepted by earlier single-action releases on retries.
+    trim = " " if compound else (" .!" if bare_action else " .!?")
+    first = _edit_action(clauses[-1].strip(trim))
+    if first is None:
+        return Intent(source=raw, question=CLARIFY_ACTIONS if compound else
+                      "Which files may change, and where should this apply?")
+    fields = dict(source=raw, scope_reply=reply)
+    if compound:
+        second = _edit_action(pieces[1].strip().rstrip(".!").rstrip())
+        if second is None or second.key == first.key:
+            return Intent(source=raw, question=CLARIFY_ACTIONS)
+        fields["actions"] = (first, second)
+    else:
+        fields.update(first.model_dump())
     if reply is not None and not bare_action:
         return Intent(source=raw, question="Please restate the complete correction with its intended scope.")
-    fields = dict(source=raw, key="tests.edit" if action["object"].startswith("test") else "docs.edit",
-                  value=verb.startswith(("allow", "you ")), scope_reply=reply)
     if bare_action and reply is None:
         return Intent(**fields, accepts_scope_reply=True, question=SCOPE_QUESTION)
 
-    cue = _reply_cue(reply) if reply is not None else clauses[0]
+    cue = _reply_cue(reply) if reply is not None else clauses[0].strip(trim)
     scope = ExplicitScope().predict(cue, context)
     pending_fields = fields if bare_action else {"source": raw}
     if scope == Scope.DOMAIN and context.domain != "algorithms":
