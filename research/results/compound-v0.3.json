@@ -1,0 +1,61 @@
+{
+  "dev": {
+    "correct_total": {
+      "pair": [
+        0,
+        8
+      ],
+      "single": [
+        2,
+        2
+      ],
+      "clarify": [
+        6,
+        6
+      ]
+    },
+    "misses": [
+      "intentos-1",
+      "intentos-2",
+      "intentos-3",
+      "intentos-4",
+      "django-1",
+      "django-2",
+      "django-3",
+      "django-4"
+    ],
+    "partial": [],
+    "unexpected_write": [],
+    "leak": []
+  },
+  "test": {
+    "correct_total": {
+      "pair": [
+        0,
+        9
+      ],
+      "single": [
+        2,
+        2
+      ],
+      "clarify": [
+        5,
+        5
+      ]
+    },
+    "misses": [
+      "cpython-1",
+      "cpython-2",
+      "cpython-3",
+      "cpython-4",
+      "cpython-5",
+      "fedora-pytest-notebook-1",
+      "fedora-pytest-notebook-2",
+      "fedora-pytest-notebook-3",
+      "fedora-pytest-notebook-4"
+    ],
+    "partial": [],
+    "unexpected_write": [],
+    "leak": []
+  }
+}

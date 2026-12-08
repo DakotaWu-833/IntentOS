@@ -57,16 +57,21 @@ class ScopeMem:
     @staticmethod
     def _active(history):
         rules = {}
+        next_id = 1
         for row in history:
             payload = row["payload"]
             if "target" in payload:
                 rules.pop(payload["target"], None)
-            else:
+                continue
+            # Preserve historical IDs (including gaps from revocations). An atomic
+            # pair consumes two rule IDs but only one event revision.
+            next_id = max(next_id, row["revision"])
+            for intent in Intent(**payload["intent"]).rule_intents():
                 for old in list(rules.values()):
-                    if old.intent.key == payload["intent"]["key"] and old.conditions == payload["conditions"]:
+                    if old.intent.key == intent.key and old.conditions == payload["conditions"]:
                         del rules[old.id]
-                rules[row["revision"]] = Rule(id=row["revision"], intent=Intent(**payload["intent"]),
-                                              conditions=payload["conditions"])
+                rules[next_id] = Rule(id=next_id, intent=intent, conditions=payload["conditions"])
+                next_id += 1
         return rules
 
     def _append(self, who, request_id, expected, payload):
