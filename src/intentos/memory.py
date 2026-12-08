@@ -44,8 +44,8 @@ class ScopeMem:
         metadata.create_all(self.engine)
         self.provider = provider or ExplicitScope()
 
-    def compile(self, text: str, context: Context) -> Intent:
-        return compile_intent(text, context, self.provider)
+    def compile(self, text: str, context: Context, *, scope_reply: str | None = None) -> Intent:
+        return compile_intent(text, context, self.provider, scope_reply=scope_reply)
 
     def _owner(self, who: Identity):
         return and_(events.c.tenant == who.tenant, events.c.subject == who.user)
@@ -98,8 +98,9 @@ class ScopeMem:
                     return retry(duplicate)
             raise RevisionConflict("Concurrent update. Re-read the contract.") from exc
 
-    def correct(self, who: Identity, context: Context, text: str, request_id: str, expected: int):
-        intent = self.compile(text, context)
+    def correct(self, who: Identity, context: Context, text: str, request_id: str, expected: int,
+                *, scope_reply: str | None = None):
+        intent = self.compile(text, context, scope_reply=scope_reply)
         if intent.question:
             return intent, None
         payload = {"intent": intent.model_dump(mode="json"), "conditions": conditions(intent.scope, context)}

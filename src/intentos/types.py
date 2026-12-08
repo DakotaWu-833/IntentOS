@@ -2,7 +2,7 @@
 from enum import StrEnum
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_serializer
 
 
 class ContractModel(BaseModel):
@@ -35,6 +35,18 @@ class Intent(ContractModel):
     scope: Scope = Scope.UNKNOWN
     suggested_scope: Scope | None = None
     question: str | None = None
+    accepts_scope_reply: bool = False
+    scope_reply: str | None = None
+
+    @model_serializer(mode="wrap")
+    def _serialize(self, handler):
+        # One-turn intents retain their v0.2 wire and event representation.
+        data = handler(self)
+        if not self.accepts_scope_reply:
+            data.pop("accepts_scope_reply", None)
+        if self.scope_reply is None:
+            data.pop("scope_reply", None)
+        return data
 
 
 class Rule(ContractModel):
