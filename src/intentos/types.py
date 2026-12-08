@@ -33,6 +33,7 @@ class Intent(ContractModel):
     key: Literal["tests.edit", "docs.edit"] | None = None
     value: bool | None = None
     scope: Scope = Scope.UNKNOWN
+    suggested_scope: Scope | None = None
     question: str | None = None
 
 
