@@ -17,6 +17,8 @@ python research/replay.py
 
 The demo creates a temporary Git worktree. A fixture host changes a protected test file. The verifier reports the real path and violated rule ID. A new task no longer inherits this exception.
 
+For an interactive local demo, run `python examples/playground.py` from the repository root with the environment active. Open [the playground](http://127.0.0.1:8765/) to try English corrections, answer scope questions, and compare the resulting contract across four contexts. Each preview uses a fresh in-memory store and checks simulated file edits. The [API explorer](http://127.0.0.1:8765/docs) also exposes the standard corrections and contract endpoints, which share a separate in-memory store until the server stops.
+
 ## Embed in a host
 
 ```python

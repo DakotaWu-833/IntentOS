@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IntentOS · 指令试验台</title>
+<style>
+  * { box-sizing:border-box }
+  :root { --ink:#192036; --muted:#626c80; --line:#e1e5ed; --accent:#5244cf }
+  body { margin:0; color:var(--ink); background:#f6f7fb; font:14px/1.5 Inter,-apple-system,"PingFang SC",sans-serif }
+  main,nav { width:min(1040px,92%); margin:auto }
+  header { border-bottom:1px solid var(--line); background:white }
+  nav,.row,.brand,.options,.actions { display:flex; align-items:center; gap:10px }
+  nav,.row { justify-content:space-between }
+  nav { height:66px }
+  .brand { font-size:21px; font-weight:750; letter-spacing:-.7px }
+  .logo { display:flex; align-items:center; justify-content:center; gap:3px; width:32px; height:32px; border-radius:9px; background:var(--accent) }
+  .logo i { width:3px; height:13px; border-radius:3px; transform:skew(-16deg); background:white }
+  .logo i:nth-child(2) { height:20px }
+  a { color:var(--accent); text-decoration:none }
+  a:hover { text-decoration:underline }
+  small,.hint,#status { color:var(--muted); font-size:13px; font-weight:400; letter-spacing:0 }
+  #status { margin-left:8px }
+  #status.ready::before { content:""; display:inline-block; background:#149567; width:7px; height:7px; border-radius:50%; margin:0 7px 1px 0 }
+  main { padding:32px 0 52px }
+  h1 { font-size:30px; letter-spacing:-.8px; margin:0 0 4px }
+  p { margin:0; color:var(--muted) }
+  h2,label { margin:0; font-size:16px; font-weight:650 }
+  section,details { background:white; border:1px solid var(--line); border-radius:16px; box-shadow:0 2px 5px #202e5d04 }
+  section { padding:22px 24px }
+  #editor { margin:22px 0 }
+  .options { flex-wrap:wrap; gap:6px }
+  button { cursor:pointer; background:white; color:var(--muted); border:1px solid var(--line); border-radius:8px; font:inherit; font-size:13px; padding:6px 12px }
+  button:hover { color:var(--accent); border-color:#c0bbfa }
+  button[aria-pressed=true] { color:var(--accent); border-color:#d3cffd; background:#eeecff; font-weight:600 }
+  button:disabled { opacity:.5; cursor:wait }
+  :focus-visible { outline:3px solid #a49bfc; outline-offset:2px }
+  textarea { display:block; resize:vertical; width:100%; margin:16px 0; padding:16px; min-height:92px; border:1px solid #d9deea; border-radius:10px; color:var(--ink); font:17px/1.6 Inter,-apple-system,sans-serif; background:#fbfcff }
+  #run { display:flex; gap:13px; align-items:center; color:white; background:var(--accent); border:0; padding:10px 22px; font-size:15px; font-weight:600 }
+  #run:hover { background:#4132bd }
+  #notice { margin-top:16px; border-radius:10px; padding:15px 18px; background:#fff6df; color:#805317 }
+  #notice .options { margin-top:12px }
+  [hidden] { display:none!important }
+  #contexts { margin-bottom:14px }
+  #contexts button { padding:8px 16px }
+  code,pre { font:13px/1.6 "IBM Plex Mono",Menlo,monospace; overflow-wrap:anywhere }
+  #where { color:var(--muted); font-size:12px }
+  .columns { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+  .item { display:flex; gap:14px; align-items:center; padding:17px 0; border-bottom:1px solid var(--line) }
+  .item:last-child { border:0; padding-bottom:2px }
+  .item strong { font-weight:600 }
+  .item small { display:block; font-size:12px }
+  .badge { margin-left:auto; color:#637085; border-radius:6px; font-size:13px; background:#f0f2f6; padding:5px 10px; white-space:nowrap }
+  .deny { color:#a13a39; background:#ffefee }
+  .allow { color:#107655; background:#e4f7ef }
+  .item .file { color:#7167da; display:grid; place-items:center; background:#f1efff; height:36px; width:36px; flex-shrink:0; border-radius:10px; font:600 14px Menlo,monospace }
+  details { margin-top:16px; font-size:14px }
+  summary { cursor:pointer; padding:15px 23px; font-weight:550 }
+  pre { background:#1e2337; color:#e5e8ff; padding:20px; max-height:400px; overflow:auto; margin:0; border-radius:0 0 15px 15px; white-space:pre-wrap }
+  @media(max-width:810px) {
+    .columns { grid-template-columns:1fr }
+    #editor>.row:first-child,#contexts { align-items:flex-start; flex-direction:column }
+    section { padding:18px }
+    main { padding:20px 0 }
+    #contexts button,.options button { padding:6px 9px }
+    .actions small { display:none }
+    #status { font-size:11px; margin-left:0 }
+    .item { gap:9px }
+    .item code { font-size:12px }
+  }
+</style>
+<header><nav>
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>IntentOS <span id="status">连接中</span></div>
+  <a href="/docs" target="_blank" rel="noopener">API 文档 ↗</a>
+</nav></header>
+<main>
+  <h1>指令试验台</h1>
+  <p>用英文描述测试和文档的编辑规则，再切换任务，看看规则在哪里生效。</p>
+  <section id="editor">
+    <div class="row">
+      <label for="text">英文指令</label>
+      <div class="options" id="examples" aria-label="试用示例">
+        <button>两条规则</button><button>项目偏好</button><button>缺少范围</button><button>条件不清</button>
+      </div>
+    </div>
+    <textarea id="text" rows="2" maxlength="4096" spellcheck="false"></textarea>
+    <div class="row">
+      <small>每次独立试跑，使用临时记忆。</small>
+      <div class="actions"><small>⌘ / Ctrl + Enter</small><button id="run">运行指令 <span aria-hidden="true">→</span></button></div>
+    </div>
+    <div id="notice" role="status" hidden>
+      <div id="question"></div>
+      <div id="answers" class="options" hidden>
+        <button data-reply="Just this task">仅本次任务</button><button data-reply="This project">当前项目</button>
+        <button data-reply="This domain">当前领域</button><button data-reply="All projects">全部项目</button>
+      </div>
+    </div>
+  </section>
+  <div id="output" hidden>
+    <div id="results">
+      <div class="row" id="contexts">
+        <div class="options" id="switcher" aria-label="查看上下文">
+          <button data-view="current">当前任务</button><button data-view="next">同项目新任务</button>
+          <button data-view="project">同领域其他项目</button><button data-view="domain">其他领域</button>
+        </div>
+        <code id="where"></code>
+      </div>
+      <div class="columns" aria-live="polite">
+        <section>
+          <div class="row"><h2>生效规则</h2><small id="count"></small></div>
+          <div id="rules"></div>
+        </section>
+        <section>
+          <div class="row"><h2>模拟文件修改</h2><small>仅验证，不写入文件</small></div>
+          <div id="files"></div>
+        </section>
+      </div>
+    </div>
+    <details><summary>查看 SDK 输出 <span class="hint"> · JSON</span></summary><pre id="json"></pre></details>
+  </div>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const examples = [
+  "For this patch, leave the tests alone, but you can update the docs.",
+  "In this repo, you may edit tests but keep the documentation unchanged.",
+  "Leave the tests alone.",
+  "For this task, leave tests alone but you can edit docs if needed."
+];
+const scopes = {task:"仅本次任务", project:"当前项目", domain:"当前领域", global:"全部项目"};
+let latest;
+let requestNumber = 0;
+
+function select(group, selected) {
+  for (const button of el(group).children) button.setAttribute("aria-pressed", button === selected);
+}
+
+function item(list, icon, title, subtitle, label, style) {
+  const row = document.createElement("div");
+  row.className = "item";
+  const symbol = document.createElement("span");
+  symbol.className = "file";
+  symbol.textContent = icon;
+  const info = document.createElement("div");
+  const name = document.createElement(list === "files" ? "code" : "strong");
+  name.textContent = title;
+  const description = document.createElement("small");
+  description.textContent = subtitle;
+  info.append(name, description);
+  const badge = document.createElement("span");
+  badge.className = "badge " + style;
+  badge.textContent = label;
+  row.append(symbol, info, badge);
+  el(list).append(row);
+}
+
+function render(button) {
+  select("switcher", button);
+  const view = latest.views[button.dataset.view];
+  const {context, contract, checks} = view;
+  el("where").textContent = [context.project, context.task, context.domain].join(" / ");
+  el("count").textContent = Object.keys(contract.rules).length + " 条规则";
+  el("rules").replaceChildren();
+  el("files").replaceChildren();
+  for (const [key, title, icon] of [["tests.edit", "测试文件", "<>"], ["docs.edit", "项目文档", "Aa"]]) {
+    const rule = contract.rules[key];
+    const label = rule ? (rule.intent.value ? "允许修改" : "禁止修改") : "无规则";
+    item("rules", icon, title, rule ? scopes[rule.intent.scope] + " · " + key : key,
+         label, rule ? (rule.intent.value ? "allow" : "deny") : "");
+  }
+  for (const [path, check] of Object.entries(checks)) {
+    const problem = check.violations[0];
+    item("files", path.endsWith(".py") ? "py" : "md", path,
+         problem ? "违反规则 #" + problem.rule : "未违反当前规则",
+         problem ? "违规" : "通过", problem ? "deny" : "allow");
+  }
+  el("json").textContent = JSON.stringify({intent:latest.intent, revision:latest.revision, ...view}, null, 2);
+}
+
+async function run(scope_reply = null) {
+  const text = el("text").value.trim();
+  if (!text) return el("text").focus();
+  const request = ++requestNumber;
+  el("notice").hidden = el("output").hidden = true;
+  el("run").disabled = true;
+  try {
+    const response = await fetch("/preview", {
+      method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({text, scope_reply})
+    });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const data = await response.json();
+    if (request !== requestNumber) return;
+    latest = data;
+    el("status").textContent = "本地运行 · v" + data.version;
+    el("status").className = "ready";
+    el("results").hidden = !!data.intent.question;
+    if (data.intent.question) {
+      el("notice").hidden = false;
+      el("question").textContent = data.intent.accepts_scope_reply
+        ? "这条指令适用于哪里？请选择范围，确认后再写入。"
+        : "需要澄清，暂未写入。请用同一范围下的明确指令重试。 " + data.intent.question;
+      el("answers").hidden = !data.intent.accepts_scope_reply;
+    }
+    render(el("switcher").firstElementChild);
+    el("output").hidden = false;
+  } catch (error) {
+    if (request !== requestNumber) return;
+    el("status").textContent = "连接异常";
+    el("status").className = "";
+    el("notice").hidden = false;
+    el("answers").hidden = true;
+    el("question").textContent = "本地请求失败，请检查服务后重试。 " + error.message;
+  } finally {
+    if (request === requestNumber) el("run").disabled = false;
+  }
+}
+
+Array.from(el("examples").children).forEach((button, i) => {
+  button.onclick = () => {
+    select("examples", button);
+    el("text").value = examples[i];
+    run();
+  };
+});
+el("text").oninput = () => {
+  ++requestNumber;
+  select("examples", null);
+  el("run").disabled = false;
+  el("notice").hidden = el("output").hidden = true;
+};
+el("text").onkeydown = event => {
+  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+    event.preventDefault();
+    run();
+  }
+};
+el("run").onclick = () => run();
+for (const button of el("answers").children) button.onclick = () => run(button.dataset.reply);
+for (const button of el("switcher").children) button.onclick = () => render(button);
+el("examples").firstElementChild.click();
+</script>
+</html>
