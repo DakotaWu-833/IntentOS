@@ -11,7 +11,7 @@ REPO = Path(__file__).resolve().parents[1]
 def compare():
     report = {}
     old = EnglishEditModel(REPO/"models/english-edit-v0.6/english_edit.json")
-    student = EnglishEditModel()
+    student = EnglishEditModel(REPO/"models/english-edit-v0.7/english_edit.json")
     for name, paths in (("regressions", ["generalization/challenge.tsv", "generalization/audit.tsv",
                                          "edits/test.tsv"]), ("fresh", ["refinement/final.tsv"])):
         rows = [row for file in paths for row in read(ROOT/file)]
