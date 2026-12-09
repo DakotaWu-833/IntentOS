@@ -50,9 +50,9 @@ From the repository root with the SDK installed, use Python 3.12.
 ```sh
 python research/edit_corpus.py
 python research/train_generalization.py --out /tmp/portable-06
-cmp /tmp/portable-06/english_edit.json src/intentos/english_edit.json
-python research/generalization_replay.py
-python research/audit.py
+cmp /tmp/portable-06/english_edit.json models/english-edit-v0.6/english_edit.json
+python research/generalization_replay.py --model models/english-edit-v0.6/english_edit.json
+python research/audit.py --model models/english-edit-v0.6/english_edit.json
 pytest -q
 ```
 

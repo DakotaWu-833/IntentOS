@@ -9,3 +9,4 @@ build/
 dist/
 .env
 intentos-feedback*.jsonl
+intentos-rounds*.json

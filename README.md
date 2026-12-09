@@ -115,7 +115,19 @@ REST clients send the returned `intent.proposal` object as `confirmation` on the
 
 Try **项目例外** with **连续试验** enabled. Confirm “In this project, don't edit tests unless I explicitly ask.” Then select **本次授权** and compare the current task with a new task in the same project. Only a later task permission overrides this project default. The SDK exposes `requires_explicit_request` on the proposal and saved intent. Other conditions still need clarification.
 
-For single clauses, **训练反馈** lets you review a label and explicitly opt in before exporting local samples. Reloading clears the labels. Retraining is a separate offline step. See the [v0.6 model comparison, audit and training commands](research/GENERALIZATION.md).
+### Try multiple learning rounds
+
+If the default port is in use, run `python -m uvicorn examples.playground:app --host 127.0.0.1 --port 8769` and open [the alternate playground](http://127.0.0.1:8769/). Look for **本地运行 · v0.7.0**.
+
+1. Select **试跑示例训练**. Review the before and after decisions, then click **试用本轮**. The playground tests a different wording, “For this task, I veto updates to the docs.” Expect a proposed task prohibition.
+2. Select **试跑第二组示例** and **试用本轮**. A new sentence about changing tests should produce a project permission. You can leave both suggestions unconfirmed.
+3. Select **试跑回归拦截示例**. The third example fits its label but worsens three existing decisions. The second round stays active. Select **退回上一轮** to see the project sentence prompt for clarification again.
+
+To teach your own expression, run a single English instruction mentioning tests or docs. Expand **训练反馈**, review the normalized clause, choose its meaning, opt in and select **收录本条**. Click **用我的标注训练** to compare results. Each trial checks up to 24 samples against 324 fixed cases and all earlier accepted labels. A tab can try up to five accepted rounds. Clear any confirmed **连续试验** history before switching models.
+
+Only **试用本轮** changes the suggestions in this tab after a successful trial. Confirming a permission never opts a sample into training. Refreshing clears labels and restores the bundled model. Use **导出已试用轮次** before refreshing to keep a copy. **导入学习记录** shows the samples for review and reruns the checks after confirmation. These local JSON files contain plaintext clauses. Keep them private.
+
+See [training, distillation and evaluation](research/REFINEMENT.md) for v0.7 and [the v0.6 audit and offline JSONL experiment](research/GENERALIZATION.md) for the previous model.
 
 ## English intent training
 

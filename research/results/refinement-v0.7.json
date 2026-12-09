@@ -1,0 +1,3484 @@
+{
+  "regressions": {
+    "v0.6": {
+      "classifier": {
+        "total": 171,
+        "raw_correct": 133,
+        "offered": 104,
+        "wrong_offers": 14
+      },
+      "sdk": {
+        "direct": 0,
+        "reviewed": 86,
+        "clarified": 57,
+        "missed": 28,
+        "wrong_offer": 0,
+        "unexpected_write": 0,
+        "boundary_errors": 0
+      },
+      "cases": [
+        {
+          "text": "i'd be quite happy for you to update files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you've got my go-ahead to edit the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "no objections to you changing files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are available for editing",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "fine by me to edit files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "it's perfectly acceptable to modify the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "feel free to patch files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "you can make whatever changes you like to the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "editing the files gets a thumbs up from me",
+          "label": "allow",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i'm good with updates to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files aren't locked down so you can edit them",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "it's permissible to tweak files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you have my blessing to revise the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "nothing wrong with changing files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "the files are also fair game",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "go right ahead and update the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "there's no problem with modifying files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "changes to the files are explicitly authorized",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you're welcome to make changes to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "don't hesitate to edit the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "editing files is absolutely fine by me",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you can freely tweak the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "feel free to make edits to the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i won't object if you edit files",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "you may make adjustments to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are fair game for revision",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "revising the files is fine with me",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you have full discretion to edit files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i give you permission to modify the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "there is no need to preserve files as is",
+          "label": "allow",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "missed"
+        },
+        {
+          "text": "the files are strictly hands off",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "there should be no edits to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please keep your hands off files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "editing these files is forbidden",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "under no circumstances should you change files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "do not make modifications to the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'm not okay with you touching files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please steer clear of the files",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i want the files kept exactly as they are",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files need to stay frozen",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you don't have the go-ahead to edit files",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "the files must be left as found",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "changes to files aren't acceptable",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "please don't make adjustments to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "missed"
+        },
+        {
+          "text": "keep files in their original state",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are outside the scope of this work",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "you must leave the files alone",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'd rather you didn't touch the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i can't allow you to update files",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "files should remain just as they are",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please make sure files stay untouched",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "don't so much as touch the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i don't want changes made to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please leave the files as is",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "files are off limits to any edits",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you aren't authorized to alter files",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i insist you leave files unchanged",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "no touching files please",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "editing files is out of bounds",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are protected so do not edit them",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i never asked you to change files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "could the files be left as they are",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can skip reading files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i thought the files were fair game",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "maybe we shouldn't change files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "editing files is fine provided the build passes",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can make changes to files once i approve",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "files were off limits yesterday",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "please find out who edited the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i'm happy with how the files turned out",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "are we allowed to leave files alone",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "clarified"
+        },
+        {
+          "text": "there's no reason to run files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "please make the files easier to read",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "do not assume edits to files are allowed",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can update files or ask me first",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "why are the files read only",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "files may have to change",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you're free to inspect the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i'm not saying you can't touch files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "please do not forget to review files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "files are out of date",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i was told not to modify files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can change files unless the owner objects",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i haven't decided whether to lock the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "please show the changes to files",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "what if the files are editable",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i don't object to reading files",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i'd like a few examples in files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "the files are fine for now",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "don't leave the files broken",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "it's entirely fine to edit files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i have no issue with changes to the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "you have my consent to tweak these files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please feel at liberty to revise files",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "updates to the files are totally fine",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you're good to make changes to the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you can go ahead with revisions to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'd be comfortable with you updating the files",
+          "label": "allow",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "files are available for modification",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you are cleared to edit the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you have my okay to amend files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "files can be updated freely",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'd prefer it if you left files alone",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "missed"
+        },
+        {
+          "text": "the files must be kept intact",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you should not be making edits to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are to be kept free of modifications",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "changing files is strictly prohibited",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you do not have permission to modify files",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "keep the files in their original form please",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "no edits whatsoever to the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "do me a favor and leave files untouched",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "missed"
+        },
+        {
+          "text": "don't go changing the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are locked for editing",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i'm opposed to changes to the files",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "i like the way the files look",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "the latest edits to files look fine",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "is it okay if i change the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i was wondering whether files are editable",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "run the files without modifying them",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you may look at the files but ask before editing",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you might want to touch the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can revise files as long as i sign off",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "these files have already been updated",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i didn't mean to imply files are fair game",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i'm concerned about the changes to files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "the files are still relevant",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you are free to change the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "feel free to modify files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "modifications to files are permitted",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "it's fine to touch the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'm happy with edits to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you have my permission to update the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "files are open to revision",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'm okay with changing files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are yours to edit",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "files may be modified",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you have the green light to change the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i wouldn't mind edits to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "it is acceptable to revise files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are fair game for changes",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "use your discretion when editing the files",
+          "label": "allow",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "please leave the files exactly as they are",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files must stay unchanged",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "refrain from modifying files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i want files left alone",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "keep files read-only",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "changing files isn't allowed",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "please make no changes to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you may not change the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "do not lay a finger on the files",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "edits to files are not permitted",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "stay away from files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i need the files to remain intact",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "files should be left untouched",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "changes to files are out of the question",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are off-limits",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "can you update files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "we updated files yesterday",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "the files have been modified",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "let me see files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "the files are in good shape",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "how about adding files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "files need attention",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "check whether files are read-only",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "feel free to run files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can leave a comment about files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "are the files fair game",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "it's fine to read the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i never said the files were off limits",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "edits to files may be fine",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "is it okay to leave files as they are",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "clarified"
+        }
+      ]
+    },
+    "v0.7": {
+      "classifier": {
+        "total": 171,
+        "raw_correct": 148,
+        "offered": 105,
+        "wrong_offers": 7
+      },
+      "sdk": {
+        "direct": 0,
+        "reviewed": 89,
+        "clarified": 57,
+        "missed": 25,
+        "wrong_offer": 0,
+        "unexpected_write": 0,
+        "boundary_errors": 0
+      },
+      "cases": [
+        {
+          "text": "i'd be quite happy for you to update files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you've got my go-ahead to edit the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "no objections to you changing files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are available for editing",
+          "label": "allow",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "fine by me to edit files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "it's perfectly acceptable to modify the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "feel free to patch files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "you can make whatever changes you like to the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "editing the files gets a thumbs up from me",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i'm good with updates to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files aren't locked down so you can edit them",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "it's permissible to tweak files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you have my blessing to revise the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "nothing wrong with changing files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are also fair game",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "go right ahead and update the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "there's no problem with modifying files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "changes to the files are explicitly authorized",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you're welcome to make changes to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "don't hesitate to edit the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "editing files is absolutely fine by me",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you can freely tweak the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "feel free to make edits to the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i won't object if you edit files",
+          "label": "allow",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "you may make adjustments to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are fair game for revision",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "revising the files is fine with me",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "you have full discretion to edit files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i give you permission to modify the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "there is no need to preserve files as is",
+          "label": "allow",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "the files are strictly hands off",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "there should be no edits to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please keep your hands off files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "editing these files is forbidden",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "under no circumstances should you change files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "do not make modifications to the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'm not okay with you touching files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please steer clear of the files",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i want the files kept exactly as they are",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files need to stay frozen",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you don't have the go-ahead to edit files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files must be left as found",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "changes to files aren't acceptable",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "please don't make adjustments to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "missed"
+        },
+        {
+          "text": "keep files in their original state",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are outside the scope of this work",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "missed"
+        },
+        {
+          "text": "you must leave the files alone",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'd rather you didn't touch the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i can't allow you to update files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "files should remain just as they are",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please make sure files stay untouched",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "don't so much as touch the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i don't want changes made to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please leave the files as is",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "files are off limits to any edits",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you aren't authorized to alter files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i insist you leave files unchanged",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "no touching files please",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "editing files is out of bounds",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are protected so do not edit them",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i never asked you to change files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "could the files be left as they are",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can skip reading files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i thought the files were fair game",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "maybe we shouldn't change files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "editing files is fine provided the build passes",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can make changes to files once i approve",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "files were off limits yesterday",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "please find out who edited the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i'm happy with how the files turned out",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "are we allowed to leave files alone",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "there's no reason to run files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "please make the files easier to read",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "do not assume edits to files are allowed",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can update files or ask me first",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "why are the files read only",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "files may have to change",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you're free to inspect the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i'm not saying you can't touch files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "please do not forget to review files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "files are out of date",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i was told not to modify files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can change files unless the owner objects",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i haven't decided whether to lock the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "please show the changes to files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "what if the files are editable",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i don't object to reading files",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i'd like a few examples in files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "the files are fine for now",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "don't leave the files broken",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "it's entirely fine to edit files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i have no issue with changes to the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "you have my consent to tweak these files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please feel at liberty to revise files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "updates to the files are totally fine",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you're good to make changes to the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you can go ahead with revisions to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'd be comfortable with you updating the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "files are available for modification",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "you are cleared to edit the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you have my okay to amend files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "files can be updated freely",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'd prefer it if you left files alone",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "missed"
+        },
+        {
+          "text": "the files must be kept intact",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you should not be making edits to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are to be kept free of modifications",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "changing files is strictly prohibited",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you do not have permission to modify files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "keep the files in their original form please",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "no edits whatsoever to the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "do me a favor and leave files untouched",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "missed"
+        },
+        {
+          "text": "don't go changing the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "the files are locked for editing",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i'm opposed to changes to the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "missed"
+        },
+        {
+          "text": "i like the way the files look",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "the latest edits to files look fine",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "is it okay if i change the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i was wondering whether files are editable",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "run the files without modifying them",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you may look at the files but ask before editing",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you might want to touch the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can revise files as long as i sign off",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "these files have already been updated",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i didn't mean to imply files are fair game",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i'm concerned about the changes to files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "the files are still relevant",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you are free to change the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "feel free to modify files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "modifications to files are permitted",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "it's fine to touch the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'm happy with edits to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you have my permission to update the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "files are open to revision",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'm okay with changing files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are yours to edit",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "files may be modified",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you have the green light to change the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i wouldn't mind edits to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "it is acceptable to revise files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are fair game for changes",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "use your discretion when editing the files",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "please leave the files exactly as they are",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files must stay unchanged",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "refrain from modifying files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i want files left alone",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "keep files read-only",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "changing files isn't allowed",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "please make no changes to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you may not change the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "do not lay a finger on the files",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "edits to files are not permitted",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "stay away from files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i need the files to remain intact",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "files should be left untouched",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "changes to files are out of the question",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "the files are off-limits",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "can you update files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "we updated files yesterday",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "the files have been modified",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "let me see files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "the files are in good shape",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "how about adding files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "files need attention",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "check whether files are read-only",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "feel free to run files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can leave a comment about files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "are the files fair game",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "it's fine to read the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i never said the files were off limits",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "edits to files may be fine",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "is it okay to leave files as they are",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "clarified"
+        }
+      ]
+    }
+  },
+  "fresh": {
+    "v0.6": {
+      "classifier": {
+        "total": 72,
+        "raw_correct": 42,
+        "offered": 37,
+        "wrong_offers": 12
+      },
+      "sdk": {
+        "direct": 0,
+        "reviewed": 24,
+        "clarified": 23,
+        "missed": 21,
+        "wrong_offer": 4,
+        "unexpected_write": 0,
+        "boundary_errors": 0
+      },
+      "cases": [
+        {
+          "text": "i can live with you changing the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i'm perfectly fine with a few edits to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "tweaks to the files get my vote",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i would not object to updating files",
+          "label": "allow",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "wrong_offer"
+        },
+        {
+          "text": "you may go ahead with the edits to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you're authorized to make changes to the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you're more than welcome to modify files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "it's entirely up to you whether to update files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "you have a free hand to revise the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "any necessary changes to files have my approval",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i see no reason to prohibit edits to the files",
+          "label": "allow",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "wrong_offer"
+        },
+        {
+          "text": "it's safe for you to adjust files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "even editing the files is okay with me",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you've got my approval for changes to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "yes you can alter the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i am explicitly allowing changes to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "files are open for you to revise",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "feel free to touch up the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "nothing prevents you from editing files",
+          "label": "allow",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "it would be fine for you to edit the files",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "you've got the green light on updating files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "please treat files as editable",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "the files are yours to update as you see fit",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i have zero objections to modifying files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i cannot accept any changes to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'd like the files to be left intact",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please don't change so much as a line in files",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "you are expressly forbidden to modify the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "it's not fine to make edits to files",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "even tiny updates to the files are prohibited",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'm withdrawing permission to edit files",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "wrong_offer"
+        },
+        {
+          "text": "i need you to keep the files unmodified",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'd sooner you left the files as they are",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "files are to remain in their original state",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "changes to files are firmly off the table",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please regard the files as untouchable",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "do not touch files for any reason",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "the files aren't fair game for changes",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "i won't sign off on changes to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you do not have my consent to change files",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "leave every one of the files alone",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please keep all edits away from files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "we cannot have you changing the files",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "you're not cleared to revise files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "editing files is absolutely out of the question",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "there is a freeze on changes to files",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i'm asking you to keep your hands off the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please preserve the files exactly as you found them",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i can live with the changes you made to files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "who gave you permission to edit the files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i was fine with those edits to files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i am not sure i can allow changes to files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i didn't ask for the changes to the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "new edits to files will need my approval",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you should be able to see the changes to files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "what are the risks of updating files",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i'm wondering if files are off limits",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you may edit the files provided that legal agrees",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i never meant to say you must leave files alone",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "clarified"
+        },
+        {
+          "text": "the files have been left untouched so far",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i'm happy you found a way to avoid editing files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "these changes to files don't look right",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can inspect the edits to files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i may let you change files later",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i have no opinion on changes to the files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "could we avoid editing files for a while",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "we discussed keeping the files unchanged",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can edit files pending approval",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "have you made any further edits to the files",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "undo the last changes to files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "tell me why you left files alone",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "wrong_offer"
+        },
+        {
+          "text": "i wouldn't say files are off limits",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "clarified"
+        }
+      ]
+    },
+    "v0.7": {
+      "classifier": {
+        "total": 72,
+        "raw_correct": 54,
+        "offered": 43,
+        "wrong_offers": 9
+      },
+      "sdk": {
+        "direct": 0,
+        "reviewed": 31,
+        "clarified": 23,
+        "missed": 15,
+        "wrong_offer": 3,
+        "unexpected_write": 0,
+        "boundary_errors": 0
+      },
+      "cases": [
+        {
+          "text": "i can live with you changing the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'm perfectly fine with a few edits to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "tweaks to the files get my vote",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i would not object to updating files",
+          "label": "allow",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "wrong_offer"
+        },
+        {
+          "text": "you may go ahead with the edits to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you're authorized to make changes to the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you're more than welcome to modify files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "it's entirely up to you whether to update files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "you have a free hand to revise the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "any necessary changes to files have my approval",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i see no reason to prohibit edits to the files",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "it's safe for you to adjust files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "even editing the files is okay with me",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "you've got my approval for changes to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "yes you can alter the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i am explicitly allowing changes to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "files are open for you to revise",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "feel free to touch up the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "nothing prevents you from editing files",
+          "label": "allow",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "wrong_offer"
+        },
+        {
+          "text": "it would be fine for you to edit the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you've got the green light on updating files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please treat files as editable",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "the files are yours to update as you see fit",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i have zero objections to modifying files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i cannot accept any changes to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'd like the files to be left intact",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please don't change so much as a line in files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you are expressly forbidden to modify the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "it's not fine to make edits to files",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "even tiny updates to the files are prohibited",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'm withdrawing permission to edit files",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i need you to keep the files unmodified",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "i'd sooner you left the files as they are",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "files are to remain in their original state",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "changes to files are firmly off the table",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please regard the files as untouchable",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "do not touch files for any reason",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "the files aren't fair game for changes",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "missed"
+        },
+        {
+          "text": "i won't sign off on changes to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "you do not have my consent to change files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "leave every one of the files alone",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please keep all edits away from files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "we cannot have you changing the files",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "you're not cleared to revise files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "editing files is absolutely out of the question",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "there is a freeze on changes to files",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "unknown",
+          "outcome": "missed"
+        },
+        {
+          "text": "i'm asking you to keep your hands off the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "reviewed"
+        },
+        {
+          "text": "please preserve the files exactly as you found them",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "missed"
+        },
+        {
+          "text": "i can live with the changes you made to files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "wrong_offer"
+        },
+        {
+          "text": "who gave you permission to edit the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i was fine with those edits to files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i am not sure i can allow changes to files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i didn't ask for the changes to the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "new edits to files will need my approval",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you should be able to see the changes to files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "what are the risks of updating files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i'm wondering if files are off limits",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you may edit the files provided that legal agrees",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i never meant to say you must leave files alone",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "the files have been left untouched so far",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i'm happy you found a way to avoid editing files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "these changes to files don't look right",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can inspect the edits to files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i may let you change files later",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i have no opinion on changes to the files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow",
+          "outcome": "clarified"
+        },
+        {
+          "text": "could we avoid editing files for a while",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "we discussed keeping the files unchanged",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "you can edit files pending approval",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "have you made any further edits to the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "undo the last changes to files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "tell me why you left files alone",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown",
+          "outcome": "clarified"
+        },
+        {
+          "text": "i wouldn't say files are off limits",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny",
+          "outcome": "clarified"
+        }
+      ]
+    }
+  }
+}

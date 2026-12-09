@@ -17,7 +17,8 @@ def reviewed_rows(path, rows):
         raise ValueError("Use feedback batches smaller than 1 MB.")
     existing = {fingerprint(text): label for label, _, text in rows}
     reserved = {fingerprint(t) for file in (BASE / "challenge.tsv", BASE / "dev.tsv", BASE / "audit.tsv",
-                BASE.parent / "edits/dev.tsv", BASE.parent / "edits/test.tsv")
+                BASE.parent / "edits/dev.tsv", BASE.parent / "edits/test.tsv",
+                BASE.parent / "refinement/dev.tsv", BASE.parent / "refinement/final.tsv")
                 for _, t in read(file)}
     extra = []
     for index, line in enumerate(path.read_text().splitlines(), 1):

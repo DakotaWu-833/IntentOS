@@ -27,7 +27,28 @@
   h2,label { margin:0; font-size:16px; font-weight:650 }
   section,details { background:white; border:1px solid var(--line); border-radius:16px; box-shadow:0 2px 5px #202e5d04 }
   section { padding:22px 24px }
-  #editor { margin:22px 0 }
+  #editor { margin:16px 0 22px }
+  #lab { margin-top:18px; border-color:#d9d6f4; background:linear-gradient(112deg,#f2f0ff,#fff 66%); padding:17px 23px }
+  #lab .row { flex-wrap:wrap }
+  #lab h2 { display:flex; align-items:center; gap:9px }
+  #lab p { margin-top:5px; font-size:13px }
+  #lab strong { font-weight:600 }
+  #lab .badge { background:white; color:var(--accent); font-size:12px }
+  #lab button:disabled { cursor:default }
+  #lab #trainDemo,#lab #adopt { color:#fff; background:var(--accent); border-color:var(--accent) }
+  #trainingResult { margin-top:12px; padding:12px 15px; background:white; border:1px solid var(--line); border-radius:10px }
+  #trainingResult code { color:var(--ink) }
+  #comparisons { max-height:144px; overflow:auto; margin:7px 0 }
+  #comparisons .row { padding:4px 0; font-size:13px }
+  #trainingTitle { font-size:14px }
+  #trainingMessage { white-space:pre-line }
+  #trainingStats { color:#444e63 }
+  #lab .options { justify-content:flex-start }
+  #lab details { background:transparent; border:0; box-shadow:none; margin:8px 0 0 }
+  #lab summary { padding:3px 0; font-size:13px; color:var(--muted) }
+  #lab ol { padding-left:22px; font-size:13px; margin-bottom:0 }
+  #importSamples { max-height:160px; overflow:auto; overflow-wrap:anywhere }
+  #importReview .options { margin-top:10px }
   .options { flex-wrap:wrap; gap:6px }
   button { cursor:pointer; background:white; color:var(--muted); border:1px solid var(--line); border-radius:8px; font:inherit; font-size:13px; padding:6px 12px }
   button:hover { color:var(--accent); border-color:#c0bbfa }
@@ -96,6 +117,42 @@
 <main>
   <h1>指令试验台</h1>
   <p>用英文描述测试和文档的编辑规则，再切换任务，看看规则在哪里生效。</p>
+  <section id="lab" hidden>
+    <div class="row">
+      <h2>多轮学习 <span id="roundBadge" class="badge">基础模型</span></h2>
+      <div class="options">
+        <button id="trainDemo">试跑示例训练</button>
+        <button id="trainMine" disabled>用我的标注训练</button>
+        <button id="rollback" hidden>退回上一轮</button>
+      </div>
+    </div>
+    <p id="trainingMessage" role="status">先试跑示例，查看模型学会了什么。每轮都要通过回归检查，由你决定是否试用。</p>
+    <div id="trainingResult" hidden>
+      <strong id="trainingTitle"></strong>
+      <div id="comparisons"></div>
+      <div class="row">
+        <small id="trainingStats"></small>
+        <div class="options">
+          <button id="cancelTrial">放弃本轮</button>
+          <button id="adopt">试用本轮</button>
+        </div>
+      </div>
+    </div>
+    <details id="roundLog" hidden><summary>已试用的训练轮次</summary><ol id="roundItems"></ol></details>
+    <div class="row">
+      <p>刷新后恢复基础模型。可在下方「训练反馈」中标注自己的样本。</p>
+      <div class="options">
+        <button id="saveRounds" hidden>导出已试用轮次</button>
+        <button id="loadRounds">导入学习记录</button>
+        <input type="file" id="roundFile" accept="application/json,.json" hidden>
+      </div>
+    </div>
+    <div id="importReview" hidden>
+      <p>请核对以下内容。仅导入有权用于本地训练的记录，确认后会在本机重新训练和检查。</p>
+      <ol id="importSamples"></ol>
+      <div class="options"><button id="approveImport">确认并重新验证</button><button id="cancelImport">取消导入</button></div>
+    </div>
+  </section>
   <section id="editor">
     <div class="row">
       <label for="text">英文指令</label>
@@ -156,9 +213,10 @@
           <button id="record" disabled>收录本条</button>
         </div>
         <div class="options">
+          <button id="trainHere" disabled>用标注试跑训练</button>
           <button id="download" disabled>导出反馈 JSONL</button>
           <button id="discard" disabled>清空反馈</button>
-          <small id="feedbackState" role="status">刷新后清空。导出后需另外训练，当前模型不会改变。</small>
+          <small id="feedbackState" role="status">刷新后清空。收录和导出都不会自动修改模型。</small>
         </div>
       </div>
     </details>
@@ -202,7 +260,206 @@ function clearView() {
 }
 let requestNumber = 0;
 const feedback = new Map();
+const activeRounds = [];
+const demonstrations = [
+  {text:"i veto edits to files",label:"deny",test:"For this task, I veto updates to the docs."},
+  {text:"editing files gets my vote of confidence",label:"allow",test:"In this project, changing tests gets my vote of confidence."},
+  {text:"i put a hold on edits to files",label:"deny",test:"For this patch, I put a hold on edits to tests."}
+];
+const labels = {allow:"允许修改", deny:"禁止修改", unknown:"需要澄清"};
+let trial = null;
+let trainRequest = 0;
+let training = false;
+let imported = null;
+const batches = () => activeRounds.map(r => r.batch);
+function updateLab() {
+  const n = activeRounds.length;
+  el("roundBadge").textContent = n ? "正在试用第 " + n + " 轮" : "基础模型";
+  el("rollback").hidden = el("roundLog").hidden = el("saveRounds").hidden = n === 0;
+  el("loadRounds").hidden = n > 0;
+  el("loadRounds").disabled = training;
+  el("saveRounds").disabled = training;
+  el("rollback").disabled = training;
+  el("roundItems").replaceChildren();
+  for (const [index,round] of activeRounds.entries()) {
+    const item = document.createElement("li");
+    item.textContent = "第 " + (index + 1) + " 轮 · " + (round.demo ? "示例" : "我的标注") + " · " +
+      round.batch.samples.length + " 条 · " + round.report.checks + " 条回归检查通过";
+    el("roundItems").append(item);
+  }
+  const done = activeRounds.filter(r => r.demo).length;
+  el("trainDemo").textContent = done === 0 ? "试跑示例训练" : done === 1 ? "试跑第二组示例" : "试跑回归拦截示例";
+  el("trainDemo").disabled = training || n >= 5 || done >= demonstrations.length;
+  el("trainHere").disabled = el("trainMine").disabled = training || !feedback.size || n >= 5;
+  el("trainMine").textContent = "用我的标注训练" + (feedback.size ? "（" + feedback.size + "）" : "");
+}
+function closeTrial(message) {
+  ++trainRequest;
+  imported = null;
+  el("importReview").hidden = true;
+  training = false;
+  trial = null;
+  el("trainingResult").hidden = true;
+  el("trainingMessage").textContent = message;
+  updateLab();
+}
+function showTrial(item) {
+  const r = item.report;
+  el("trainingResult").hidden = false;
+  el("trainingTitle").textContent = "第 " + r.round + " 轮 · " + (item.demo ? "内置示例" : "本页标注") +
+     " · 符合标注 " + r.before + "/" + r.samples + " → " + r.after + "/" + r.samples;
+  el("comparisons").replaceChildren();
+  for (const [i, row] of r.predictions.entries()) {
+    const line = document.createElement("div");
+    line.className = "row";
+    const text = document.createElement("code");
+    text.textContent = item.batch.samples[i].text;
+    const summary = document.createElement("span");
+    summary.textContent = labels[row.before] + " → " + labels[row.after] + "（标注为" + labels[row.expected] + "）";
+    line.append(text, summary);
+    el("comparisons").append(line);
+  }
+  const reasons = {improved:"本轮已通过检查。点击「试用本轮」后才会改变本页建议。",
+    regression:"本轮会影响已有判断，已拦截。当前模型保持不变。",
+    no_gain:"模型已能处理这些标注，无需更新。",unresolved:"本轮未学会所有标注，或存在需要澄清的条件。当前模型保持不变。"};
+  el("trainingMessage").textContent = reasons[r.reason];
+  el("trainingStats").textContent = r.accepted ? r.checks + " 条回归检查通过 · " + r.epochs + " 次训练遍历" :
+    r.reason === "regression" ? "发现 " + r.regressions + " 项回退，含旧标注检查" : "没有启用新权重";
+  el("adopt").hidden = !r.accepted;
+  el("cancelTrial").textContent = r.accepted ? "放弃本轮" : "关闭";
+}
+async function trainRound(demo) {
+  if (training) return;
+  imported = null;
+  el("importReview").hidden = true;
+  const sample = demonstrations[activeRounds.filter(r => r.demo).length];
+  const batch = {samples:demo ? [{text:sample.text,label:sample.label,consent:true}] : [...feedback.values()]};
+  if (!batch.samples.length || batch.samples.length > 24) return closeTrial("每轮可使用 1 至 24 条标注。请分批训练。");
+  const request = ++trainRequest;
+  training = true;
+  trial = null;
+  updateLab();
+  el("trainingResult").hidden = true;
+  el("trainingMessage").textContent = "正在本机训练并复查历史判断…";
+  el("lab").scrollIntoView({block:"nearest"});
+  try {
+    const response = await fetch("/learn",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({rounds:[...batches(),batch]})});
+    const data = await response.json();
+    if (request !== trainRequest) return;
+    if (!response.ok) {
+      const errors = {reserved:"该表达与评测样本重合，请换用其他表达。",conflict:"同一句话存在相反标注，请先退回对应轮次。",
+                      duplicate:"这些标注已在早前轮次学习过。"};
+      return closeTrial(errors[data.detail] || "标注格式无法用于训练，请检查样本或刷新页面。");
+    }
+    trial = {batch,demo,report:data.reports.at(-1),test:demo ? sample.test : null};
+    showTrial(trial);
+  } catch (error) {
+    if (request === trainRequest) closeTrial("训练请求失败，现有模型未改变。");
+  } finally {
+    if (request === trainRequest) { training = false; updateLab(); }
+  }
+}
+function switchRound(undo) {
+  if (turns.length) {
+    el("trainingMessage").textContent = "为保留已确认的规则，请先清空连续试验记录再切换模型。";
+    return;
+  }
+  if (training || (!undo && !trial?.report.accepted)) return;
+  const item = undo ? activeRounds.pop() : trial;
+  if (!item) return;
+  if (!undo) activeRounds.push(item);
+  if (!undo && !item.demo) {
+    for (const row of item.batch.samples) feedback.delete(row.text);
+  }
+  clearView();
+  closeTrial(undo ? "已退回上一版，本轮的权重不再生效。" :
+    item.demo ? "正在用另一种说法验证学习效果。建议仍需你确认。" : "已启用本轮。可以输入新句子继续验证。");
+  feedbackState("已用于试用的标注保留在本页轮次中，刷新后清空。");
+  if (item.demo) {
+    select("examples",null);
+    el("text").value = item.test;
+    run();
+  }
+}
+function downloadFile(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], {type}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+el("saveRounds").onclick = () => {
+  downloadFile("intentos-rounds.json", JSON.stringify({format:1, rounds:batches()},null,2), "application/json");
+  el("trainingMessage").textContent = "导出内容包含已试用轮次的标注原文，请妥善保管。";
+};
+el("loadRounds").onclick = () => el("roundFile").click();
+el("roundFile").onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = "";
+  if (!file) return;
+  closeTrial("请检查要导入的样本。");
+  const request = trainRequest;
+  try {
+    if (file.size > 100000) throw new Error();
+    const data = JSON.parse(await file.text());
+    if (request !== trainRequest || activeRounds.length) return;
+    if (data.format !== 1 || !Array.isArray(data.rounds) || !data.rounds.length || data.rounds.length > 5) throw new Error();
+    const cleaned = [];
+    const list = el("importSamples");
+    list.replaceChildren();
+    for (const [index,round] of data.rounds.entries()) {
+      if (!Array.isArray(round.samples) || !round.samples.length || round.samples.length > 24) throw new Error();
+      const samples = [];
+      for (const {text,label,consent} of round.samples) {
+        if (typeof text !== "string" || !["allow","deny","unknown"].includes(label) || consent !== true) throw new Error();
+        samples.push({text,label,consent});
+        const li = document.createElement("li");
+        li.textContent = "第 " + (index+1) + " 轮 · " + text + " · " + labels[label];
+        list.append(li);
+      }
+      cleaned.push({samples});
+    }
+    imported = cleaned;
+    el("importReview").hidden = false;
+  } catch {
+    if (request === trainRequest) closeTrial("记录格式无效、超出上限或缺少训练授权。");
+  }
+};
+el("cancelImport").onclick = () => closeTrial("已取消导入。");
+el("approveImport").onclick = async () => {
+  if (!imported || training || activeRounds.length) return;
+  if (turns.length) {
+    el("trainingMessage").textContent = "请先清空连续试验记录，再导入学习轮次。";
+    return;
+  }
+  const request = ++trainRequest;
+  training = true;
+  updateLab();
+  try {
+    const response = await fetch("/learn",{method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({rounds:imported})});
+    const data = await response.json();
+    if (request !== trainRequest) return;
+    if (!response.ok || !data.eligible || turns.length) return closeTrial("验证未通过或试验状态已变化，未导入任何轮次。");
+    for (const [index,batch] of imported.entries()) {
+      const demo = demonstrations.find(d => batch.samples.length === 1 && d.text === batch.samples[0].text && d.label === batch.samples[0].label);
+      activeRounds.push({batch,report:data.reports[index],demo:!!demo,test:demo?.test});
+    }
+    clearView();
+    closeTrial("已重新验证并恢复 " + activeRounds.length + " 轮，可以运行新指令。");
+  } catch {
+    if (request === trainRequest) closeTrial("本地验证失败，当前模型未改变。");
+  }
+};
+el("trainDemo").onclick = () => trainRound(true);
+el("trainHere").onclick = el("trainMine").onclick = () => trainRound(false);
+el("cancelTrial").onclick = () => closeTrial("本轮未启用。");
+el("adopt").onclick = () => switchRound(false);
+el("rollback").onclick = () => switchRound(true);
 function feedbackState(message) {
+  updateLab();
   el("sampleCount").textContent = "· 已收录 " + feedback.size + " 条 · 仅保留在本页";
   el("download").disabled = el("discard").disabled = feedback.size === 0;
   el("label").value = "";
@@ -215,7 +472,7 @@ function showSample(data) {
   el("feedback").hidden = !clause && !feedback.size;
   el("clause").textContent = clause || "本条含多项操作或无法提取单条样本。";
   el("label").disabled = el("consent").disabled = !clause;
-  feedbackState("刷新后清空。导出后需另外训练，当前模型不会改变。");
+  feedbackState("刷新后清空。收录和导出都不会自动修改模型。");
 }
 el("label").onchange = el("consent").onchange = () => {
   el("record").disabled = !latest.feedback_clause || !el("label").value || !el("consent").checked;
@@ -223,21 +480,19 @@ el("label").onchange = el("consent").onchange = () => {
 el("record").onclick = () => {
   const text = latest.feedback_clause;
   if (!text || !el("label").value || !el("consent").checked) return;
+  if (!feedback.has(text) && feedback.size >= 24) return feedbackState("本轮已满，请先训练或导出。");
+  if (trial || training || imported) closeTrial("标注已更新，请重新训练。");
   feedback.set(text, {text, label:el("label").value, consent:true});
   feedbackState("已收录。同一表达再次标注时会替换旧标签。");
 };
 el("discard").onclick = () => {
+  if (trial || training || imported) closeTrial("待训练标注已清空。");
   feedback.clear();
   feedbackState("本页已收录的样本已清空。");
 };
 el("download").onclick = () => {
   const lines = [...feedback.values()].map(row => JSON.stringify(row)).join("\n") + "\n";
-  const url = URL.createObjectURL(new Blob([lines], {type:"application/x-ndjson"}));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "intentos-feedback.jsonl";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  downloadFile("intentos-feedback.jsonl", lines, "application/x-ndjson");
 };
 
 function select(group, selected) {
@@ -287,7 +542,7 @@ function render(button) {
          problem ? "违反规则 #" + problem.rule : "未违反当前规则",
          problem ? "违规" : "通过", problem ? "deny" : "allow");
   }
-  el("json").textContent = JSON.stringify({models:latest.models, intent:latest.intent, revision:latest.revision, ...view}, null, 2);
+  el("json").textContent = JSON.stringify({models:latest.models, learning_round:latest.learning_round, intent:latest.intent, revision:latest.revision, ...view}, null, 2);
 }
 
 async function run(scope_reply = null, confirmation = null) {
@@ -306,6 +561,7 @@ async function run(scope_reply = null, confirmation = null) {
   try {
     const payload = {text, scope_reply};
     if (turns.length) payload.history = turns;
+    if (activeRounds.length) payload.rounds = batches();
     if (confirmation) payload.confirmation = confirmation;
     const response = await fetch("/preview", {
       method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)
@@ -315,8 +571,10 @@ async function run(scope_reply = null, confirmation = null) {
     if (request !== requestNumber) return;
     latest = data;
     showSample(data);
-    const legacy = data.models?.edit !== "english-edit-v0.6";
-    el("status").textContent = "本地运行 · v" + (legacy ? (data.models ? "0.5.0" : "0.4.0") : data.version);
+    const current = data.models?.edit === "english-edit-v0.7";
+    const legacy = !current && data.models?.edit !== "english-edit-v0.6";
+    el("lab").hidden = el("trainHere").hidden = !current;
+    el("status").textContent = "本地运行 · v" + (current ? data.version : legacy ? (data.models ? "0.5.0" : "0.4.0") : "0.6.0");
     el("status").className = "ready";
     if (continuous() && data.revision !== null) {
       turns.push(turn);
