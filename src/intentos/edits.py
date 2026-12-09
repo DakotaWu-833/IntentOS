@@ -16,6 +16,26 @@ def features(clause: str) -> list[str]:
                      for i in range(len(frame)-n+1)]
 
 
+# Share statistical evidence among inflections while keeping the surrounding
+# modal, subject, tense and negation visible to the student.
+_VARIANTS = {
+    "edit": "edit change modify revise alter adjust amend tweak update patch correct rewrite rework",
+    "edits": "edits changes revisions modifications adjustments alterations amendments updates tweaks corrections",
+    "editing": "editing changing modifying revising altering adjusting amending tweaking updating rewriting",
+    "edited": "edited changed modified revised altered adjusted amended updated rewritten touched",
+    "permission": "permission authorization consent approval",
+    "okay": "ok okay fine alright acceptable",
+    "permitted": "allowed permitted authorized",
+    "untouched": "unchanged untouched unmodified intact",
+}
+_LEMMA = {word: key for key, group in _VARIANTS.items() for word in group.split()}
+
+
+def shared_features(clause: str) -> list[str]:
+    words = [_LEMMA.get(w, w) for w in clause.split() if w not in {"kindly", "please"}]
+    return features(" ".join(words))
+
+
 def probabilities(weights, tokens):
     scores = [0.0] * len(LABELS)
     for token in tokens:
@@ -35,11 +55,12 @@ class EnglishEditModel:
         data = json.loads(source.read_text(encoding="utf-8"))
         if tuple(data["labels"]) != LABELS:
             raise ValueError("Unexpected edit model labels.")
+        self.encode = {"word": features, "shared": shared_features}[data.get("encoding", "word")]
         self.weights = data["weights"]
         self.threshold = data["threshold"]
 
     def scores(self, clause: str) -> list[float]:
-        return probabilities(self.weights, features(clause))
+        return probabilities(self.weights, self.encode(clause))
 
     def predict_edit(self, clause: str) -> bool | None:
         scores = self.scores(clause)

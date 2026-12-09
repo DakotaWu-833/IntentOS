@@ -62,7 +62,10 @@ UNSAFE = re.compile(
     r"run|build|delete|remove|add|read(?![ -]only)|publish|execute|rename|move|review|check|"
     r"view|inspect|show|fix|create|write|install|deploy|browse|skip|open(?! (?:for|to) )|code|config|source|readme|"
     r"forget|unsure|said|saying|say|assume|asked|think|thought|told|decided|know|wonder|"
-    r"was|were|used to|need to change|have to change)\b"
+    r"was|were|used to|need to change|have to change|already|previously|earlier|"
+    r"you made|we made|you did|we did|have made|had made|did make|turned out|"
+    r"nothing (?:prevents|stops|prohibits)|no reason to|not object|not opposed|"
+    r"withdrawing|withdraw|revoking|revoke|tell me|explain why)\b"
 )
 NEGATION = re.compile(r"\b(?:not|never|no|cannot|avoid|without|forbid)\b|n't\b")
 # Allow a single negative cue only when its expected direction is unambiguous.

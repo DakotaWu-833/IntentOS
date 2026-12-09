@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.7.0 — Multi-round learning and a smaller English model
+
+The playground can now learn from explicitly labeled clauses over up to five local rounds. Each candidate must improve the new labels, fit all of them and preserve prior decisions across 324 regression cases and earlier labels. Review a trial, test a paraphrase, roll back, or export the rounds for later revalidation. Trials leave shared weights and stored rules unchanged.
+
+We trained two teachers on 6,000 English clauses, including 900 mined examples. The distilled model uses 38% less space than the previous portable weights. On 72 newly reserved authored clauses, raw classification rose from 42 to 54 correct. The first SDK replay produced 31 correct suggestions and three wrong ones. Clarification checks addressed those three mistakes. The subsequent regression replay still missed 17 of 48 valid permissions. [Methods, first-pass results and limitations](research/REFINEMENT.md).
+
 ## v0.6.0 — English generalization and project exceptions
 
 The portable and LoRA edit classifiers were retrained on 2,400 English clauses including 2,253 template-generated combinations. The portable classifier improved from 53/90 to 68/90 on the same authored challenge and from 22/36 to 29/36 on a second audit. Three incorrect audit suggestions triggered additional clarification guards. The final audit replay offered 16 of 24 valid permissions, clarified the other eight and made no unexpected writes. The corrected replay is a regression check.

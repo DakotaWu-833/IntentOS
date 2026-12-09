@@ -30,10 +30,20 @@ jobs:
           python research/edit_corpus.py
           git diff --exit-code research/data/generalization/train.tsv
           python research/train_generalization.py --out /tmp/english-06
-          cmp src/intentos/english_edit.json /tmp/english-06/english_edit.json
+          cmp models/english-edit-v0.6/english_edit.json /tmp/english-06/english_edit.json
           diff -u research/results/edits-v0.6.json /tmp/english-06/evaluation.json
-          python research/generalization_replay.py > /tmp/generalization.json
+          python research/generalization_replay.py --model models/english-edit-v0.6/english_edit.json > /tmp/generalization.json
           diff -u research/results/generalization-v0.6.json /tmp/generalization.json
-          python research/audit.py > /tmp/audit.json
+          python research/audit.py --model models/english-edit-v0.6/english_edit.json > /tmp/audit.json
           diff -u research/results/audit-regression-v0.6.json /tmp/audit.json
+      - name: Reproduce hard-example selection and distillation from frozen soft targets
+        run: |
+          python research/refine.py --out /tmp/refine
+          cmp research/data/refinement/mined.tsv /tmp/refine/mined.tsv
+          diff -u research/results/stages-v0.7.json /tmp/refine/stages.json
+          python research/distill.py --data research/data/refinement --teacher /tmp/refine/mined/english_edit.json --out /tmp/students
+          cmp src/intentos/english_edit.json /tmp/students/student-4.json
+          diff -u research/results/students-v0.7.json /tmp/students/students.json
+          python research/refinement_replay.py > /tmp/refinement.json
+          diff -u research/results/refinement-regression-v0.7.json /tmp/refinement.json
       - run: intentos demo

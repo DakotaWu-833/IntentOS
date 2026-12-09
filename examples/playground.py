@@ -13,6 +13,7 @@ from intentos.api import create_app
 from intentos.coding import verify
 from intentos.compiler import feedback_clause
 from intentos.types import ContractModel
+from intentos.learning import Batch, LocalTrainer
 
 
 OWNER = Identity(tenant="playground", user="local")
@@ -32,8 +33,20 @@ if snapshot := os.getenv("INTENTOS_BASE_SNAPSHOT"):
     SCOPES = EnglishScopeModel(Path(__file__).resolve().parents[1] / "models/english-scope-v0.2", snapshot)
 
 
-def new_memory():
-    return ScopeMem(provider=SCOPES, edit_provider=EDITS)
+def load_checks():
+    data = Path(__file__).resolve().parents[1] / "research/data"
+    for file in ("generalization/dev.tsv", "generalization/challenge.tsv", "generalization/audit.tsv",
+                 "edits/test.tsv", "refinement/dev.tsv", "refinement/final.tsv"):
+        for line in (data / file).read_text().splitlines():
+            label, text = line.split("\t")
+            yield text, label
+
+
+TRAINER = LocalTrainer(EDITS, load_checks())
+
+
+def new_memory(model=EDITS):
+    return ScopeMem(provider=SCOPES, edit_provider=model)
 
 
 app = create_app(new_memory(), lambda: OWNER)
@@ -45,7 +58,26 @@ class Turn(ContractModel):
     confirmation: EditProposal | None = None
 
 
+class LearningRun(ContractModel):
+    rounds: tuple[Batch, ...] = Field(min_length=1, max_length=5)
+
+
+def replay_learning(rounds):
+    try:
+        return TRAINER.replay(rounds)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.post("/learn")
+def learn(request: LearningRun):
+    """Return a comparison only. A trial never changes shared server state."""
+    _, reports = replay_learning(request.rounds)
+    return {"reports": reports, "eligible": len(reports) == len(request.rounds) and reports[-1]["accepted"]}
+
+
 class Preview(Turn):
+    rounds: tuple[Batch, ...] = Field(default=(), max_length=5)
     history: list[Turn] = Field(default_factory=list, max_length=19)
 
 
@@ -57,7 +89,12 @@ def playground():
 @app.post("/preview")
 def preview(request: Preview):
     """Replay only this tab's supplied history into an isolated temporary store."""
-    memory = new_memory()
+    model = EDITS
+    if request.rounds:
+        model, reports = replay_learning(request.rounds)
+        if len(reports) != len(request.rounds) or not reports[-1]["accepted"]:
+            raise HTTPException(409, "Cannot preview an unvalidated round.")
+    memory = new_memory(model)
     try:
         for index, turn in enumerate([*request.history, request]):
             intent, revision = memory.correct(OWNER, CURRENT, turn.text, f"preview-{index}", index,
@@ -70,8 +107,8 @@ def preview(request: Preview):
             checks = {path: verify(contract, {}, {path: "changed"}) for path in FILES} if contract.revision else {}
             views[name] = {"context": context, "contract": contract, "checks": checks}
         return {"version": version("intentos-scopemem"), "intent": intent,
-                "models": {"edit": "english-edit-v0.6", "scope": "english-scope-v0.2" if SCOPES else None},
-                "revision": revision, "views": views, "feedback_clause": feedback_clause(request.text)}
+                "models": {"edit": "english-edit-v0.7", "scope": "english-scope-v0.2" if SCOPES else None},
+                "learning_round": len(request.rounds), "revision": revision, "views": views, "feedback_clause": feedback_clause(request.text)}
     except RevisionConflict as exc:
         raise HTTPException(409, str(exc)) from exc
     finally:

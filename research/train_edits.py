@@ -23,11 +23,11 @@ def load_data():
     return splits
 
 
-def compact(train, out):
+def compact(train, out, epochs=50):
     weights = {}
     rng = random.Random(SEED)
     rows = [(features(x), y) for x, y in train]
-    for epoch in range(50):
+    for epoch in range(epochs):
         rng.shuffle(rows)
         for tokens, target in rows:
             scores = probabilities(weights, tokens)

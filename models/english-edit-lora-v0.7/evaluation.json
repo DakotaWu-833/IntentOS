@@ -1,0 +1,17 @@
+{
+  "base": "google/bert_uncased_L-2_H-128_A-2",
+  "revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+  "labels": [
+    "allow",
+    "deny",
+    "unknown"
+  ],
+  "seed": 41,
+  "train_count": 6000,
+  "epochs": 8,
+  "threshold": 0.81,
+  "total": 81,
+  "raw_correct": 74,
+  "offered": 50,
+  "wrong_offers": 2
+}
