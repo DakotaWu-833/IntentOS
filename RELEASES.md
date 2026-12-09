@@ -1,5 +1,13 @@
 # Release notes
 
+## v0.5.0 — Reviewable English edit suggestions
+
+The local playground now understands indirect edit preferences such as “fair game” and “off limits”. It shows the proposed permissions and scope for review. Confirmed pairs commit together. The optional continuous preview holds up to 20 turns in one tab and supports undo. Refreshing clears the session.
+
+The SDK enables this feature with `ScopeMem(edit_provider=EnglishEditModel())`. REST clients confirm by echoing the proposal with the original correction. The explicit compiler now asks for clarification when a scoped instruction ends in a question mark.
+
+Two classifiers were trained on 150 authored clauses. The portable classifier scored 30/45 and BERT LoRA scored 31/45 before abstention on a separate clause test. The portable model offered more correct suggestions at zero development errors. On 30 authored full instructions the integrated compiler produced 18 matching proposals and 12 appropriate clarification requests. Both known v0.4 misses now produce correct review prompts. Human review remains required. See [the evaluation and limitations](https://github.com/DakotaWu-833/IntentOS/blob/v0.5.0/research/EDIT_MODEL_CARD.md).
+
 ## v0.4.0 — Atomic English compound corrections
 
 The SDK and REST endpoint accept two explicit English test/documentation edit preferences with one shared scope. A successful pair creates two independently revocable rules in one revision. Unsupported or conflicting clauses return a clarification question before either rule is written.

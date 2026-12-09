@@ -1,0 +1,30 @@
+allow	the files are fair game
+allow	edits to files are fine
+allow	feel free to update the files
+allow	it's okay to change the files
+allow	the files are open for changes
+allow	changes to files are permitted
+allow	you have permission to edit files
+allow	you may touch files
+allow	i welcome edits to files
+allow	the files can be modified
+deny	the files are off limits
+deny	leave the files as they are
+deny	don't touch the files
+deny	please keep the files intact
+deny	hands off the files
+deny	files may not be edited
+deny	files are not fair game
+deny	no changes to files
+deny	avoid editing the files
+deny	editing files is prohibited
+unknown	files might be editable
+unknown	please inspect files
+unknown	files are perfect
+unknown	can we change files
+unknown	please add files
+unknown	i'm not sure about the files
+unknown	files are fine as they are
+unknown	read files
+unknown	the files are not off limits
+unknown	run all the files

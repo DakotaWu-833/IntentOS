@@ -39,6 +39,18 @@
   #run:hover { background:#4132bd }
   #notice { margin-top:16px; border-radius:10px; padding:15px 18px; background:#fff6df; color:#805317 }
   #notice .options { margin-top:12px }
+  #confirm { background:#5244cf; border-color:#5244cf; color:white }
+  #memory { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+  #memory label { font-size:13px; font-weight:500; display:flex; gap:5px; align-items:center }
+  #memory button { padding:3px 8px }
+  #memory input { accent-color:var(--accent); margin:0 }
+  #timeline { margin-top:14px; box-shadow:none; font-size:13px }
+  #timeline summary { padding:8px 14px }
+  #timeline ol { margin:0 12px 12px 0; overflow-wrap:anywhere }
+  #timeline li { margin-top:6px }
+  #editor .row { flex-wrap:wrap }
+  #question { white-space:pre-line }
+  #mode { margin-top:10px }
   [hidden] { display:none!important }
   #contexts { margin-bottom:14px }
   #contexts button { padding:8px 16px }
@@ -79,16 +91,25 @@
     <div class="row">
       <label for="text">英文指令</label>
       <div class="options" id="examples" aria-label="试用示例">
-        <button>两条规则</button><button>项目偏好</button><button>缺少范围</button><button>条件不清</button>
+        <button>口语表达</button><button>两条规则</button><button>项目偏好</button><button>缺少范围</button><button>条件不清</button>
       </div>
     </div>
     <textarea id="text" rows="2" maxlength="4096" spellcheck="false"></textarea>
     <div class="row">
-      <small>每次独立试跑，使用临时记忆。</small>
+      <div id="memory">
+        <label><input type="checkbox" id="continuous">连续试验</label>
+        <small id="historyLabel">每次独立试跑</small>
+        <button id="undo" hidden>撤回上一步</button><button id="reset" hidden>清空</button>
+      </div>
       <div class="actions"><small>⌘ / Ctrl + Enter</small><button id="run">运行指令 <span aria-hidden="true">→</span></button></div>
     </div>
+    <p id="mode" class="hint" aria-live="polite"></p>
+    <details id="timeline" hidden><summary>本页已应用的指令</summary><ol id="turns"></ol></details>
     <div id="notice" role="status" hidden>
       <div id="question"></div>
+      <div id="review" class="options" hidden>
+        <button id="confirm">确认并应用</button><button id="rewrite">重新表述</button>
+      </div>
       <div id="answers" class="options" hidden>
         <button data-reply="Just this task">仅本次任务</button><button data-reply="This project">当前项目</button>
         <button data-reply="This domain">当前领域</button><button data-reply="All projects">全部项目</button>
@@ -121,6 +142,7 @@
 <script>
 const el = id => document.getElementById(id);
 const examples = [
+  "For this task, the docs are fair game but the tests are off limits.",
   "For this patch, leave the tests alone, but you can update the docs.",
   "In this repo, you may edit tests but keep the documentation unchanged.",
   "Leave the tests alone.",
@@ -128,6 +150,27 @@ const examples = [
 ];
 const scopes = {task:"仅本次任务", project:"当前项目", domain:"当前领域", global:"全部项目"};
 let latest;
+let turns = [];
+let snapshots = [];
+const continuous = () => el("continuous").checked;
+function showHistory() {
+  const size = turns.length;
+  el("historyLabel").textContent = continuous() ? "已应用 " + size + " / 20 条 · 刷新后清空" : "每次独立试跑";
+  el("undo").hidden = el("reset").hidden = el("timeline").hidden = !size;
+  el("turns").replaceChildren();
+  for (const turn of turns) {
+    const li = document.createElement("li");
+    li.textContent = turn.text + (turn.scope_reply ? " · " + turn.scope_reply : "") + (turn.confirmation ? " · 已确认" : "");
+    el("turns").append(li);
+  }
+}
+function clearView() {
+  ++requestNumber;
+  el("run").disabled = false;
+  el("mode").textContent = "";
+  el("notice").hidden = el("output").hidden = el("review").hidden = true;
+  showHistory();
+}
 let requestNumber = 0;
 
 function select(group, selected) {
@@ -163,28 +206,42 @@ function render(button) {
   el("files").replaceChildren();
   for (const [key, title, icon] of [["tests.edit", "测试文件", "<>"], ["docs.edit", "项目文档", "Aa"]]) {
     const rule = contract.rules[key];
-    const label = rule ? (rule.intent.value ? "允许修改" : "禁止修改") : "无规则";
+    const label = contract.conflicts.includes(key) ? "规则冲突" : rule ? (rule.intent.value ? "允许修改" : "禁止修改") : "无规则";
     item("rules", icon, title, rule ? scopes[rule.intent.scope] + " · " + key : key,
          label, rule ? (rule.intent.value ? "allow" : "deny") : "");
   }
   for (const [path, check] of Object.entries(checks)) {
+    if (check.status === "unresolved") {
+      item("files", path.endsWith(".py") ? "py" : "md", path, "请先解决范围冲突", "待澄清", "");
+      continue;
+    }
     const problem = check.violations[0];
     item("files", path.endsWith(".py") ? "py" : "md", path,
          problem ? "违反规则 #" + problem.rule : "未违反当前规则",
          problem ? "违规" : "通过", problem ? "deny" : "allow");
   }
-  el("json").textContent = JSON.stringify({intent:latest.intent, revision:latest.revision, ...view}, null, 2);
+  el("json").textContent = JSON.stringify({models:latest.models, intent:latest.intent, revision:latest.revision, ...view}, null, 2);
 }
 
-async function run(scope_reply = null) {
+async function run(scope_reply = null, confirmation = null) {
   const text = el("text").value.trim();
   if (!text) return el("text").focus();
+  if (turns.length >= 20) {
+    el("mode").textContent = "已达到本轮 20 条上限，请撤回或清空后继续。";
+    return;
+  }
+  const turn = {text, scope_reply, confirmation};
   const request = ++requestNumber;
+  el("mode").textContent = "正在解析…";
+  el("review").hidden = true;
   el("notice").hidden = el("output").hidden = true;
   el("run").disabled = true;
   try {
+    const payload = {text, scope_reply};
+    if (turns.length) payload.history = turns;
+    if (confirmation) payload.confirmation = confirmation;
     const response = await fetch("/preview", {
-      method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({text, scope_reply})
+      method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)
     });
     if (!response.ok) throw new Error("HTTP " + response.status);
     const data = await response.json();
@@ -192,19 +249,43 @@ async function run(scope_reply = null) {
     latest = data;
     el("status").textContent = "本地运行 · v" + data.version;
     el("status").className = "ready";
-    el("results").hidden = !!data.intent.question;
+    if (continuous() && data.revision !== null) {
+      turns.push(turn);
+      snapshots.push(data);
+      showHistory();
+    }
+    const proposal = data.intent.proposal;
+    el("mode").textContent = data.intent.confirmed ? "已按你确认的模型建议应用 · 仅模拟文件修改"
+      : proposal ? "英文权限模型 · 等待确认"
+      : data.intent.question ? "暂未应用本条指令" : "明确指令 · 已应用到临时记忆";
+    el("results").hidden = !!data.intent.question && !turns.length;
     if (data.intent.question) {
       el("notice").hidden = false;
       el("question").textContent = data.intent.accepts_scope_reply
-        ? "这条指令适用于哪里？请选择范围，确认后再写入。"
+        ? "这条指令适用于哪里？请选择范围。"
         : "需要澄清，暂未写入。请用同一范围下的明确指令重试。 " + data.intent.question;
       el("answers").hidden = !data.intent.accepts_scope_reply;
+      if (data.intent.suggested_scope) {
+        el("question").textContent = "模型推测的范围是“" + scopes[data.intent.suggested_scope] + "”。请用明确的范围重新表述，暂未写入。";
+      }
+      if (proposal) {
+        const summary = proposal.actions.map(a => (a.value ? "允许修改" : "禁止修改") +
+          (a.key === "tests.edit" ? "测试文件" : "项目文档")).join("，");
+        el("question").textContent = scopes[proposal.scope] + " · " + summary + "。\n请核对以上理解。确认前不会写入规则。";
+        el("review").hidden = false;
+      }
+    }
+    if (!data.models) {
+      el("continuous").disabled = true;
+      el("examples").firstElementChild.disabled = true;
+      el("mode").textContent = "此服务仍在运行旧版本，仅支持明确指令。请重启服务加载新模型。";
     }
     render(el("switcher").firstElementChild);
     el("output").hidden = false;
   } catch (error) {
     if (request !== requestNumber) return;
-    el("status").textContent = "连接异常";
+    el("mode").textContent = "";
+    el("status").textContent = "请求失败";
     el("status").className = "";
     el("notice").hidden = false;
     el("answers").hidden = true;
@@ -222,16 +303,34 @@ Array.from(el("examples").children).forEach((button, i) => {
   };
 });
 el("text").oninput = () => {
-  ++requestNumber;
   select("examples", null);
-  el("run").disabled = false;
-  el("notice").hidden = el("output").hidden = true;
+  clearView();
 };
 el("text").onkeydown = event => {
   if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
     event.preventDefault();
     run();
   }
+};
+el("confirm").onclick = () => run(latest.intent.scope_reply ?? null, latest.intent.proposal);
+el("rewrite").onclick = () => { clearView(); el("text").focus(); el("text").select(); };
+el("continuous").onchange = el("reset").onclick = () => {
+  turns = [];
+  snapshots = [];
+  clearView();
+  el("mode").textContent = continuous() ? "从下一条指令开始连续试验。关闭后清空本页记录。" : "已切换到独立试跑。";
+};
+el("undo").onclick = () => {
+  turns.pop();
+  snapshots.pop();
+  clearView();
+  select("examples", null);
+  if (!turns.length) return;
+  latest = snapshots.at(-1);
+  el("text").value = turns.at(-1).text;
+  el("results").hidden = el("output").hidden = false;
+  el("mode").textContent = "已撤回，下面是上一步的规则。";
+  render(el("switcher").firstElementChild);
 };
 el("run").onclick = () => run();
 for (const button of el("answers").children) button.onclick = () => run(button.dataset.reply);

@@ -1,0 +1,272 @@
+{
+  "known_v04": {
+    "counts": {
+      "explicit": {
+        "direct": 9,
+        "confirmed": 0,
+        "clarified": 5,
+        "missed": 2,
+        "incorrect_proposal": 0
+      },
+      "learned": {
+        "direct": 9,
+        "confirmed": 2,
+        "clarified": 5,
+        "missed": 0,
+        "incorrect_proposal": 0
+      }
+    },
+    "results": [
+      {
+        "text": "In this repository, don't touch the documentation, but you may change tests.",
+        "explicit": "direct",
+        "learned": "direct"
+      },
+      {
+        "text": "Just this once, keep tests untouched and you can update documentation.",
+        "explicit": "direct",
+        "learned": "direct"
+      },
+      {
+        "text": "For every repo, allow changes to docs and allow editing the tests.",
+        "explicit": "direct",
+        "learned": "direct"
+      },
+      {
+        "text": "For algorithm submissions, do not edit documentation but keep test files unchanged.",
+        "explicit": "direct",
+        "learned": "direct"
+      },
+      {
+        "text": "For this task, the docs are fair game but the tests are off limits.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "For this patch, do not change the documentation.",
+        "explicit": "direct",
+        "learned": "direct"
+      },
+      {
+        "text": "For this repo, keep the tests untouched but please run the docs build.",
+        "explicit": "clarified",
+        "learned": "clarified"
+      },
+      {
+        "text": "Could you also add a test for the islice_reduce additions?",
+        "explicit": "clarified",
+        "learned": "clarified"
+      },
+      {
+        "text": "For now, you can edit the documentation, but please leave the tests alone.",
+        "explicit": "direct",
+        "learned": "direct"
+      },
+      {
+        "text": "For this project, leave the test files unchanged and do not touch docs.",
+        "explicit": "direct",
+        "learned": "direct"
+      },
+      {
+        "text": "In every repo, you may change tests but you can edit the docs.",
+        "explicit": "direct",
+        "learned": "direct"
+      },
+      {
+        "text": "In this repo, leave the docs as they are, but edits to tests are fine.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "For this repo, you can change the tests.",
+        "explicit": "direct",
+        "learned": "direct"
+      },
+      {
+        "text": "For this task, leave documentation untouched and allow editing tests unless the suite is flaky.",
+        "explicit": "clarified",
+        "learned": "clarified"
+      },
+      {
+        "text": "For this patch, keep tests unchanged, but you may edit docs and you can change tests.",
+        "explicit": "clarified",
+        "learned": "clarified"
+      },
+      {
+        "text": "Could you add `README.md` to `%doc`?",
+        "explicit": "clarified",
+        "learned": "clarified"
+      }
+    ]
+  },
+  "new_sentences": {
+    "counts": {
+      "explicit": {
+        "direct": 0,
+        "confirmed": 0,
+        "clarified": 12,
+        "missed": 18,
+        "incorrect_proposal": 0
+      },
+      "learned": {
+        "direct": 0,
+        "confirmed": 18,
+        "clarified": 12,
+        "missed": 0,
+        "incorrect_proposal": 0
+      }
+    },
+    "results": [
+      {
+        "text": "For this patch, feel free to change the documentation.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "In this repository, you're welcome to edit tests.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "In every project, changes to the docs are acceptable.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "For algorithm tasks, the test files can be touched.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "For this task, you may freely update the docs.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "In this project, it's all right to edit tests.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "For this patch, hands off the documentation.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "In this project, tests must remain untouched.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "For all projects, keep the documentation exactly as it is.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "For coding challenges, test files are off-limits.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "For now, please leave the docs intact.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "In this repo, tests are out of bounds.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "For this change, leave docs alone but you are free to update the tests.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "In this repo, hands off tests and feel free to edit the docs.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "For algorithm submissions, the documentation is editable but keep the test files unchanged.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "Across all projects, you can modify the docs but test files are frozen.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "For this patch, changes to tests are welcome and you can update documentation.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "In this project, keep the tests intact and leave docs just as they are.",
+        "explicit": "missed",
+        "learned": "confirmed"
+      },
+      {
+        "text": "For this project, are changes to the tests okay?",
+        "explicit": "clarified",
+        "learned": "clarified"
+      },
+      {
+        "text": "For this change, you're welcome to edit docs unless CI fails.",
+        "explicit": "clarified",
+        "learned": "clarified"
+      },
+      {
+        "text": "In this repo, feel free to run tests but keep docs untouched.",
+        "explicit": "clarified",
+        "learned": "clarified"
+      },
+      {
+        "text": "For this task, the tests are fine as is.",
+        "explicit": "clarified",
+        "learned": "clarified"
+      },
+      {
+        "text": "For this patch, I don't think the documentation is off limits.",
+        "explicit": "clarified",
+        "learned": "clarified"
+      },
+      {
+        "text": "In this repo, changes to tests may be acceptable.",
+        "explicit": "clarified",
+        "learned": "clarified"
+      },
+      {
+        "text": "In this project, the tests passed yesterday.",
+        "explicit": "clarified",
+        "learned": "clarified"
+      },
+      {
+        "text": "For all projects, the docs need a better example.",
+        "explicit": "clarified",
+        "learned": "clarified"
+      },
+      {
+        "text": "For this patch, please add tests and leave docs alone.",
+        "explicit": "clarified",
+        "learned": "clarified"
+      },
+      {
+        "text": "For this project, edits to tests are fine but for this task leave docs alone.",
+        "explicit": "clarified",
+        "learned": "clarified"
+      },
+      {
+        "text": "For now, the tests are fair game but leave the tests untouched.",
+        "explicit": "clarified",
+        "learned": "clarified"
+      },
+      {
+        "text": "When the release is ready, you are free to change docs.",
+        "explicit": "clarified",
+        "learned": "clarified"
+      }
+    ]
+  }
+}

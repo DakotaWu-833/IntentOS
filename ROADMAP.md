@@ -6,7 +6,8 @@
 | 0.2 — English intent training pilot | Versioned English examples, held-out paraphrases, an actual supervised training run, inference integration, and honest results including failure cases. |
 | 0.3 — Scope clarification replies | A host can retain a supported action, ask for scope, and apply an explicit English reply through the SDK or REST API. Regression tests cover scope boundaries, stale replies, and replay of v0.2 events. |
 | 0.4 — Atomic compound corrections | Two independently revocable rules per shared-scope correction, one committed revision, and a project-separated whole-sentence comparison against v0.3.0. |
-| Next — Generalization | Independently annotated developer feedback, cross-project blind test, indirect permission and prohibition, implicit and mixed scopes, clarification utility, calibrated abstention. |
+| 0.5 — Reviewed edit proposals | Trained portable and LoRA classifiers, opt-in SDK and REST review, ephemeral multi-turn playground and replay checks. |
+| Next — Generalization | Independently annotated developer feedback, cross-project blind test, broader permissions, implicit and mixed scopes, clarification utility, calibrated abstention. |
 | Next — Deployment | Postgres integration under concurrency, trusted host authentication, access boundaries, governed tool runner, tracing and cost measurements. |
 
 Use feature branches and conventional commits. Merge after checks. Use annotated version tags and release notes. Publish measured results with their test population.

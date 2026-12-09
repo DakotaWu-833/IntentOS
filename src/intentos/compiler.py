@@ -2,7 +2,11 @@
 import re
 from typing import Protocol
 
-from .types import Context, EditAction, Intent, Scope
+from .types import Context, EditAction, EditProposal, Intent, Scope
+
+
+class EditProvider(Protocol):
+    def predict_edit(self, clause: str) -> bool | None: ...
 
 
 class ScopeProvider(Protocol):
@@ -46,6 +50,32 @@ def _edit_action(text: str) -> EditAction | None:
                       value=verb.startswith(("allow", "you ")))
 
 
+TARGET = re.compile(r"\b(?:test files|tests?|documentation|docs)\b")
+# Keep conditions, mixed scopes, non-edit operations and negation traps out of
+# the classifier. A review prompt must never drop an unsupported second action.
+UNSAFE = re.compile(
+    r"\b(?:if|unless|when|while|until|except|after|before|provided|assuming|only if|"
+    r"maybe|perhaps|possibly|probably|might|may be|could|should i|whether|or|nor|and|but|"
+    r"task|patch|repo|repository|project|domain|global|always|sometimes|today|"
+    r"run|build|delete|remove|add|read|publish|execute|rename|move|review|check|"
+    r"view|inspect|show|fix|create|write|install|deploy|code|config|source|readme|"
+    r"not|never|no|cannot|avoid|forget|unsure|said|was|were|used to)\b|n't\b"
+)
+
+
+def _suggest_edit(text: str, provider: EditProvider) -> EditAction | None:
+    if (len(text) > 160 or not re.fullmatch(r"[a-z]+(?:[ '-][a-z]+)*", text)
+            or UNSAFE.search(text) or re.match(r"(?:can|is|are|do|did|will|should|may|how|why) ", text)):
+        return None
+    targets = TARGET.findall(text)
+    if len(targets) != 1:
+        return None
+    value = provider.predict_edit(TARGET.sub("files", text).replace("-", " "))
+    if value is None:
+        return None
+    return EditAction(key="tests.edit" if targets[0].startswith("test") else "docs.edit", value=value)
+
+
 SCOPE_QUESTION = "Should this apply to this task, this project, this domain, or all projects?"
 REPLY_SCOPES = {scope.value: scope for scope in Scope if scope != Scope.UNKNOWN}
 REPLY_SCOPES.update(dict.fromkeys(("this domain", "for this domain", "in this domain"), Scope.DOMAIN))
@@ -58,7 +88,8 @@ def _reply_cue(reply: str) -> str:
 
 
 def compile_intent(text: str, context: Context, provider: ScopeProvider,
-                   *, scope_reply: str | None = None) -> Intent:
+                   *, scope_reply: str | None = None,
+                   edit_provider: EditProvider | None = None) -> Intent:
     raw = text.strip()
     if not 0 < len(raw) <= 4096:
         raise ValueError("Feedback must contain 1 to 4096 characters.")
@@ -67,26 +98,38 @@ def compile_intent(text: str, context: Context, provider: ScopeProvider,
         raise ValueError("A scope reply must contain 1 to 256 characters.")
     pieces = JOIN.split(raw.lower().replace("’", "'"))
     compound = len(pieces) > 1
-    if compound and (len(pieces) != 2 or "?" in raw):
+    if "?" in raw:
+        return Intent(source=raw, question=CLARIFY_ACTIONS if compound else
+                      "Please state the edit permission as an instruction.")
+    if compound and len(pieces) != 2:
         return Intent(source=raw, question=CLARIFY_ACTIONS)
     clauses = pieces[0].split(",")
     if len(clauses) > 2:
         return Intent(source=raw, question="Which files may change, and where should this apply?")
     bare_action = len(clauses) == 1
     # Keep the punctuation accepted by earlier single-action releases on retries.
-    trim = " " if compound else (" .!" if bare_action else " .!?")
-    first = _edit_action(clauses[-1].strip(trim))
-    if first is None:
-        return Intent(source=raw, question=CLARIFY_ACTIONS if compound else
-                      "Which files may change, and where should this apply?")
-    fields = dict(source=raw, scope_reply=reply)
+    trim = " " if compound else " .!"
+    bodies = [clauses[-1].strip(trim)]
     if compound:
-        second = _edit_action(pieces[1].strip().rstrip(".!").rstrip())
-        if second is None or second.key == first.key:
-            return Intent(source=raw, question=CLARIFY_ACTIONS)
-        fields["actions"] = (first, second)
-    else:
-        fields.update(first.model_dump())
+        bodies.append(pieces[1].strip().rstrip(".!").rstrip())
+    parsed = []
+    inferred = False
+    for body in bodies:
+        action = _edit_action(body)
+        if action is None and edit_provider is not None:
+            action = _suggest_edit(body, edit_provider)
+            inferred = True
+        if action is None or (parsed and parsed[0].key == action.key):
+            return Intent(source=raw, question=CLARIFY_ACTIONS if compound else
+                          "Which files may change, and where should this apply?")
+        parsed.append(action)
+    fields = dict(source=raw, scope_reply=reply)
+    # Pending model guesses are never exposed as actionable keys or rules.
+    if not inferred:
+        if compound:
+            fields["actions"] = tuple(parsed)
+        else:
+            fields.update(parsed[0].model_dump())
     if reply is not None and not bare_action:
         return Intent(source=raw, question="Please restate the complete correction with its intended scope.")
     if bare_action and reply is None:
@@ -109,4 +152,8 @@ def compile_intent(text: str, context: Context, provider: ScopeProvider,
             question += " Restate the correction with the intended scope."
         return Intent(**pending_fields, accepts_scope_reply=bare_action,
                       suggested_scope=proposal if proposal != Scope.UNKNOWN else None, question=question)
+    if inferred:
+        proposal = EditProposal(**fields, context=context, scope=scope, actions=tuple(parsed))
+        return Intent(**fields, scope=scope, proposal=proposal,
+                      question="Confirm the proposed edit permissions and their shared scope?")
     return Intent(**fields, scope=scope)

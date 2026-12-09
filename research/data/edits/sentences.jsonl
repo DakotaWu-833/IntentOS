@@ -1,0 +1,30 @@
+{"text":"For this patch, feel free to change the documentation.","scope":"task","rules":{"docs.edit":true}}
+{"text":"In this repository, you're welcome to edit tests.","scope":"project","rules":{"tests.edit":true}}
+{"text":"In every project, changes to the docs are acceptable.","scope":"global","rules":{"docs.edit":true}}
+{"text":"For algorithm tasks, the test files can be touched.","scope":"domain","rules":{"tests.edit":true}}
+{"text":"For this task, you may freely update the docs.","scope":"task","rules":{"docs.edit":true}}
+{"text":"In this project, it's all right to edit tests.","scope":"project","rules":{"tests.edit":true}}
+{"text":"For this patch, hands off the documentation.","scope":"task","rules":{"docs.edit":false}}
+{"text":"In this project, tests must remain untouched.","scope":"project","rules":{"tests.edit":false}}
+{"text":"For all projects, keep the documentation exactly as it is.","scope":"global","rules":{"docs.edit":false}}
+{"text":"For coding challenges, test files are off-limits.","scope":"domain","rules":{"tests.edit":false}}
+{"text":"For now, please leave the docs intact.","scope":"task","rules":{"docs.edit":false}}
+{"text":"In this repo, tests are out of bounds.","scope":"project","rules":{"tests.edit":false}}
+{"text":"For this change, leave docs alone but you are free to update the tests.","scope":"task","rules":{"docs.edit":false,"tests.edit":true}}
+{"text":"In this repo, hands off tests and feel free to edit the docs.","scope":"project","rules":{"tests.edit":false,"docs.edit":true}}
+{"text":"For algorithm submissions, the documentation is editable but keep the test files unchanged.","scope":"domain","rules":{"docs.edit":true,"tests.edit":false}}
+{"text":"Across all projects, you can modify the docs but test files are frozen.","scope":"global","rules":{"docs.edit":true,"tests.edit":false}}
+{"text":"For this patch, changes to tests are welcome and you can update documentation.","scope":"task","rules":{"tests.edit":true,"docs.edit":true}}
+{"text":"In this project, keep the tests intact and leave docs just as they are.","scope":"project","rules":{"tests.edit":false,"docs.edit":false}}
+{"text":"For this project, are changes to the tests okay?","rules":{}}
+{"text":"For this change, you're welcome to edit docs unless CI fails.","rules":{}}
+{"text":"In this repo, feel free to run tests but keep docs untouched.","rules":{}}
+{"text":"For this task, the tests are fine as is.","rules":{}}
+{"text":"For this patch, I don't think the documentation is off limits.","rules":{}}
+{"text":"In this repo, changes to tests may be acceptable.","rules":{}}
+{"text":"In this project, the tests passed yesterday.","rules":{}}
+{"text":"For all projects, the docs need a better example.","rules":{}}
+{"text":"For this patch, please add tests and leave docs alone.","rules":{}}
+{"text":"For this project, edits to tests are fine but for this task leave docs alone.","rules":{}}
+{"text":"For now, the tests are fair game but leave the tests untouched.","rules":{}}
+{"text":"When the release is ready, you are free to change docs.","rules":{}}

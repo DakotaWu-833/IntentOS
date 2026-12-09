@@ -1,0 +1,150 @@
+allow	files are fair game
+allow	treat the files as fair game
+allow	feel free to edit files
+allow	feel free to change the files
+allow	files can be edited
+allow	the files may be updated
+allow	changing the files is fine
+allow	edits to the files are fine
+allow	changes to files are fine
+allow	editing files is okay
+allow	you have permission to touch the files
+allow	you have permission to change files
+allow	you are free to update files
+allow	you are welcome to modify the files
+allow	you can go ahead and edit files
+allow	i'm fine with changes to the files
+allow	i'm fine with you editing files
+allow	there's no restriction on editing the files
+allow	the files are editable
+allow	files are open for changes
+allow	the files are open to edits
+allow	go ahead with edits to files
+allow	it is ok to touch files
+allow	it's fine to modify the files
+allow	it's okay to edit files
+allow	you may modify files
+allow	you can touch the files
+allow	you may freely edit files
+allow	updates to files are allowed
+allow	edits to the files are permitted
+allow	i allow changes to the files
+allow	files are in scope for edits
+allow	it is fine to change files
+allow	there's no need to avoid editing files
+allow	you have my approval to edit files
+allow	i'm happy for you to edit the files
+allow	files are fair game for edits
+allow	consider files fair game
+allow	changes to the files are acceptable
+allow	the files can be touched
+allow	you can revise files
+allow	feel free to revise files
+allow	modifying files is allowed
+allow	it's all right to edit the files
+allow	i don't mind changes to files
+allow	updates to the files are welcome
+allow	you are allowed to edit the files
+allow	it's safe to edit files
+allow	you have the green light to edit files
+allow	it's fine to update files
+deny	files are off limits
+deny	treat the files as off limits
+deny	the files are strictly off limits
+deny	please leave files as they are
+deny	keep the files as they are
+deny	leave files just as they are
+deny	files must stay as they are
+deny	keep your hands off the files
+deny	hands off files
+deny	do not modify files
+deny	please don't touch files
+deny	you can't edit the files
+deny	editing files is not allowed
+deny	the files are not editable
+deny	files are read only
+deny	the files are read-only
+deny	leave the files alone
+deny	please keep files intact
+deny	the files must remain untouched
+deny	files should stay unchanged
+deny	please avoid changing the files
+deny	avoid touching files
+deny	no changes to the files
+deny	no edits to files
+deny	i forbid edits to the files
+deny	do not make any changes to files
+deny	you must not edit files
+deny	files cannot be edited
+deny	the files are out of bounds
+deny	edits to files are forbidden
+deny	the files are not fair game
+deny	changes to files are not fine
+deny	changing the files is not okay
+deny	never touch the files
+deny	please don't modify the files
+deny	you are not allowed to touch files
+deny	the files should be left alone
+deny	edits to the files are prohibited
+deny	the files are frozen
+deny	keep files exactly as they are
+deny	don't make edits to files
+deny	files are protected from changes
+deny	please refrain from editing the files
+deny	edits to files aren't allowed
+deny	files are off limits for edits
+deny	do not update the files
+deny	leave files intact
+deny	don't mess with the files
+deny	you have no permission to edit files
+deny	keep away from the files
+unknown	run the files
+unknown	please read the files
+unknown	are files editable
+unknown	can i edit the files
+unknown	should files be off limits
+unknown	you can edit files if needed
+unknown	files are fine
+unknown	please update the files
+unknown	change the files
+unknown	i need more files
+unknown	add files
+unknown	delete the files
+unknown	remove all files
+unknown	move the files
+unknown	files are important
+unknown	files are broken
+unknown	files are green
+unknown	check the files
+unknown	files already changed
+unknown	you edited the files
+unknown	we might edit files
+unknown	perhaps files are fair game
+unknown	files might be off limits
+unknown	changing files was fine
+unknown	file the files
+unknown	show me the files
+unknown	are edits to files allowed
+unknown	how do you edit the files
+unknown	i don't know about editing files
+unknown	let's discuss the files
+unknown	make sure the files pass
+unknown	build the files
+unknown	publish the files
+unknown	files used to be editable
+unknown	the files are ready
+unknown	i'm unsure about the files
+unknown	you're not forbidden to change files
+unknown	i don't want you to avoid the files
+unknown	don't leave files unchanged
+unknown	files are not off limits
+unknown	do not forget the files
+unknown	there are no files
+unknown	you can review files
+unknown	run files before committing
+unknown	the files look good
+unknown	send me the files
+unknown	please fix files
+unknown	should i keep the files as they are
+unknown	files can be read
+unknown	feel free to view the files

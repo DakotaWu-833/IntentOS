@@ -36,6 +36,15 @@ class EditAction(ContractModel):
     value: bool
 
 
+class EditProposal(ContractModel):
+    """Reviewable permissions tied to their original text and execution context."""
+    source: str
+    context: Context
+    scope: Scope
+    actions: tuple[EditAction] | tuple[EditAction, EditAction]
+    scope_reply: str | None = None
+
+
 class Intent(ContractModel):
     source: str
     key: EditKey | None = None
@@ -47,10 +56,17 @@ class Intent(ContractModel):
     accepts_scope_reply: bool = False
     scope_reply: str | None = None
 
+    proposal: EditProposal | None = None
+    confirmed: bool = False
+
     @model_serializer(mode="wrap")
     def _serialize(self, handler):
         # One-turn intents retain their v0.2 wire and event representation.
         data = handler(self)
+        if self.proposal is None:
+            data.pop("proposal", None)
+        if not self.confirmed:
+            data.pop("confirmed", None)
         if not self.actions:
             data.pop("actions", None)
         if not self.accepts_scope_reply:

@@ -8,8 +8,8 @@ from sqlalchemy import (JSON, Column, Integer, MetaData, String, Table, UniqueCo
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.pool import StaticPool
 
-from .compiler import ExplicitScope, ScopeProvider, compile_intent
-from .types import Context, Contract, Identity, Intent, Rule, Scope
+from .compiler import EditProvider, ExplicitScope, ScopeProvider, compile_intent
+from .types import Context, Contract, EditProposal, Identity, Intent, Rule, Scope
 
 
 class RevisionConflict(ValueError):
@@ -35,7 +35,8 @@ def conditions(scope: Scope, context: Context) -> dict[str, str]:
 
 
 class ScopeMem:
-    def __init__(self, url: str = "sqlite://", provider: ScopeProvider | None = None):
+    def __init__(self, url: str = "sqlite://", provider: ScopeProvider | None = None,
+                 *, edit_provider: EditProvider | None = None):
         options = {}
         if url in {"sqlite://", "sqlite:///:memory:"}:
             options = {"poolclass": StaticPool, "connect_args": {"check_same_thread": False}}
@@ -43,9 +44,11 @@ class ScopeMem:
         self.engine = create_engine(url, **options)
         metadata.create_all(self.engine)
         self.provider = provider or ExplicitScope()
+        self.edit_provider = edit_provider
 
     def compile(self, text: str, context: Context, *, scope_reply: str | None = None) -> Intent:
-        return compile_intent(text, context, self.provider, scope_reply=scope_reply)
+        return compile_intent(text, context, self.provider, scope_reply=scope_reply,
+                              edit_provider=self.edit_provider)
 
     def _owner(self, who: Identity):
         return and_(events.c.tenant == who.tenant, events.c.subject == who.user)
@@ -104,8 +107,15 @@ class ScopeMem:
             raise RevisionConflict("Concurrent update. Re-read the contract.") from exc
 
     def correct(self, who: Identity, context: Context, text: str, request_id: str, expected: int,
-                *, scope_reply: str | None = None):
+                *, scope_reply: str | None = None, confirmation: EditProposal | None = None):
         intent = self.compile(text, context, scope_reply=scope_reply)
+        if confirmation is not None:
+            if intent.proposal is None or confirmation != intent.proposal:
+                raise RevisionConflict("Proposal changed. Review the correction again.")
+            actions = intent.proposal.actions
+            fields = {"actions": actions} if len(actions) == 2 else actions[0].model_dump()
+            intent = Intent(source=intent.source, scope=intent.scope, scope_reply=intent.scope_reply,
+                            confirmed=True, **fields)
         if intent.question:
             return intent, None
         payload = {"intent": intent.model_dump(mode="json"), "conditions": conditions(intent.scope, context)}
