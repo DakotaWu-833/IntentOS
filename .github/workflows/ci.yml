@@ -18,4 +18,11 @@ jobs:
         run: |
           python research/compound_replay.py > /tmp/compound.json
           diff -u research/results/compound-v0.4.json /tmp/compound.json
+      - name: Reproduce portable edit model and review decisions
+        run: |
+          python research/train_edits.py --out /tmp/edits --test
+          cmp src/intentos/english_edit.json /tmp/edits/english_edit.json
+          diff -u research/results/edits-v0.5.json /tmp/edits/evaluation.json
+          python research/edit_replay.py > /tmp/edit-replay.json
+          diff -u research/results/edit-replay-v0.5.json /tmp/edit-replay.json
       - run: intentos demo

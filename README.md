@@ -17,7 +17,7 @@ python research/replay.py
 
 The demo creates a temporary Git worktree. A fixture host changes a protected test file. The verifier reports the real path and violated rule ID. A new task no longer inherits this exception.
 
-For an interactive local demo, run `python examples/playground.py` from the repository root with the environment active. Open [the playground](http://127.0.0.1:8765/) to try English corrections, answer scope questions, and compare the resulting contract across four contexts. Each preview uses a fresh in-memory store and checks simulated file edits. The [API explorer](http://127.0.0.1:8765/docs) also exposes the standard corrections and contract endpoints, which share a separate in-memory store until the server stops.
+For an interactive local demo, run `python examples/playground.py` from the repository root with the environment active. Open [the playground](http://127.0.0.1:8765/) to try English corrections, answer scope questions, and compare the resulting contract across four contexts. The playground enables the portable edit model. Select **口语表达** to review a suggestion and **确认并应用** to apply it. Check **连续试验** to replay up to 20 applied instructions together. Undo restores the previous result. Reloading the page or leaving this mode clears the history. Each request uses a fresh in-memory store and checks simulated edits. Set `INTENTOS_BASE_SNAPSHOT` with the ML extra installed to also load the optional scope adapter. The [API explorer](http://127.0.0.1:8765/docs) also exposes the standard corrections and contract endpoints, which share a separate in-memory store until the server stops.
 
 ## Embed in a host
 
@@ -89,6 +89,29 @@ Users can answer “this task”, “this project”, “this domain”, or “a
 The replay dataset contains labeled context probes grouped by correction history. The baselines use the latest preference per key everywhere, or remember it only in the originating context. These are deterministic engineering baselines. No human study has been run.
 
 See the [compound correction evaluation](research/COMPOUND_EVAL.md), [release notes](RELEASES.md), and [delivery plan](ROADMAP.md).
+
+## Review indirect permissions
+
+Opt into the bundled offline English model with `edit_provider=EnglishEditModel()`. The default SDK still uses explicit rules. A question mark now triggers clarification even for a single scoped permission. For a model suggestion, show the original text, scope and all proposed actions to the user. Leave memory unchanged until they accept the full set.
+
+```python
+from intentos import Context, EnglishEditModel, Identity, ScopeMem
+
+memory = ScopeMem(edit_provider=EnglishEditModel())
+who = Identity(tenant="team", user="developer")
+ctx = Context(project="checkout", task="patch-1", domain="engineering")
+text = "For this task, the docs are fair game but the tests are off limits."
+args = (who, ctx, text, "review-1", memory.contract(who, ctx).revision)
+pending, revision = memory.correct(*args)
+if pending.proposal:
+    print(pending.proposal.model_dump_json(indent=2))
+    if input("Apply these permissions? [y/N] ").strip().lower() == "y":
+        saved, revision = memory.correct(*args, confirmation=pending.proposal)
+```
+
+REST clients send the returned `intent.proposal` object as `confirmation` on the original request. Keep any `scope_reply` and the same expected revision. A changed proposal or stale revision returns HTTP 409. Unknown scope, missing targets and unsupported conditions require clarification. A trusted host must bind the authenticated user and present the confirmation UI. The echoed object checks consistency, it does not authenticate a human.
+
+See the [edit model comparison and training commands](research/EDIT_MODEL_CARD.md).
 
 ## English intent training
 

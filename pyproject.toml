@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "intentos-scopemem"
-version = "0.4.0"
+version = "0.5.0"
 description = "Scoped natural-language corrections for coding agents"
 requires-python = ">=3.12"
 dependencies = ["pydantic>=2.10,<3", "SQLAlchemy>=2.0,<3"]
@@ -20,6 +20,9 @@ intentos = "intentos.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+intentos = ["english_edit.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

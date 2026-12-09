@@ -1,12 +1,14 @@
 """Run the SDK playground on this computer with the api extra installed."""
+import os
 from importlib.metadata import version
 from pathlib import Path
 
 import uvicorn
+from fastapi import HTTPException
 from fastapi.responses import FileResponse
 from pydantic import Field
 
-from intentos import Context, Identity, ScopeMem
+from intentos import Context, EditProposal, EnglishEditModel, Identity, RevisionConflict, ScopeMem
 from intentos.api import create_app
 from intentos.coding import verify
 from intentos.types import ContractModel
@@ -21,12 +23,29 @@ CONTEXTS = {
     "domain": Context(project="catalog", task="fix-43", domain="engineering"),
 }
 FILES = ["tests/test_cart.py", "docs/checkout.md"]
-app = create_app(ScopeMem(), lambda: OWNER)
+EDITS = EnglishEditModel()
+SCOPES = None
+if snapshot := os.getenv("INTENTOS_BASE_SNAPSHOT"):
+    from intentos.learned import EnglishScopeModel
+
+    SCOPES = EnglishScopeModel(Path(__file__).resolve().parents[1] / "models/english-scope-v0.2", snapshot)
 
 
-class Preview(ContractModel):
+def new_memory():
+    return ScopeMem(provider=SCOPES, edit_provider=EDITS)
+
+
+app = create_app(new_memory(), lambda: OWNER)
+
+
+class Turn(ContractModel):
     text: str = Field(min_length=1, max_length=4096)
     scope_reply: str | None = Field(None, min_length=1, max_length=256)
+    confirmation: EditProposal | None = None
+
+
+class Preview(Turn):
+    history: list[Turn] = Field(default_factory=list, max_length=19)
 
 
 @app.get("/", include_in_schema=False)
@@ -36,18 +55,24 @@ def playground():
 
 @app.post("/preview")
 def preview(request: Preview):
-    """Evaluate one isolated correction and hypothetical file changes in four contexts."""
-    memory = ScopeMem()
+    """Replay only this tab's supplied history into an isolated temporary store."""
+    memory = new_memory()
     try:
-        intent, revision = memory.correct(OWNER, CURRENT, request.text, "preview", 0,
-                                          scope_reply=request.scope_reply)
+        for index, turn in enumerate([*request.history, request]):
+            intent, revision = memory.correct(OWNER, CURRENT, turn.text, f"preview-{index}", index,
+                                              scope_reply=turn.scope_reply, confirmation=turn.confirmation)
+            if revision is None and index < len(request.history):
+                raise HTTPException(409, "History contains an unresolved turn.")
         views = {}
         for name, context in CONTEXTS.items():
             contract = memory.contract(OWNER, context)
-            checks = {path: verify(contract, {}, {path: "changed"}) for path in FILES} if revision else {}
+            checks = {path: verify(contract, {}, {path: "changed"}) for path in FILES} if contract.revision else {}
             views[name] = {"context": context, "contract": contract, "checks": checks}
         return {"version": version("intentos-scopemem"), "intent": intent,
+                "models": {"edit": "english-edit-v0.5", "scope": "english-scope-v0.2" if SCOPES else None},
                 "revision": revision, "views": views}
+    except RevisionConflict as exc:
+        raise HTTPException(409, str(exc)) from exc
     finally:
         memory.engine.dispose()
 

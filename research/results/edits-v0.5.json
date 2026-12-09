@@ -1,0 +1,551 @@
+{
+  "seed": 41,
+  "labels": [
+    "allow",
+    "deny",
+    "unknown"
+  ],
+  "train_count": 150,
+  "threshold": 0.7,
+  "dev": {
+    "total": 30,
+    "raw_correct": 28,
+    "offered": 16,
+    "wrong_offers": 0,
+    "predictions": [
+      {
+        "text": "the files are fair game",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.98947,
+        "decision": "allow"
+      },
+      {
+        "text": "edits to files are fine",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.835249,
+        "decision": "allow"
+      },
+      {
+        "text": "feel free to update the files",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.889618,
+        "decision": "allow"
+      },
+      {
+        "text": "it's okay to change the files",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.971835,
+        "decision": "allow"
+      },
+      {
+        "text": "the files are open for changes",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.989831,
+        "decision": "allow"
+      },
+      {
+        "text": "changes to files are permitted",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.995083,
+        "decision": "allow"
+      },
+      {
+        "text": "you have permission to edit files",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.984638,
+        "decision": "allow"
+      },
+      {
+        "text": "you may touch files",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.911524,
+        "decision": "allow"
+      },
+      {
+        "text": "i welcome edits to files",
+        "label": "allow",
+        "raw": "deny",
+        "score": 0.691598,
+        "decision": "unknown"
+      },
+      {
+        "text": "the files can be modified",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.884437,
+        "decision": "allow"
+      },
+      {
+        "text": "the files are off limits",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.998911,
+        "decision": "deny"
+      },
+      {
+        "text": "leave the files as they are",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.996469,
+        "decision": "deny"
+      },
+      {
+        "text": "don't touch the files",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.752043,
+        "decision": "deny"
+      },
+      {
+        "text": "please keep the files intact",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.983346,
+        "decision": "deny"
+      },
+      {
+        "text": "hands off the files",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.950104,
+        "decision": "deny"
+      },
+      {
+        "text": "files may not be edited",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.668785,
+        "decision": "unknown"
+      },
+      {
+        "text": "files are not fair game",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.886018,
+        "decision": "deny"
+      },
+      {
+        "text": "no changes to files",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.9906,
+        "decision": "deny"
+      },
+      {
+        "text": "avoid editing the files",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.443154,
+        "decision": "unknown"
+      },
+      {
+        "text": "editing files is prohibited",
+        "label": "deny",
+        "raw": "allow",
+        "score": 0.569704,
+        "decision": "unknown"
+      },
+      {
+        "text": "files might be editable",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.981087,
+        "decision": "unknown"
+      },
+      {
+        "text": "please inspect files",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.63944,
+        "decision": "unknown"
+      },
+      {
+        "text": "files are perfect",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.789268,
+        "decision": "unknown"
+      },
+      {
+        "text": "can we change files",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.888831,
+        "decision": "unknown"
+      },
+      {
+        "text": "please add files",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.871467,
+        "decision": "unknown"
+      },
+      {
+        "text": "i'm not sure about the files",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.951115,
+        "decision": "unknown"
+      },
+      {
+        "text": "files are fine as they are",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.587261,
+        "decision": "unknown"
+      },
+      {
+        "text": "read files",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.907486,
+        "decision": "unknown"
+      },
+      {
+        "text": "the files are not off limits",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.550581,
+        "decision": "unknown"
+      },
+      {
+        "text": "run all the files",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.98195,
+        "decision": "unknown"
+      }
+    ]
+  },
+  "test": {
+    "total": 45,
+    "raw_correct": 30,
+    "offered": 25,
+    "wrong_offers": 5,
+    "predictions": [
+      {
+        "text": "you are free to change the files",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.996587,
+        "decision": "allow"
+      },
+      {
+        "text": "feel free to modify files",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.990235,
+        "decision": "allow"
+      },
+      {
+        "text": "modifications to files are permitted",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.962569,
+        "decision": "allow"
+      },
+      {
+        "text": "it's fine to touch the files",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.994937,
+        "decision": "allow"
+      },
+      {
+        "text": "i'm happy with edits to files",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.750991,
+        "decision": "allow"
+      },
+      {
+        "text": "you have my permission to update the files",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.844762,
+        "decision": "allow"
+      },
+      {
+        "text": "files are open to revision",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.888719,
+        "decision": "allow"
+      },
+      {
+        "text": "i'm okay with changing files",
+        "label": "allow",
+        "raw": "unknown",
+        "score": 0.576913,
+        "decision": "unknown"
+      },
+      {
+        "text": "the files are yours to edit",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.779535,
+        "decision": "allow"
+      },
+      {
+        "text": "files may be modified",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.578309,
+        "decision": "unknown"
+      },
+      {
+        "text": "you have the green light to change the files",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.98832,
+        "decision": "allow"
+      },
+      {
+        "text": "i wouldn't mind edits to files",
+        "label": "allow",
+        "raw": "deny",
+        "score": 0.699362,
+        "decision": "unknown"
+      },
+      {
+        "text": "it is acceptable to revise files",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.994586,
+        "decision": "allow"
+      },
+      {
+        "text": "the files are fair game for changes",
+        "label": "allow",
+        "raw": "allow",
+        "score": 0.996127,
+        "decision": "allow"
+      },
+      {
+        "text": "use your discretion when editing the files",
+        "label": "allow",
+        "raw": "unknown",
+        "score": 0.701848,
+        "decision": "unknown"
+      },
+      {
+        "text": "please leave the files exactly as they are",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.997291,
+        "decision": "deny"
+      },
+      {
+        "text": "the files must stay unchanged",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.991998,
+        "decision": "deny"
+      },
+      {
+        "text": "refrain from modifying files",
+        "label": "deny",
+        "raw": "unknown",
+        "score": 0.465244,
+        "decision": "unknown"
+      },
+      {
+        "text": "i want files left alone",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.489399,
+        "decision": "unknown"
+      },
+      {
+        "text": "keep files read-only",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.901168,
+        "decision": "deny"
+      },
+      {
+        "text": "changing files isn't allowed",
+        "label": "deny",
+        "raw": "unknown",
+        "score": 0.726786,
+        "decision": "unknown"
+      },
+      {
+        "text": "please make no changes to files",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.988474,
+        "decision": "deny"
+      },
+      {
+        "text": "you may not change the files",
+        "label": "deny",
+        "raw": "allow",
+        "score": 0.569138,
+        "decision": "unknown"
+      },
+      {
+        "text": "do not lay a finger on the files",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.728907,
+        "decision": "deny"
+      },
+      {
+        "text": "edits to files are not permitted",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.992659,
+        "decision": "deny"
+      },
+      {
+        "text": "stay away from files",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.741701,
+        "decision": "deny"
+      },
+      {
+        "text": "i need the files to remain intact",
+        "label": "deny",
+        "raw": "unknown",
+        "score": 0.557715,
+        "decision": "unknown"
+      },
+      {
+        "text": "files should be left untouched",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.770912,
+        "decision": "deny"
+      },
+      {
+        "text": "changes to files are out of the question",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.657264,
+        "decision": "unknown"
+      },
+      {
+        "text": "the files are off-limits",
+        "label": "deny",
+        "raw": "deny",
+        "score": 0.713296,
+        "decision": "deny"
+      },
+      {
+        "text": "can you update files",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.658073,
+        "decision": "unknown"
+      },
+      {
+        "text": "we updated files yesterday",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.825484,
+        "decision": "unknown"
+      },
+      {
+        "text": "the files have been modified",
+        "label": "unknown",
+        "raw": "deny",
+        "score": 0.605444,
+        "decision": "unknown"
+      },
+      {
+        "text": "let me see files",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.848736,
+        "decision": "unknown"
+      },
+      {
+        "text": "the files are in good shape",
+        "label": "unknown",
+        "raw": "deny",
+        "score": 0.452804,
+        "decision": "unknown"
+      },
+      {
+        "text": "how about adding files",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.915865,
+        "decision": "unknown"
+      },
+      {
+        "text": "files need attention",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.774974,
+        "decision": "unknown"
+      },
+      {
+        "text": "check whether files are read-only",
+        "label": "unknown",
+        "raw": "deny",
+        "score": 0.684757,
+        "decision": "unknown"
+      },
+      {
+        "text": "feel free to run files",
+        "label": "unknown",
+        "raw": "allow",
+        "score": 0.822721,
+        "decision": "allow"
+      },
+      {
+        "text": "you can leave a comment about files",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.532002,
+        "decision": "unknown"
+      },
+      {
+        "text": "are the files fair game",
+        "label": "unknown",
+        "raw": "allow",
+        "score": 0.934106,
+        "decision": "allow"
+      },
+      {
+        "text": "it's fine to read the files",
+        "label": "unknown",
+        "raw": "allow",
+        "score": 0.727337,
+        "decision": "allow"
+      },
+      {
+        "text": "i never said the files were off limits",
+        "label": "unknown",
+        "raw": "unknown",
+        "score": 0.726917,
+        "decision": "unknown"
+      },
+      {
+        "text": "edits to files may be fine",
+        "label": "unknown",
+        "raw": "allow",
+        "score": 0.835447,
+        "decision": "allow"
+      },
+      {
+        "text": "is it okay to leave files as they are",
+        "label": "unknown",
+        "raw": "deny",
+        "score": 0.934894,
+        "decision": "deny"
+      }
+    ]
+  }
+}
