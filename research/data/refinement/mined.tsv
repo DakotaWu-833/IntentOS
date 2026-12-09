@@ -1,0 +1,900 @@
+allow	verdict	amending files would be fine
+allow	verdict	adjusting files would be fine
+allow	verdict	rewriting files would be fine
+allow	verdict	updating files would be fine
+allow	verdict	adjusting files would be allowed
+allow	verdict	modifying files would be fine
+allow	verdict	tweaking files would be fine
+allow	verdict	changing files would be allowed
+allow	consent	i give you my consent to adjust files
+allow	verdict	revising files would be fine
+allow	verdict	rewriting files is definitely okay
+allow	verdict	revising files would be allowed
+allow	verdict	amending the files would be allowed
+allow	verdict	updating the files would be allowed
+allow	verdict	rewriting files would be acceptable
+allow	consent	i give you my consent to correct files
+allow	consent	i give you my consent to revise the files
+allow	qualified	you may make a few updates to the files
+allow	verdict	altering files is acceptable
+allow	qualified	i welcome further edits to files
+allow	qualified	i welcome further tweaks to files
+allow	verdict	rewriting files is acceptable
+allow	qualified	feel free to make a few updates to the files
+allow	verdict	altering files is completely fine
+allow	qualified	i explicitly allow a few updates to the files
+allow	qualified	you can make a few updates to the files
+allow	verdict	altering files is completely allowed
+allow	qualified	i welcome additional edits to files
+allow	verdict	adjusting files is definitely fine
+allow	verdict	altering files would be acceptable
+allow	verdict	adjusting files is completely allowed
+allow	verdict	editing files is definitely okay
+allow	qualified	i welcome additional corrections to the files
+allow	qualified	i welcome more amendments to files
+allow	verdict	adjusting files is acceptable
+allow	qualified	i am fine with necessary tweaks to files
+allow	consent	i give you my consent to amend files
+allow	verdict	rewriting files is completely allowed
+allow	consent	i give you my consent to modify files
+allow	verdict	revising the files is definitely okay
+allow	qualified	feel free to make a few amendments to files
+allow	qualified	you may make a few tweaks to files
+allow	verdict	altering the files would be allowed
+allow	qualified	i welcome further alterations to files
+allow	consent	i give you my consent to tweak files
+allow	verdict	adjusting the files would be okay
+allow	qualified	i welcome any modifications to files
+allow	qualified	feel free to make a few tweaks to files
+allow	qualified	i explicitly allow any modifications to files
+allow	qualified	i am fine with additional edits to files
+allow	qualified	i welcome any amendments to files
+allow	qualified	i am fine with necessary corrections to the files
+allow	qualified	i can accept a few updates to the files
+allow	freedom	you can certainly change the files
+allow	verdict	modifying files is completely allowed
+allow	verdict	amending the files would be okay
+allow	qualified	you may make any modifications to the files
+allow	qualified	i welcome any tweaks to files
+allow	verdict	editing files would be okay
+allow	qualified	i explicitly allow additional corrections to the files
+allow	qualified	i welcome some edits to files
+allow	verdict	changing files is completely allowed
+allow	qualified	i explicitly allow further edits to files
+allow	qualified	i am fine with necessary amendments to files
+allow	qualified	i explicitly allow any edits to files
+allow	qualified	i welcome more edits to files
+allow	qualified	i explicitly allow a few tweaks to the files
+allow	qualified	it's fine to make a few updates to the files
+allow	qualified	i welcome any updates to the files
+allow	qualified	you can make a few tweaks to the files
+allow	verdict	tweaking files is definitely okay
+allow	consent	i give you my authorization to adjust files
+allow	qualified	i am fine with a few tweaks to files
+allow	qualified	i am fine with a few updates to files
+allow	verdict	modifying files is completely fine
+allow	verdict	altering the files is definitely okay
+allow	qualified	i am fine with necessary changes to the files
+allow	free-choice	you are free to touch files at will
+allow	qualified	i welcome new edits to the files
+allow	qualified	i welcome further updates to the files
+allow	verdict	changing the files is definitely okay
+allow	consent	i give you my approval to tweak files
+allow	consent	i give you my approval to amend files
+allow	verdict	updating the files would be okay
+allow	qualified	i welcome a few amendments to files
+allow	verdict	changing files would be acceptable
+allow	qualified	i am fine with further edits to files
+allow	consent	i give you my permission to edit the files
+allow	free-choice	you may touch files as required
+allow	qualified	i explicitly allow any tweaks to files
+allow	qualified	i welcome further changes to files
+allow	consent	i give you my consent to update files
+allow	consent	i give you my consent to change the files
+allow	verdict	modifying files would be acceptable
+allow	free-choice	you may touch the files at will
+allow	qualified	i explicitly allow additional edits to the files
+allow	verdict	revising files would be okay
+allow	qualified	i explicitly allow further tweaks to the files
+allow	verdict	updating files is completely allowed
+allow	qualified	i am fine with more amendments to files
+allow	qualified	you may make a few amendments to the files
+allow	verdict	altering files is completely okay
+allow	qualified	i welcome a few updates to files
+allow	qualified	i am fine with necessary updates to the files
+allow	verdict	tweaking files is definitely fine
+allow	qualified	i explicitly allow further amendments to files
+allow	qualified	i welcome some tweaks to the files
+allow	qualified	i welcome more tweaks to the files
+allow	free-choice	feel free to touch files at will
+allow	qualified	i welcome further corrections to files
+allow	verdict	modifying files is definitely allowed
+allow	verdict	changing files is completely fine
+allow	verdict	rewriting files is perfectly allowed
+allow	qualified	i explicitly allow further corrections to the files
+allow	verdict	rewriting files is permissible
+allow	consent	i give you my consent to edit files
+allow	qualified	i am fine with new edits to files
+allow	free-choice	you may correct the files at will
+allow	verdict	modifying the files is definitely okay
+allow	qualified	i welcome further amendments to the files
+allow	qualified	i am fine with additional corrections to files
+allow	qualified	i welcome necessary tweaks to the files
+allow	qualified	i welcome some changes to files
+allow	qualified	i welcome minor corrections to the files
+allow	consent	i give you my approval to correct the files
+allow	qualified	i welcome minor tweaks to files
+allow	consent	i give you my approval to alter the files
+allow	verdict	amending files is completely allowed
+allow	qualified	i welcome new tweaks to files
+allow	consent	i give you my consent to alter files
+allow	qualified	i welcome any changes to files
+allow	freedom	you are cleared to correct files
+allow	qualified	i welcome limited updates to the files
+allow	qualified	i am fine with small tweaks to the files
+allow	free-choice	you are free to touch files as required
+allow	consent	i give you my approval to patch files
+allow	verdict	altering files is perfectly allowed
+allow	verdict	revising the files is definitely allowed
+allow	qualified	i explicitly allow a few amendments to the files
+allow	qualified	you can make a few amendments to the files
+allow	qualified	i welcome a few tweaks to the files
+allow	qualified	you can make any modifications to the files
+allow	qualified	i explicitly allow further alterations to files
+allow	freedom	you're authorized to rework the files
+allow	qualified	i welcome small corrections to the files
+allow	qualified	i welcome more changes to the files
+allow	qualified	i explicitly allow further adjustments to files
+allow	qualified	i welcome any edits to the files
+allow	consent	i give you my authorization to update the files
+allow	qualified	i welcome further revisions to the files
+allow	qualified	i can accept a few tweaks to the files
+allow	qualified	i welcome minor changes to the files
+allow	qualified	it's fine to make a few tweaks to files
+allow	qualified	you may make any changes to the files
+allow	qualified	i welcome further modifications to files
+allow	qualified	i am fine with further alterations to files
+allow	free-choice	feel free to correct files as required
+allow	qualified	i am fine with necessary edits to the files
+allow	consent	you have full permission to edit files
+allow	free-choice	feel free to modify files at will
+allow	consent	i give you my consent to rewrite files
+allow	qualified	i explicitly allow any changes to files
+allow	free-choice	you may rewrite files at will
+allow	free-choice	you are free to patch files at will
+allow	qualified	i welcome substantial tweaks to files
+allow	qualified	i am fine with further tweaks to the files
+allow	qualified	you can make additional corrections to the files
+allow	qualified	i am fine with any amendments to files
+allow	consent	i give you my approval to revise the files
+allow	qualified	i welcome small edits to files
+allow	qualified	feel free to make additional corrections to the files
+allow	verdict	adjusting files is perfectly allowed
+allow	verdict	revising the files is completely allowed
+allow	verdict	rewriting files is completely okay
+allow	qualified	i explicitly allow additional tweaks to the files
+allow	qualified	i explicitly allow any amendments to the files
+allow	consent	i give you my permission to correct files
+allow	qualified	i welcome additional tweaks to the files
+allow	consent	i'm giving you authorization to adjust files
+allow	consent	i give you my authorization to revise the files
+allow	consent	i give you my consent to touch the files
+allow	verdict	updating files is definitely acceptable
+allow	consent	you have written approval to adjust files
+allow	verdict	altering files is permissible
+allow	consent	i give you my approval to change files
+allow	free-choice	you can tweak files at will
+allow	verdict	altering the files is definitely fine
+allow	consent	i give you my authorization to amend the files
+allow	verdict	amending the files is definitely okay
+allow	consent	you have full permission to correct files
+allow	free-choice	you can alter the files at will
+allow	consent	i give you my approval to edit the files
+allow	verdict	adjusting the files is definitely okay
+allow	opinion	i'm in favor of adjusting the files
+allow	freedom	you can certainly update the files
+allow	verdict	altering files is okay
+allow	verdict	amending files is definitely allowed
+allow	consent	you have full permission to tweak files
+allow	freedom	i'm happy for you to correct files
+allow	freedom	you're authorized to correct the files
+allow	verdict	updating the files would be acceptable
+allow	consent	i give you my permission to modify files
+allow	verdict	tweaking the files is completely allowed
+allow	consent	i give you my consent to rework files
+allow	verdict	rewriting the files would be okay
+allow	verdict	modifying files is completely okay
+allow	consent	i give you my consent to patch the files
+allow	free-choice	you may update the files at will
+allow	free-choice	you may patch files at will
+allow	free-choice	you are free to alter files at will
+allow	verdict	altering the files is definitely allowed
+allow	verdict	altering the files would be okay
+allow	verdict	updating files is completely fine
+allow	opinion	i'm in favor of rewriting files
+allow	consent	you have written approval to modify files
+allow	freedom	you can certainly revise the files
+allow	consent	i grant you authorization to amend files
+allow	freedom	you're authorized to tweak files
+allow	verdict	changing the files is definitely allowed
+allow	verdict	rewriting files is totally okay
+allow	verdict	adjusting the files would be acceptable
+allow	verdict	modifying the files is definitely fine
+allow	consent	i give you my authorization to touch files
+allow	freedom	you can certainly tweak files
+allow	freedom	you can certainly rework the files
+allow	verdict	altering files is completely acceptable
+allow	verdict	modifying files is permissible
+allow	consent	i give you my authorization to tweak the files
+allow	verdict	modifying files is perfectly allowed
+allow	future	tweaks to the files have my approval
+allow	consent	i give you my authorization to rewrite the files
+allow	verdict	tweaking the files is acceptable
+allow	free-choice	you are free to correct files at will
+allow	verdict	updating files is perfectly allowed
+allow	verdict	revising files is definitely fine
+allow	consent	i grant you consent to adjust files
+allow	free-choice	you may adjust files at will
+allow	consent	i'm granting you authorization to adjust files
+allow	free-choice	you may revise files at will
+allow	consent	i give you my authorization to alter the files
+allow	consent	i give you my approval to touch the files
+allow	verdict	amending files is definitely acceptable
+allow	consent	you have written consent to revise the files
+allow	verdict	updating files would be permissible
+allow	verdict	changing files is completely okay
+allow	consent	i'm giving you authorization to rework the files
+allow	freedom	you're authorized to modify files
+allow	consent	i give you my okay to rework the files
+allow	consent	you have written consent to adjust files
+allow	consent	i give you my approval to rework files
+allow	consent	you have written permission to rework the files
+allow	consent	i give you my approval to rewrite files
+allow	verdict	editing files is completely fine
+allow	opinion	i'm in favor of revising the files
+allow	verdict	revising the files is permissible
+allow	consent	you have written approval to patch files
+allow	consent	i'm granting you authorization to tweak files
+allow	consent	i'm giving you authorization to revise the files
+allow	freedom	you are cleared to patch files
+allow	verdict	updating the files is definitely fine
+allow	consent	i give you my authorization to edit the files
+allow	consent	i grant you authorization to revise the files
+allow	consent	you have written permission to edit files
+allow	freedom	you can certainly correct files
+allow	free-choice	you may alter the files at will
+allow	free-choice	you are free to edit files at will
+allow	free-choice	you're welcome to touch files at will
+allow	freedom	you're authorized to alter the files
+allow	consent	i'm giving you authorization to update the files
+allow	consent	you have full permission to revise the files
+allow	consent	i grant you consent to revise the files
+allow	consent	you have written approval to tweak files
+allow	consent	i give you my approval to modify the files
+allow	consent	you have full permission to adjust files
+allow	free-choice	feel free to correct files at will
+allow	free-choice	feel free to tweak files as required
+allow	verdict	adjusting files is totally okay
+allow	consent	you have written approval to rewrite the files
+allow	verdict	changing the files is acceptable
+allow	consent	i grant you consent to correct files
+allow	verdict	modifying files is definitely permissible
+allow	free-choice	you're welcome to change files as required
+allow	free-choice	you are free to alter files as required
+allow	consent	you have written approval to alter the files
+allow	verdict	changing the files is definitely acceptable
+allow	consent	i'm giving you authorization to amend the files
+allow	freedom	you may absolutely update the files
+allow	free-choice	you can rewrite the files at will
+allow	consent	i'm granting you approval to correct files
+allow	consent	i'm giving you approval to rework the files
+allow	freedom	you're authorized to patch files
+allow	verdict	rewriting files is perfectly fine
+allow	consent	you have full permission to alter the files
+allow	verdict	amending the files is definitely fine
+allow	consent	i give you my permission to tweak the files
+allow	free-choice	you are free to rewrite the files at will
+allow	verdict	editing files is perfectly allowed
+allow	consent	i give you my approval to update files
+allow	free-choice	you may change the files at will
+allow	free-choice	feel free to amend files at will
+deny	consent	you lack authorization to touch the files
+deny	consent	you lack authorization to change the files
+deny	consent	you lack authorization to adjust the files
+deny	verdict	modifying the files would be banned
+deny	verdict	tweaking files would be banned
+deny	verdict	rewriting the files would be banned
+deny	consent	you lack authorization to rewrite files
+deny	consent	you lack approval to change files
+deny	consent	you lack authorization to rework the files
+deny	verdict	amending the files would be banned
+deny	consent	you lack authorization to modify the files
+deny	consent	you lack authorization to update files
+deny	qualified	do not make new alterations to files
+deny	qualified	do not make more amendments to files
+deny	qualified	do not make new edits to files
+deny	consent	you lack authorization to edit files
+deny	qualified	do not make more tweaks to the files
+deny	consent	you lack authorization to amend the files
+deny	consent	you lack authorization to alter files
+deny	qualified	do not make new changes to files
+deny	qualified	do not make new tweaks to files
+deny	qualified	do not make more updates to the files
+deny	qualified	do not make more changes to the files
+deny	untouched	we need the files to be kept untouched
+deny	consent	you lack authorization to tweak the files
+deny	qualified	do not make additional corrections to the files
+deny	verdict	updating the files would be banned
+deny	consent	you lack authorization to patch files
+deny	qualified	do not make unnecessary tweaks to files
+deny	consent	you lack authorization to correct files
+deny	qualified	do not make more adjustments to files
+deny	qualified	do not make unnecessary changes to files
+deny	consent	you lack authorization to revise the files
+deny	untouched	we need the files to be kept intact
+deny	qualified	do not make unnecessary corrections to files
+deny	qualified	do not make new corrections to the files
+deny	qualified	do not make new adjustments to files
+deny	verdict	revising files would be banned
+deny	qualified	do not make new amendments to files
+deny	consent	you lack permission to change the files
+deny	qualified	do not make additional edits to files
+deny	qualified	do not make unnecessary updates to the files
+deny	qualified	do not make new revisions to the files
+deny	qualified	do not make new updates to the files
+deny	qualified	please don't make additional corrections to files
+deny	qualified	please don't make new edits to the files
+deny	verdict	adjusting files would be off limits
+deny	qualified	do not make more revisions to the files
+deny	untouched	we need the files kept untouched
+deny	qualified	do not make unnecessary adjustments to the files
+deny	verdict	amending the files would be off limits
+deny	verdict	altering files would be off limits
+deny	verdict	tweaking the files would be off limits
+deny	verdict	altering files would be banned
+deny	qualified	please don't make additional edits to the files
+deny	consent	i'm withholding consent to change files
+deny	consent	you lack permission to patch the files
+deny	consent	you lack permission to rewrite files
+deny	verdict	changing files would be banned
+deny	qualified	do not make additional adjustments to files
+deny	verdict	tweaking the files would be unacceptable
+deny	qualified	do not make new modifications to files
+deny	verdict	adjusting files would be banned
+deny	qualified	do not make further edits to the files
+deny	consent	you lack approval to correct the files
+deny	qualified	do not make substantial tweaks to the files
+deny	qualified	do not make unnecessary amendments to the files
+deny	verdict	adjusting the files is definitely unacceptable
+deny	verdict	tweaking the files would be not acceptable
+deny	verdict	editing files would be banned
+deny	qualified	do not make more modifications to the files
+deny	qualified	do not make more corrections to the files
+deny	consent	you lack permission to amend files
+deny	qualified	do not make additional changes to files
+deny	qualified	do not make further changes to files
+deny	qualified	do not make further updates to the files
+deny	verdict	tweaking the files would be forbidden
+deny	consent	i'm withholding permission to touch the files
+deny	consent	you lack consent to touch the files
+deny	verdict	amending the files is definitely unacceptable
+deny	verdict	rewriting the files is definitely unacceptable
+deny	consent	you lack permission to touch files
+deny	consent	you lack permission to tweak files
+deny	verdict	tweaking the files would be prohibited
+deny	qualified	please don't make more amendments to files
+deny	consent	you lack approval to rewrite the files
+deny	verdict	tweaking the files would be disallowed
+deny	verdict	rewriting the files would be off limits
+deny	qualified	do not make unnecessary edits to files
+deny	consent	you lack permission to adjust files
+deny	consent	you lack permission to update files
+deny	consent	you lack approval to tweak the files
+deny	consent	i'm withholding permission to adjust the files
+deny	consent	you lack consent to patch the files
+deny	qualified	do not make additional revisions to files
+deny	qualified	do not make further corrections to files
+deny	qualified	do not make substantial corrections to files
+deny	qualified	do not make more edits to files
+deny	qualified	do not make unnecessary revisions to the files
+deny	qualified	do not make more alterations to files
+deny	qualified	do not make substantial updates to the files
+deny	qualified	do not make unnecessary alterations to files
+deny	qualified	please don't make more adjustments to the files
+deny	verdict	revising files is definitely unacceptable
+deny	qualified	do not make further alterations to files
+deny	consent	you lack permission to rework files
+deny	qualified	please don't make more tweaks to the files
+deny	qualified	do not make additional amendments to the files
+deny	verdict	amending the files is definitely banned
+deny	qualified	do not make further revisions to files
+deny	qualified	do not make additional updates to the files
+deny	consent	you lack approval to amend files
+deny	consent	you lack approval to edit the files
+deny	qualified	please don't make more changes to the files
+deny	qualified	i don't allow new updates to files
+deny	qualified	please don't make new corrections to files
+deny	freedom	you have no right to change files
+deny	consent	you lack approval to revise the files
+deny	consent	i'm withholding consent to adjust the files
+deny	verdict	modifying files would be off limits
+deny	verdict	tweaking files is definitely banned
+deny	consent	you lack consent to change the files
+deny	untouched	i need the files to be kept untouched
+deny	consent	i'm withholding consent to touch the files
+deny	consent	you lack approval to adjust files
+deny	qualified	do not make substantial changes to the files
+deny	verdict	tweaking the files is definitely unacceptable
+deny	qualified	please don't make new tweaks to files
+deny	consent	you lack approval to alter files
+deny	qualified	please don't make more updates to the files
+deny	qualified	please don't make unnecessary tweaks to files
+deny	qualified	i don't allow new adjustments to the files
+deny	consent	you lack permission to revise the files
+deny	qualified	i don't allow new alterations to the files
+deny	qualified	do not make substantial modifications to the files
+deny	qualified	do not make additional modifications to the files
+deny	untouched	we need files to be kept unchanged
+deny	verdict	altering files is definitely unacceptable
+deny	qualified	do not make substantial revisions to the files
+deny	untouched	i need the files kept untouched
+deny	verdict	revising files is definitely banned
+deny	untouched	we need the files to be kept unmodified
+deny	consent	i'm withholding consent to patch the files
+deny	verdict	modifying the files would be forbidden
+deny	consent	you lack consent to tweak files
+deny	verdict	modifying the files would be prohibited
+deny	verdict	adjusting the files would be not acceptable
+deny	qualified	do not make further amendments to files
+deny	consent	you lack approval to touch files
+deny	consent	you lack approval to rework the files
+deny	consent	i'm withholding permission to change the files
+deny	qualified	please don't make new adjustments to the files
+deny	consent	you lack consent to amend the files
+deny	verdict	tweaking the files would be not allowed
+deny	verdict	altering files is off limits
+deny	consent	you lack consent to rewrite the files
+deny	consent	you lack permission to modify files
+deny	untouched	we need the files kept unchanged
+deny	qualified	please don't make unnecessary corrections to files
+deny	verdict	adjusting the files is definitely disallowed
+deny	qualified	please don't make new alterations to the files
+deny	verdict	rewriting the files is definitely forbidden
+deny	verdict	rewriting the files would be not acceptable
+deny	qualified	do not make additional alterations to the files
+deny	qualified	please don't make new changes to the files
+deny	verdict	amending the files is definitely not acceptable
+deny	qualified	do not make unnecessary modifications to the files
+deny	verdict	rewriting the files is definitely not acceptable
+deny	freedom	you aren't cleared to change files
+deny	verdict	changing the files would be unacceptable
+deny	verdict	adjusting the files would be prohibited
+deny	qualified	please don't make unnecessary changes to the files
+deny	freedom	please do not even change the files
+deny	qualified	do not make substantial alterations to the files
+deny	qualified	do not make additional tweaks to the files
+deny	freedom	don't ever update the files
+deny	verdict	modifying files is definitely unacceptable
+deny	consent	i'm revoking my permission to change files
+deny	verdict	rewriting the files would be forbidden
+deny	qualified	i can't accept additional corrections to files
+deny	qualified	do not make further tweaks to the files
+deny	verdict	rewriting the files is definitely disallowed
+deny	qualified	do not make further modifications to the files
+deny	verdict	adjusting the files is definitely not fine
+deny	verdict	changing the files would be not acceptable
+deny	verdict	altering files is definitely off limits
+deny	consent	i'm withholding consent to tweak the files
+deny	untouched	i need the files to be kept unchanged
+deny	consent	you lack consent to alter the files
+deny	qualified	please don't make unnecessary updates to the files
+deny	consent	you lack permission to correct files
+deny	qualified	please don't make additional adjustments to files
+deny	qualified	i don't allow more updates to files
+deny	verdict	rewriting the files would be prohibited
+deny	qualified	do not make even small corrections to files
+deny	verdict	updating the files is definitely forbidden
+deny	untouched	i'd like files kept untouched
+deny	untouched	we need files to be kept as is
+deny	qualified	i don't allow new edits to the files
+deny	verdict	rewriting the files would be disallowed
+deny	verdict	altering files is unacceptable
+deny	freedom	you're not to adjust the files
+deny	freedom	you have no right to touch the files
+deny	verdict	changing files would be off limits
+deny	freedom	you're not to change the files
+deny	verdict	changing the files is definitely banned
+deny	verdict	tweaking files is definitely off limits
+deny	verdict	updating the files is definitely prohibited
+deny	verdict	altering the files would be unacceptable
+deny	qualified	please don't make new amendments to files
+deny	verdict	amending the files would be not acceptable
+deny	freedom	don't ever tweak the files
+deny	verdict	tweaking files is definitely not fine
+deny	verdict	editing the files would be not acceptable
+deny	verdict	updating the files is definitely disallowed
+deny	consent	i'm withholding consent to correct the files
+deny	untouched	i expect files kept untouched
+deny	qualified	please don't make more corrections to files
+deny	verdict	tweaking files is off limits
+deny	qualified	do not make substantial edits to files
+deny	consent	i'm withholding permission to rewrite files
+deny	untouched	i need the files kept intact
+deny	freedom	don't ever edit the files
+deny	verdict	amending the files would be forbidden
+deny	qualified	i'm against more updates to files
+deny	qualified	i can't accept additional edits to the files
+deny	consent	i'm withholding consent to amend the files
+deny	consent	i'm withholding consent to rewrite the files
+deny	consent	i withdraw my consent to change files
+deny	qualified	do not make even small tweaks to the files
+deny	verdict	editing files is definitely unacceptable
+deny	verdict	updating files is definitely unacceptable
+deny	consent	i'm withholding permission to correct the files
+deny	qualified	please don't make new revisions to the files
+deny	qualified	please don't make more revisions to the files
+deny	verdict	modifying the files is definitely not acceptable
+deny	verdict	amending files is definitely forbidden
+deny	qualified	i cannot approve new edits to the files
+deny	verdict	tweaking the files is definitely forbidden
+deny	consent	i'm withholding permission to amend the files
+deny	verdict	modifying files is definitely banned
+deny	freedom	you're not to patch the files
+deny	verdict	altering the files would be forbidden
+deny	verdict	updating the files is definitely not fine
+deny	consent	you lack consent to adjust files
+deny	freedom	you're not to correct the files
+deny	verdict	adjusting the files is absolutely unacceptable
+deny	verdict	editing the files would be prohibited
+deny	consent	you lack approval to patch files
+deny	verdict	tweaking the files is definitely not acceptable
+deny	verdict	modifying files is unacceptable
+deny	consent	you lack consent to modify files
+deny	freedom	you have no right to adjust the files
+deny	verdict	editing the files is unacceptable
+deny	verdict	tweaking the files is definitely prohibited
+deny	consent	i won't give you permission to change files
+deny	verdict	altering the files would be prohibited
+deny	verdict	changing the files is unacceptable
+deny	consent	you don't have permission to adjust the files
+deny	freedom	don't ever rewrite files
+deny	verdict	amending files is definitely prohibited
+deny	verdict	revising files is definitely not fine
+deny	consent	i can't give you permission to change files
+deny	verdict	adjusting the files is definitely not allowed
+deny	consent	i'm revoking my permission to adjust the files
+deny	opinion	i don't approve of editing files
+deny	verdict	editing the files is definitely prohibited
+deny	consent	i'm withholding consent to alter the files
+deny	verdict	tweaking the files is definitely disallowed
+deny	verdict	altering files is definitely forbidden
+deny	consent	you lack consent to rework the files
+deny	verdict	amending files is definitely disallowed
+deny	verdict	revising the files would be off limits
+deny	consent	you lack approval to modify the files
+deny	freedom	at no point should you amend the files
+deny	verdict	adjusting the files would be not allowed
+deny	consent	you don't have my approval to revise files
+deny	untouched	we need the files left unchanged
+deny	freedom	you're not to tweak files
+deny	verdict	tweaking files is definitely not allowed
+deny	consent	you haven't got authorization to touch the files
+deny	verdict	modifying the files is definitely not fine
+deny	freedom	you're not to rewrite the files
+deny	freedom	don't ever revise the files
+deny	consent	i'm withholding permission to update files
+deny	untouched	i'd like files kept intact
+deny	freedom	i would rather you did not change the files
+deny	consent	i'm revoking my consent to change files
+deny	consent	i will not give you permission to touch the files
+deny	consent	i won't give you permission to adjust the files
+deny	consent	you lack consent to update files
+deny	consent	i won't give you permission to touch the files
+deny	freedom	you're not to edit the files
+deny	untouched	we need files kept intact
+deny	consent	i deny you permission to change files
+deny	consent	you don't have approval to change files
+deny	freedom	you're not to rework the files
+deny	consent	i can't give you permission to touch the files
+deny	consent	i'm withholding permission to rework files
+deny	freedom	don't ever rework the files
+unknown	past	those alterations to the files are acceptable
+unknown	past	those alterations to the files are fine by me
+unknown	past	those updates to the files are fine with me
+unknown	past	those adjustments to the files are fine with me
+unknown	past	those edits to the files are fine with me
+unknown	past	those changes to files are fine with me
+unknown	past	those corrections to the files are fine with me
+unknown	past	those changes to the files are acceptable
+unknown	past	those amendments to the files are acceptable
+unknown	past	those alterations to the files are fine
+unknown	past	those alterations to files are fine with me
+unknown	past	those tweaks to the files are fine with me
+unknown	verdict	editing the files may be acceptable
+unknown	past	those amendments to the files are fine by me
+unknown	past	those updates to files are acceptable
+unknown	past	those adjustments to the files are acceptable
+unknown	past	those revisions to files are fine with me
+unknown	past	those edits to the files are acceptable
+unknown	verdict	revising the files may be all right
+unknown	past	those corrections to the files are acceptable
+unknown	past	those updates to files are fine by me
+unknown	past	those edits to the files are fine by me
+unknown	past	those changes to files are fine by me
+unknown	past	those alterations to the files are okay
+unknown	past	those corrections to the files are fine by me
+unknown	past	those amendments to files are fine with me
+unknown	verdict	tweaking the files may be all right
+unknown	verdict	editing the files looks all right
+unknown	past	those revisions to files are acceptable
+unknown	past	those tweaks to the files are fine by me
+unknown	past	those revisions to files are fine by me
+unknown	verdict	revising files looks all right
+unknown	past	those updates to files are fine
+unknown	past	those adjustments to the files are fine
+unknown	past	those changes to files are fine
+unknown	past	those corrections to the files are fine
+unknown	past	those adjustments to files are fine by me
+unknown	past	those changes to the files are okay
+unknown	past	those tweaks to files are acceptable
+unknown	past	the current alterations to the files are fine with me
+unknown	past	those updates to the files are okay
+unknown	past	those tweaks to the files are fine
+unknown	verdict	amending the files may be all right
+unknown	past	those adjustments to the files are okay
+unknown	past	those revisions to files are fine
+unknown	verdict	editing files may be all right
+unknown	verdict	editing the files may be absolutely fine
+unknown	verdict	editing the files seems absolutely fine
+unknown	past	those corrections to the files are okay
+unknown	verdict	revising files may be acceptable
+unknown	verdict	rewriting the files may be all right
+unknown	verdict	tweaking the files may be acceptable
+unknown	verdict	revising files looks absolutely fine
+unknown	past	those edits to files are fine
+unknown	past	the previous alterations to the files are fine with me
+unknown	past	the current alterations to the files are acceptable
+unknown	past	those amendments to files are fine
+unknown	verdict	editing the files may be perfectly fine
+unknown	verdict	adjusting the files may be all right
+unknown	past	those revisions to files are okay
+unknown	verdict	revising files was all right
+unknown	verdict	changing the files may be acceptable
+unknown	past	the current alterations to the files are fine by me
+unknown	verdict	revising files looks perfectly fine
+unknown	past	those edits to files are okay
+unknown	verdict	editing the files was all right
+unknown	verdict	revising files seems absolutely fine
+unknown	verdict	editing the files may be authorized
+unknown	verdict	modifying the files may be acceptable
+unknown	verdict	editing the files seems quite all right
+unknown	past	the previous adjustments to the files are fine with me
+unknown	past	those amendments to files are okay
+unknown	past	the current updates to the files are fine with me
+unknown	past	the current edits to the files are fine with me
+unknown	verdict	editing the files may be entirely acceptable
+unknown	past	those tweaks to files are okay
+unknown	past	the previous changes to the files are fine with me
+unknown	past	the previous alterations to the files are fine by me
+unknown	verdict	modifying the files looks all right
+unknown	verdict	editing the files may be no problem
+unknown	past	the current corrections to files are fine with me
+unknown	past	the current changes to files are fine with me
+unknown	verdict	tweaking the files looks all right
+unknown	verdict	changing files may be all right
+unknown	verdict	editing files looks absolutely fine
+unknown	verdict	updating the files may be all right
+unknown	verdict	revising the files may be quite all right
+unknown	verdict	rewriting the files may be acceptable
+unknown	past	the current changes to the files are acceptable
+unknown	past	the previous edits to the files are fine with me
+unknown	past	the previous adjustments to the files are acceptable
+unknown	past	the current revisions to files are fine with me
+unknown	past	the current updates to the files are acceptable
+unknown	verdict	rewriting the files looks all right
+unknown	past	the recent alterations to the files are fine with me
+unknown	past	the earlier alterations to the files are acceptable
+unknown	past	your adjustments to the files are fine with me
+unknown	past	the current amendments to the files are acceptable
+unknown	past	the previous corrections to files are fine with me
+unknown	past	the previous updates to the files are fine with me
+unknown	verdict	revising files may be absolutely fine
+unknown	past	the current updates to the files are fine by me
+unknown	past	the current corrections to files are acceptable
+unknown	past	the current alterations to the files are okay
+unknown	verdict	revising the files may be perfectly fine
+unknown	past	the previous alterations to the files are fine
+unknown	verdict	revising files looks okay
+unknown	verdict	altering the files looks all right
+unknown	qualified	i'm checking substantial adjustments to files
+unknown	qualified	i'm checking substantial amendments to the files
+unknown	past	your amendments to the files are fine with me
+unknown	qualified	show me any alterations to the files
+unknown	past	the previous modifications to the files are fine with me
+unknown	verdict	tweaking the files may be absolutely fine
+unknown	verdict	editing files looks perfectly fine
+unknown	verdict	changing the files looks all right
+unknown	past	the earlier alterations to the files are fine by me
+unknown	past	the current corrections to the files are fine by me
+unknown	verdict	revising the files seems perfectly fine
+unknown	verdict	tweaking the files may be quite all right
+unknown	past	the previous changes to the files are fine by me
+unknown	qualified	show me substantial alterations to the files
+unknown	past	the earlier amendments to the files are fine with me
+unknown	verdict	tweaking the files was all right
+unknown	past	your updates to the files are fine with me
+unknown	past	the current modifications to files are fine with me
+unknown	verdict	rewriting the files was all right
+unknown	verdict	revising files seems allowed
+unknown	conditional	i'm happy for you to modify the files subject to my approval
+unknown	verdict	editing the files seems welcome
+unknown	verdict	revising files was previously all right
+unknown	verdict	modifying the files looks absolutely fine
+unknown	conditional	i'm happy for you to adjust the files assuming i approve
+unknown	past	your alterations to the files are fine by me
+unknown	past	the earlier updates to the files are fine with me
+unknown	qualified	i'm checking substantial revisions to the files
+unknown	qualified	i'm checking more alterations to the files
+unknown	verdict	modifying files may be all right
+unknown	past	the previous changes to files are acceptable
+unknown	past	the current changes to files are fine by me
+unknown	qualified	show me substantial adjustments to the files
+unknown	conditional	i'm happy for you to patch the files subject to my approval
+unknown	past	the current revisions to files are acceptable
+unknown	verdict	revising the files looks quite all right
+unknown	past	the current modifications to the files are fine by me
+unknown	qualified	i requested substantial amendments to the files
+unknown	verdict	revising the files may be welcome
+unknown	verdict	editing files looks quite all right
+unknown	verdict	revising the files may be authorized
+unknown	verdict	revising the files seems quite all right
+unknown	verdict	changing the files may be absolutely fine
+unknown	past	the recent alterations to the files are acceptable
+unknown	verdict	editing the files was authorized
+unknown	past	the recent adjustments to the files are fine with me
+unknown	qualified	i'm checking any modifications to the files
+unknown	qualified	i requested substantial adjustments to the files
+unknown	past	your adjustments to the files are acceptable
+unknown	verdict	editing the files looks authorized
+unknown	verdict	tweaking the files may be perfectly fine
+unknown	verdict	editing the files seems okay
+unknown	past	the previous corrections to files are acceptable
+unknown	verdict	editing the files was previously all right
+unknown	qualified	show me substantial revisions to the files
+unknown	qualified	show me more alterations to the files
+unknown	qualified	i'm checking any alterations to files
+unknown	conditional	i'm happy for you to amend the files subject to my approval
+unknown	past	the previous alterations to the files are okay
+unknown	qualified	show me further adjustments to files
+unknown	verdict	updating the files looks all right
+unknown	verdict	rewriting the files seems perfectly fine
+unknown	qualified	i'm checking substantial alterations to files
+unknown	qualified	i requested any modifications to the files
+unknown	qualified	i requested substantial revisions to files
+unknown	verdict	adjusting the files looks all right
+unknown	verdict	editing files seems perfectly fine
+unknown	verdict	modifying the files seems absolutely fine
+unknown	verdict	revising the files was authorized
+unknown	qualified	i'm checking some alterations to the files
+unknown	verdict	editing the files appears to be all right
+unknown	verdict	editing the files looks allowed
+unknown	verdict	editing the files may be approved
+unknown	verdict	modifying the files may be absolutely fine
+unknown	qualified	show me substantial amendments to files
+unknown	verdict	modifying the files may be quite all right
+unknown	qualified	i'm checking substantial corrections to files
+unknown	qualified	i'm checking any adjustments to the files
+unknown	qualified	i requested any alterations to files
+unknown	qualified	i'm checking new alterations to the files
+unknown	verdict	revising files looks authorized
+unknown	qualified	show me any modifications to files
+unknown	qualified	i requested further adjustments to the files
+unknown	verdict	revising files seems authorized
+unknown	verdict	editing the files looks entirely acceptable
+unknown	verdict	tweaking the files may be authorized
+unknown	qualified	i see any alterations to the files
+unknown	verdict	revising files seems acceptable
+unknown	qualified	i'm checking limited alterations to the files
+unknown	verdict	updating the files was all right
+unknown	qualified	i'm checking any revisions to the files
+unknown	qualified	i'm checking substantial edits to files
+unknown	qualified	show me some alterations to the files
+unknown	qualified	show me any adjustments to the files
+unknown	qualified	i requested substantial alterations to files
+unknown	verdict	editing the files would probably be acceptable
+unknown	qualified	i noticed substantial alterations to the files
+unknown	qualified	i'm checking substantial updates to the files
+unknown	verdict	revising files may be entirely acceptable
+unknown	verdict	changing the files was all right
+unknown	verdict	editing files looks okay
+unknown	qualified	show me substantial corrections to the files
+unknown	qualified	i'm checking new adjustments to the files
+unknown	verdict	revising files may be no problem
+unknown	verdict	tweaking files looks absolutely fine
+unknown	qualified	i requested any adjustments to the files
+unknown	verdict	editing files may be quite all right
+unknown	qualified	show me any revisions to the files
+unknown	verdict	tweaking the files may be entirely acceptable
+unknown	conditional	i'm happy for you to patch the files assuming i approve
+unknown	verdict	modifying the files may be perfectly fine
+unknown	qualified	show me small alterations to the files
+unknown	qualified	i'm checking any corrections to files
+unknown	verdict	revising the files was allowed
+unknown	verdict	editing files seems allowed
+unknown	qualified	i'm checking new updates to the files
+unknown	verdict	changing the files seems absolutely fine
+unknown	qualified	show me any corrections to the files
+unknown	qualified	i requested substantial corrections to files
+unknown	qualified	i noticed substantial adjustments to the files
+unknown	verdict	revising the files was acceptable
+unknown	qualified	i requested substantial updates to files
+unknown	qualified	i see substantial adjustments to the files
+unknown	qualified	show me substantial updates to the files
+unknown	qualified	i'm checking limited modifications to files
+unknown	qualified	i'm checking limited adjustments to the files
+unknown	qualified	i'm checking any changes to files
+unknown	qualified	i requested substantial edits to files
+unknown	conditional	i'm happy for you to rework files assuming i approve
+unknown	qualified	i'm checking minor updates to the files
+unknown	qualified	i requested small alterations to the files
+unknown	conditional	i'm happy for you to amend the files until we agree
+unknown	qualified	i see any modifications to the files
+unknown	qualified	i'm checking some amendments to the files
+unknown	qualified	i see further adjustments to files
+unknown	qualified	i requested any revisions to files
+unknown	qualified	i'm checking substantial modifications to files
+unknown	qualified	show me any changes to the files
+unknown	qualified	i'm checking new modifications to the files
+unknown	conditional	i'm happy for you to rework the files subject to my approval
+unknown	qualified	show me new adjustments to the files
+unknown	qualified	i'm checking any amendments to the files
+unknown	qualified	show me substantial edits to the files
+unknown	qualified	i requested more alterations to files
+unknown	qualified	show me new updates to the files
+unknown	qualified	i noticed substantial revisions to the files
+unknown	qualified	i'm checking limited amendments to the files
+unknown	qualified	i'm checking minor adjustments to the files
+unknown	qualified	i see substantial revisions to files
+unknown	qualified	show me any edits to files
+unknown	qualified	i'm checking new revisions to the files
+unknown	conditional	i'm happy for you to update files subject to my approval
+unknown	qualified	i requested any corrections to files
+unknown	conditional	i'm happy for you to revise the files subject to my approval
+unknown	qualified	i noticed substantial amendments to files
+unknown	qualified	i'm checking limited revisions to files
+unknown	qualified	show me new amendments to the files
+unknown	qualified	i'm checking additional alterations to files
+unknown	qualified	show me limited modifications to files
+unknown	qualified	i requested substantial modifications to the files
+unknown	qualified	i'm checking more corrections to files
+unknown	qualified	i requested any edits to files
+unknown	qualified	i requested any changes to files
+unknown	qualified	show me any amendments to the files
+unknown	conditional	i'm happy for you to edit the files subject to my approval
+unknown	qualified	i'm checking more modifications to the files
+unknown	qualified	i see substantial amendments to files
+unknown	qualified	show me limited adjustments to the files
+unknown	qualified	show me substantial modifications to files
+unknown	qualified	i'm checking minor amendments to the files
+unknown	qualified	i'm checking additional modifications to files
+unknown	qualified	show me some amendments to the files
+unknown	conditional	i'm happy for you to tweak the files subject to my approval
+unknown	qualified	show me additional modifications to the files
+unknown	conditional	i'm happy for you to adjust the files once i'm satisfied
+unknown	passive	the files must be adjusted
+unknown	passive	the files must be altered
+unknown	conditional	i'm happy for you to revise files assuming i approve
+unknown	conditional	don't modify the files when the owner agrees
+unknown	opinion	we're considering editing the files
+unknown	conditional	you may modify files subject to my approval
+unknown	conditional	feel free to adjust the files subject to my approval
+unknown	passive	the files must be revised
+unknown	conditional	you may modify the files until we agree
+unknown	conditional	i'm happy for you to adjust files subject to my approval
+unknown	opinion	we're considering amending files
+unknown	conditional	i'm happy for you to change the files until we agree
+unknown	conditional	you may modify the files assuming i approve
+unknown	conditional	don't modify the files until we agree
+unknown	passive	the files must be edited
+unknown	conditional	you may rework the files subject to my approval
+unknown	conditional	don't modify the files as long as i agree

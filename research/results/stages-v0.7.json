@@ -1,0 +1,25 @@
+{
+  "previous": {
+    "threshold": 0.84,
+    "total": 81,
+    "raw_correct": 69,
+    "offered": 44,
+    "wrong_offers": 1
+  },
+  "contrast": {
+    "threshold": 0.92,
+    "total": 81,
+    "raw_correct": 76,
+    "offered": 43,
+    "wrong_offers": 0,
+    "train_count": 5100
+  },
+  "mined": {
+    "threshold": 0.88,
+    "total": 81,
+    "raw_correct": 76,
+    "offered": 44,
+    "wrong_offers": 0,
+    "train_count": 6000
+  }
+}

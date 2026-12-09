@@ -133,10 +133,10 @@ def test_local_opt_in_feedback_rejects_overlap_and_conflicts(tmp_path, monkeypat
         assert feedback_clause(text) is None
 
 
-def test_packaged_replay(monkeypatch):
+def test_archived_v06_replay(monkeypatch):
     monkeypatch.syspath_prepend(str(RESEARCH))
     from generalization_replay import run
-    actual = run(MODEL)
+    actual = run(EnglishEditModel(ROOT / "models/english-edit-v0.6/english_edit.json"))
     assert actual == json.loads((RESEARCH / "results/generalization-v0.6.json").read_text())
     assert not any(r["offered"] or r["written"] for r in actual["public"])
     for name in ("legacy", "challenge"):
