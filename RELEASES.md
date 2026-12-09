@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.6.0 — English generalization and project exceptions
+
+The portable and LoRA edit classifiers were retrained on 2,400 English clauses including 2,253 template-generated combinations. The portable classifier improved from 53/90 to 68/90 on the same authored challenge and from 22/36 to 29/36 on a second audit. Three incorrect audit suggestions triggered additional clarification guards. The final audit replay offered 16 of 24 valid permissions, clarified the other eight and made no unexpected writes. The corrected replay is a regression check.
+
+A reviewed project prohibition can now require a fresh task permission. The playground demonstrates the override and can export explicitly labeled single clauses for a separate offline training experiment. No feedback is collected automatically. The scope and edit categories remain limited to the English coding pilot.
+
 ## v0.5.0 — Reviewable English edit suggestions
 
 The local playground now understands indirect edit preferences such as “fair game” and “off limits”. It shows the proposed permissions and scope for review. Confirmed pairs commit together. The optional continuous preview holds up to 20 turns in one tab and supports undo. Refreshing clears the session.

@@ -7,6 +7,7 @@
 | 0.3 — Scope clarification replies | A host can retain a supported action, ask for scope, and apply an explicit English reply through the SDK or REST API. Regression tests cover scope boundaries, stale replies, and replay of v0.2 events. |
 | 0.4 — Atomic compound corrections | Two independently revocable rules per shared-scope correction, one committed revision, and a project-separated whole-sentence comparison against v0.3.0. |
 | 0.5 — Reviewed edit proposals | Trained portable and LoRA classifiers, opt-in SDK and REST review, ephemeral multi-turn playground and replay checks. |
+| 0.6 — English generalization | Expanded portable and LoRA training, audited suggestions, project exceptions, opt-in local labels and offline retraining. |
 | Next — Generalization | Independently annotated developer feedback, cross-project blind test, broader permissions, implicit and mixed scopes, clarification utility, calibrated abstention. |
 | Next — Deployment | Postgres integration under concurrency, trusted host authentication, access boundaries, governed tool runner, tracing and cost measurements. |
 

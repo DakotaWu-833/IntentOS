@@ -111,7 +111,11 @@ if pending.proposal:
 
 REST clients send the returned `intent.proposal` object as `confirmation` on the original request. Keep any `scope_reply` and the same expected revision. A changed proposal or stale revision returns HTTP 409. Unknown scope, missing targets and unsupported conditions require clarification. A trusted host must bind the authenticated user and present the confirmation UI. The echoed object checks consistency, it does not authenticate a human.
 
-See the [edit model comparison and training commands](research/EDIT_MODEL_CARD.md).
+### Project exceptions and local feedback
+
+Try **项目例外** with **连续试验** enabled. Confirm “In this project, don't edit tests unless I explicitly ask.” Then select **本次授权** and compare the current task with a new task in the same project. Only a later task permission overrides this project default. The SDK exposes `requires_explicit_request` on the proposal and saved intent. Other conditions still need clarification.
+
+For single clauses, **训练反馈** lets you review a label and explicitly opt in before exporting local samples. Reloading clears the labels. Retraining is a separate offline step. See the [v0.6 model comparison, audit and training commands](research/GENERALIZATION.md).
 
 ## English intent training
 

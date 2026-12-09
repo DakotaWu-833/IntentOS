@@ -60,6 +60,9 @@ def test_guard_requires_fresh_task_permission_and_survives_reopen(tmp_path):
     "In this repo, tests are out of date.",
     "In this repo, I'm not saying you can't touch tests.",
     "In this repo, tests may be fine.",
+    "For this patch, I'm opposed to changes to the tests.",
+    "Across all projects, you can revise tests as long as I sign off.",
+    "For algorithm tasks, I'm concerned about the changes to docs.",
 ])
 def test_ambiguous_or_unsupported_never_becomes_a_proposal(text):
     mem = ScopeMem(edit_provider=MODEL)

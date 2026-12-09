@@ -1,5 +1,7 @@
 # English edit permission models · v0.5
 
+This historical card describes v0.5. For the current model, see [the v0.6 evaluation](GENERALIZATION.md).
+
 The classifier receives one short lowercase English clause with one category replaced by `files`. Its labels are allow, deny and unknown. The compiler handles the category, connectors, scope and conditions separately. Neither model edits files, grants access or trains on live requests.
 
 ## Selection and limits
@@ -37,7 +39,7 @@ From the repository root with Python 3.12, run the portable checks.
 ```sh
 pip install -e '.[api,test]'
 python research/train_edits.py --out /tmp/portable --test
-cmp /tmp/portable/english_edit.json src/intentos/english_edit.json
+cmp /tmp/portable/english_edit.json models/english-edit-v0.5/english_edit.json
 python research/edit_replay.py
 pytest -q
 ```

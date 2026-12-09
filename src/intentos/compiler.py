@@ -54,8 +54,10 @@ TARGET = re.compile(r"\b(?:test files|tests?|documentation|docs)\b")
 # Keep conditions, mixed scopes, non-edit operations and negation traps out of
 # the classifier. A review prompt must never drop an unsupported second action.
 UNSAFE = re.compile(
-    r"\b(?:if|unless|when|while|until|except|after|before|provided|assuming|once|subject to|"
+    r"\b(?:if|unless|when|while|until|except|after|before|provided|assuming|once|"
     r"maybe|perhaps|possibly|probably|might|may be(?! (?:edited|changed|modified|updated|revised|adjusted|touched|altered|rewritten|amended)\b)|could|whether|or|nor|and|but|otherwise|"
+    r"as long as|so long as|on condition|contingent|pending|subject to|dependent on|upon|"
+    r"opposed|oppose|against|concerned|concerns|worried|worry|uneasy|disagree|disapprove|"
     r"task|patch|repo|repository|project|domain|global|always|sometimes|today|yesterday|"
     r"run|build|delete|remove|add|read(?![ -]only)|publish|execute|rename|move|review|check|"
     r"view|inspect|show|fix|create|write|install|deploy|browse|skip|open(?! (?:for|to) )|code|config|source|readme|"
