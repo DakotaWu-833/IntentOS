@@ -83,11 +83,29 @@ def run(model):
         rows = read(file)
         result[name] = dict(sha256=hashlib.sha256(file.read_bytes()).hexdigest(),
                             model=classify(model, rows), sdk=check_sdk(model, rows))
+    # Public contributor snippets are negative controls, not edit permissions.
+    public = []
+    for source, text in read(ROOT / "generalization/public.tsv"):
+        mem = ScopeMem(edit_provider=model)
+        try:
+            intent, revision = mem.correct(WHO, CTX, "In this project, " + text, "public", 0)
+            public.append(dict(source=source, text=text, offered=bool(intent.proposal),
+                               written=revision is not None))
+        finally:
+            mem.engine.dispose()
+    result["public"] = public
     return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", type=Path)
+    parser.add_argument("--lora", type=Path)
+    parser.add_argument("--base", type=Path)
     args = parser.parse_args()
-    print(json.dumps(run(EnglishEditModel(args.model)), indent=2))
+    if args.lora:
+        from intentos.learned import EnglishEditLoRA
+        model = EnglishEditLoRA(args.lora, args.base)
+    else:
+        model = EnglishEditModel(args.model)
+    print(json.dumps(run(model), indent=2))

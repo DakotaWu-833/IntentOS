@@ -43,6 +43,14 @@ class EditProposal(ContractModel):
     scope: Scope
     actions: tuple[EditAction] | tuple[EditAction, EditAction]
     scope_reply: str | None = None
+    requires_explicit_request: bool = False
+
+    @model_serializer(mode="wrap")
+    def _serialize(self, handler):
+        data = handler(self)
+        if not self.requires_explicit_request:
+            data.pop("requires_explicit_request", None)
+        return data
 
 
 class Intent(ContractModel):
@@ -58,11 +66,14 @@ class Intent(ContractModel):
 
     proposal: EditProposal | None = None
     confirmed: bool = False
+    requires_explicit_request: bool = False
 
     @model_serializer(mode="wrap")
     def _serialize(self, handler):
         # One-turn intents retain their v0.2 wire and event representation.
         data = handler(self)
+        if not self.requires_explicit_request:
+            data.pop("requires_explicit_request", None)
         if self.proposal is None:
             data.pop("proposal", None)
         if not self.confirmed:

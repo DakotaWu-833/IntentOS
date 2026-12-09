@@ -1,0 +1,2400 @@
+allow	original	files are fair game
+allow	original	treat the files as fair game
+allow	original	feel free to change the files
+allow	original	files can be edited
+allow	original	the files may be updated
+allow	original	changing the files is fine
+allow	original	edits to the files are fine
+allow	original	changes to files are fine
+allow	original	editing files is okay
+allow	original	you have permission to touch the files
+allow	original	you have permission to change files
+allow	original	you are free to update files
+allow	original	you are welcome to modify the files
+allow	original	you can go ahead and edit files
+allow	original	i'm fine with changes to the files
+allow	original	i'm fine with you editing files
+allow	original	there's no restriction on editing the files
+allow	original	the files are editable
+allow	original	files are open for changes
+allow	original	the files are open to edits
+allow	original	go ahead with edits to files
+allow	original	it is ok to touch files
+allow	original	it's fine to modify the files
+allow	original	it's okay to edit files
+allow	original	you may modify files
+allow	original	you can touch the files
+allow	original	you may freely edit files
+allow	original	updates to files are allowed
+allow	original	edits to the files are permitted
+allow	original	i allow changes to the files
+allow	original	files are in scope for edits
+allow	original	it is fine to change files
+allow	original	there's no need to avoid editing files
+allow	original	you have my approval to edit files
+allow	original	i'm happy for you to edit the files
+allow	original	files are fair game for edits
+allow	original	consider files fair game
+allow	original	changes to the files are acceptable
+allow	original	the files can be touched
+allow	original	you can revise files
+allow	original	feel free to revise files
+allow	original	modifying files is allowed
+allow	original	it's all right to edit the files
+allow	original	i don't mind changes to files
+allow	original	updates to the files are welcome
+allow	original	you are allowed to edit the files
+allow	original	it's safe to edit files
+allow	original	you have the green light to edit files
+allow	original	it's fine to update files
+deny	original	files are off limits
+deny	original	treat the files as off limits
+deny	original	the files are strictly off limits
+deny	original	please leave files as they are
+deny	original	keep the files as they are
+deny	original	leave files just as they are
+deny	original	files must stay as they are
+deny	original	hands off files
+deny	original	do not modify files
+deny	original	please don't touch files
+deny	original	you can't edit the files
+deny	original	editing files is not allowed
+deny	original	the files are not editable
+deny	original	files are read only
+deny	original	the files are read-only
+deny	original	leave the files alone
+deny	original	please keep files intact
+deny	original	the files must remain untouched
+deny	original	files should stay unchanged
+deny	original	please avoid changing the files
+deny	original	no changes to the files
+deny	original	no edits to files
+deny	original	i forbid edits to the files
+deny	original	do not make any changes to files
+deny	original	you must not edit files
+deny	original	files cannot be edited
+deny	original	the files are out of bounds
+deny	original	edits to files are forbidden
+deny	original	the files are not fair game
+deny	original	changes to files are not fine
+deny	original	changing the files is not okay
+deny	original	never touch the files
+deny	original	please don't modify the files
+deny	original	you are not allowed to touch files
+deny	original	the files should be left alone
+deny	original	edits to the files are prohibited
+deny	original	the files are frozen
+deny	original	keep files exactly as they are
+deny	original	don't make edits to files
+deny	original	files are protected from changes
+deny	original	please refrain from editing the files
+deny	original	edits to files aren't allowed
+deny	original	files are off limits for edits
+deny	original	do not update the files
+deny	original	leave files intact
+deny	original	don't mess with the files
+deny	original	you have no permission to edit files
+deny	original	keep away from the files
+unknown	original	run the files
+unknown	original	please read the files
+unknown	original	are files editable
+unknown	original	can i edit the files
+unknown	original	should files be off limits
+unknown	original	you can edit files if needed
+unknown	original	files are fine
+unknown	original	please update the files
+unknown	original	change the files
+unknown	original	i need more files
+unknown	original	add files
+unknown	original	delete the files
+unknown	original	remove all files
+unknown	original	move the files
+unknown	original	files are important
+unknown	original	files are broken
+unknown	original	files are green
+unknown	original	check the files
+unknown	original	files already changed
+unknown	original	you edited the files
+unknown	original	we might edit files
+unknown	original	perhaps files are fair game
+unknown	original	files might be off limits
+unknown	original	changing files was fine
+unknown	original	file the files
+unknown	original	show me the files
+unknown	original	are edits to files allowed
+unknown	original	how do you edit the files
+unknown	original	i don't know about editing files
+unknown	original	let's discuss the files
+unknown	original	make sure the files pass
+unknown	original	build the files
+unknown	original	publish the files
+unknown	original	files used to be editable
+unknown	original	the files are ready
+unknown	original	i'm unsure about the files
+unknown	original	you're not forbidden to change files
+unknown	original	i don't want you to avoid the files
+unknown	original	don't leave files unchanged
+unknown	original	files are not off limits
+unknown	original	do not forget the files
+unknown	original	there are no files
+unknown	original	you can review files
+unknown	original	run files before committing
+unknown	original	the files look good
+unknown	original	send me the files
+unknown	original	please fix files
+unknown	original	should i keep the files as they are
+unknown	original	files can be read
+unknown	original	feel free to view the files
+allow	approval	updating files is absolutely fine
+allow	approval-noun	alterations to the files are authorized
+allow	approval-personal	i'm happy with changing the files
+allow	approval-personal-noun	i welcome changes to the files
+allow	approval-verb	it is okay to adjust the files
+allow	discretion	you have the go ahead to edit the files
+allow	make	you can make corrections to the files
+allow	passive	files may be altered
+allow	permission	you may go ahead and modify files
+allow	short-permission	you may edit the files
+allow	status	files are open to changes
+allow	approval	amending files is absolutely fine
+allow	approval-noun	modifications to files are allowed
+allow	approval-personal	i have no objection to you editing files
+allow	approval-personal-noun	i have no objections to revisions to the files
+allow	approval-verb	i think it's ok to revise the files
+allow	discretion	it's your call whether to amend files
+allow	make	it's okay to make modifications to the files
+allow	passive	the files are allowed to be rewritten
+allow	permission	you're good to rework files
+allow	short-permission	you are welcome to update the files
+allow	status	files are within scope for edits
+allow	approval	adjusting files is absolutely fine
+allow	approval-noun	changes to the files are all right
+allow	approval-personal	i'm fine with you altering the files
+allow	approval-personal-noun	i approve modifications to files
+allow	approval-verb	it is perfectly acceptable to adjust files
+allow	discretion	you have the freedom to alter files
+allow	make	feel free to make amendments to files
+allow	passive	the files are free to be altered
+allow	permission	it's safe to revise the files
+allow	short-permission	you can update files
+allow	status	files are okay to edit
+allow	approval	editing files is fine by me
+allow	approval-noun	alterations to the files are fine with me
+allow	approval-personal	i'm comfortable with amending the files
+allow	approval-personal-noun	i'm okay with edits to files
+allow	approval-verb	i think it's permitted to update the files
+allow	discretion	you have the freedom to rework files
+allow	make	go ahead and make modifications to the files
+allow	passive	the files can freely be rewritten
+allow	permission	i authorize you to revise files
+allow	short-permission	you may rewrite the files
+allow	status	the files are open for edits
+allow	approval	revising files is allowed
+allow	approval-noun	alterations to files are allowed
+allow	approval-personal	no objections to changing the files
+allow	approval-personal-noun	i don't mind edits to the files
+allow	approval-verb	it is fine by me to amend the files
+allow	discretion	you have the freedom to tweak the files
+allow	make	you can make revisions to files
+allow	passive	files can also be touched
+allow	permission	you have my blessing to patch the files
+allow	short-permission	you may patch files
+allow	status	the files are available for edits
+allow	approval	amending files is perfectly fine
+allow	approval-noun	adjustments to the files are absolutely fine
+allow	approval-personal	no problem with editing files
+allow	approval-personal-noun	i welcome adjustments to the files
+allow	approval-verb	it is perfectly fine to alter files
+allow	discretion	do not hesitate to update the files
+allow	make	you may make corrections to files
+allow	passive	files can be changed
+allow	permission	go ahead and modify the files
+allow	short-permission	you have permission to patch files
+allow	status	files are fair game for updates
+allow	approval	tweaking the files is ok
+allow	approval-noun	updates to files are fine by me
+allow	approval-personal	i'm fine with you changing the files
+allow	approval-personal-noun	i allow updates to the files
+allow	approval-verb	i think it's all right to change the files
+allow	discretion	it's your call whether to rework the files
+allow	make	you have permission to make updates to the files
+allow	passive	files may be changed
+allow	permission	you're welcome to rework files
+allow	short-permission	you are free to touch files
+allow	status	files are open for editing
+allow	approval	revising the files is perfectly acceptable
+allow	approval-noun	changes to the files are perfectly acceptable
+allow	approval-personal	no problem with altering files
+allow	approval-personal-noun	i'm happy with alterations to the files
+allow	approval-verb	it is permitted to rework the files
+allow	discretion	you can freely alter the files
+allow	make	you have permission to make amendments to files
+allow	passive	the files may be amended
+allow	permission	you can go ahead and patch the files
+allow	short-permission	you are welcome to edit files
+allow	status	the files are fine to edit
+allow	approval	modifying files is fine with me
+allow	approval-noun	changes to files are authorized
+allow	approval-personal	no objections to revising files
+allow	approval-personal-noun	i approve updates to the files
+allow	approval-verb	it is fine with me to update files
+allow	discretion	do not hesitate to touch files
+allow	make	you have permission to make adjustments to the files
+allow	passive	files may be adjusted
+allow	permission	you are allowed to revise the files
+allow	short-permission	you have permission to modify the files
+allow	status	the files are yours to change
+allow	approval	revising files is absolutely fine
+allow	approval-noun	revisions to the files are permitted
+allow	approval-personal	no objections to amending files
+allow	approval-personal-noun	i'm fine with adjustments to files
+allow	approval-verb	it's absolutely fine to revise the files
+allow	discretion	it's your call whether to update the files
+allow	make	it's fine to make revisions to the files
+allow	passive	files may be edited
+allow	permission	you may go ahead and tweak the files
+allow	short-permission	you are free to amend the files
+allow	status	files are fine to change
+allow	approval	modifying the files is acceptable
+allow	approval-noun	revisions to the files are all right
+allow	approval-personal	i have no problem with adjusting the files
+allow	approval-personal-noun	i allow revisions to the files
+allow	approval-verb	it's fine by me to alter files
+allow	discretion	don't hesitate to revise the files
+allow	make	feel free to make modifications to files
+allow	passive	the files are free to be changed
+allow	permission	you're good to touch the files
+allow	short-permission	you are welcome to rework files
+allow	status	files are fair game for modifications
+allow	approval	modifying the files is okay
+allow	approval-noun	amendments to the files are okay
+allow	approval-personal	no objections to rewriting the files
+allow	approval-personal-noun	you have my approval for edits to files
+allow	approval-verb	it's approved to alter the files
+allow	discretion	you have the go ahead to update the files
+allow	make	you're welcome to make updates to the files
+allow	passive	files are free to be edited
+allow	permission	you have my blessing to change files
+allow	short-permission	you can tweak the files
+allow	status	the files are open to modification
+allow	approval	changing the files is ok
+allow	approval-noun	corrections to files are okay
+allow	approval-personal	i don't mind altering files
+allow	approval-personal-noun	i'm okay with modifications to the files
+allow	approval-verb	it's all right to change files
+allow	discretion	don't hesitate to adjust the files
+allow	make	it's fine to make corrections to files
+allow	passive	files may be touched
+allow	permission	you have the green light to alter the files
+allow	short-permission	you are welcome to alter the files
+allow	status	the files are safe to edit
+allow	approval	rewriting the files is absolutely fine
+allow	approval-noun	corrections to the files are perfectly acceptable
+allow	approval-personal	i don't mind tweaking files
+allow	approval-personal-noun	i have no objections to corrections to files
+allow	approval-verb	i think it's welcome to tweak files
+allow	discretion	do not hesitate to amend files
+allow	make	you're welcome to make edits to files
+allow	passive	the files can also be updated
+allow	permission	you're allowed to alter files
+allow	short-permission	you can adjust files
+allow	status	the files are okay to touch
+allow	approval	amending the files is authorized
+allow	approval-noun	modifications to the files are fine
+allow	approval-personal	i have no problem with rewriting files
+allow	approval-personal-noun	i approve adjustments to files
+allow	approval-verb	i think it's perfectly acceptable to modify files
+allow	discretion	you have the freedom to rewrite files
+allow	make	you may make revisions to the files
+allow	passive	files are free to be revised
+allow	permission	you're allowed to tweak files
+allow	short-permission	you have permission to alter files
+allow	status	files are open for revision
+allow	approval	modifying the files is fine
+allow	approval-noun	revisions to the files are acceptable
+allow	approval-personal	i'm happy with you touching the files
+allow	approval-personal-noun	i allow amendments to files
+allow	approval-verb	it is okay to tweak the files
+allow	discretion	you have the freedom to revise files
+allow	make	you have permission to make modifications to the files
+allow	passive	the files can also be adjusted
+allow	permission	go ahead and touch the files
+allow	short-permission	feel free to amend the files
+allow	approval	adjusting the files is all right
+allow	approval-noun	adjustments to the files are okay
+allow	approval-personal	no problem with tweaking the files
+allow	approval-personal-noun	you have my approval for updates to the files
+allow	approval-verb	it is absolutely fine to revise files
+allow	discretion	it's your call whether to rewrite the files
+allow	make	you are allowed to make amendments to the files
+allow	passive	files are allowed to be modified
+allow	permission	you are authorized to touch files
+allow	short-permission	you are free to tweak the files
+allow	approval	editing files is all right
+allow	approval-noun	amendments to files are perfectly acceptable
+allow	approval-personal	i'm all for editing files
+allow	approval-personal-noun	go ahead with modifications to files
+allow	approval-verb	it is fine with me to tweak files
+allow	discretion	you have the freedom to edit the files
+allow	make	you are allowed to make alterations to files
+allow	passive	files can be altered
+allow	permission	go ahead and edit files
+allow	short-permission	you can change files
+allow	approval	tweaking files is fine by me
+allow	approval-noun	revisions to files are okay
+allow	approval-personal	i wouldn't mind you adjusting files
+allow	approval-personal-noun	i have no objections to amendments to the files
+allow	approval-verb	i think it's perfectly acceptable to rewrite files
+allow	discretion	you can freely revise the files
+allow	make	it's fine to make modifications to files
+allow	passive	files can freely be changed
+allow	permission	you're free to rework files
+allow	short-permission	you have permission to amend files
+allow	approval	altering files is fine with me
+allow	approval-noun	updates to the files are absolutely fine
+allow	approval-personal	i'm okay with touching the files
+allow	approval-personal-noun	i have no objections to changes to the files
+allow	approval-verb	it is absolutely fine to adjust files
+allow	discretion	you have the freedom to touch files
+allow	make	go ahead and make changes to files
+allow	passive	the files can be rewritten
+allow	permission	you may go ahead and rework the files
+allow	short-permission	feel free to tweak the files
+allow	approval	changing files is perfectly acceptable
+allow	approval-noun	updates to files are fine
+allow	approval-personal	no problem with amending files
+allow	approval-personal-noun	i'm happy with corrections to the files
+allow	approval-verb	it's acceptable to alter files
+allow	discretion	you have the go ahead to revise the files
+allow	make	you are allowed to make corrections to files
+allow	passive	the files can also be amended
+allow	permission	you are allowed to alter files
+allow	short-permission	you have permission to rework files
+allow	approval	updating files is authorized
+allow	approval-noun	corrections to files are fine with me
+allow	approval-personal	i have no objection to touching the files
+allow	approval-personal-noun	i don't mind adjustments to the files
+allow	approval-verb	i think it's fine to adjust files
+allow	discretion	it's your call whether to revise files
+allow	make	i'm happy for you to make updates to files
+allow	passive	the files are allowed to be altered
+allow	permission	it's safe to modify the files
+allow	short-permission	you can edit the files
+allow	approval	rewriting the files is all right
+allow	approval-noun	updates to files are approved
+allow	approval-personal	i'm comfortable with tweaking files
+allow	approval-personal-noun	i have no objections to alterations to the files
+allow	approval-verb	it is perfectly fine to revise the files
+allow	discretion	don't hesitate to tweak the files
+allow	make	it's fine to make alterations to files
+allow	passive	the files can be updated
+allow	permission	you're welcome to revise the files
+allow	short-permission	you may rework the files
+allow	approval	rewriting files is fine
+allow	approval-noun	corrections to files are permitted
+allow	approval-personal	i have no objection to altering files
+allow	approval-personal-noun	i don't mind corrections to files
+allow	approval-verb	it is approved to alter files
+allow	discretion	do not hesitate to patch the files
+allow	make	you may make modifications to files
+allow	passive	files can also be modified
+allow	permission	you have my blessing to touch files
+allow	short-permission	you may revise files
+allow	approval	modifying the files is fine by me
+allow	approval-noun	corrections to files are fine
+allow	approval-personal	i'm happy with you revising files
+allow	approval-personal-noun	i'm fine with edits to files
+allow	approval-verb	it's perfectly fine to change the files
+allow	discretion	do not hesitate to modify files
+allow	make	i'm happy for you to make revisions to the files
+allow	passive	the files may be revised
+allow	permission	you are authorized to update files
+allow	short-permission	you can rewrite files
+allow	approval	editing the files is allowed
+allow	approval-noun	alterations to files are permitted
+allow	approval-personal	i have no problem with revising the files
+allow	approval-personal-noun	i approve changes to the files
+allow	approval-verb	it's perfectly fine to touch the files
+allow	discretion	don't hesitate to amend files
+allow	make	you have permission to make alterations to the files
+allow	passive	files can be amended
+allow	permission	i authorize you to edit the files
+allow	short-permission	you are free to patch the files
+allow	approval	changing files is okay
+allow	approval-noun	modifications to the files are fine by me
+allow	approval-personal	i'm fine with amending the files
+allow	approval-personal-noun	go ahead with adjustments to files
+allow	approval-verb	i think it's fine by me to rewrite the files
+allow	discretion	i'm happy for you to update the files
+allow	make	i'm happy for you to make adjustments to the files
+allow	passive	files can also be revised
+allow	permission	it's up to you to rewrite files
+allow	short-permission	you can patch files
+allow	approval	tweaking the files is perfectly fine
+allow	approval-noun	edits to the files are acceptable
+allow	approval-personal	i'm good with changing files
+allow	approval-personal-noun	go ahead with corrections to files
+allow	approval-verb	it's allowed to change the files
+allow	discretion	you may freely rewrite files
+allow	make	feel free to make adjustments to the files
+allow	passive	files can freely be altered
+allow	permission	you're good to update files
+allow	short-permission	feel free to touch files
+allow	approval	rewriting files is okay
+allow	approval-noun	edits to files are approved
+allow	approval-personal	i'm okay with rewriting files
+allow	approval-personal-noun	i'm happy with changes to files
+allow	approval-verb	i think it's welcome to adjust files
+allow	discretion	you have the go ahead to rewrite the files
+allow	make	it's fine to make changes to files
+allow	passive	the files are allowed to be revised
+allow	permission	you are authorized to rewrite the files
+allow	short-permission	you have permission to adjust the files
+allow	approval	touching files is fine by me
+allow	approval-noun	adjustments to the files are fine
+allow	approval-personal	i approve of touching files
+allow	approval-personal-noun	i'm fine with corrections to files
+allow	approval-verb	it is permitted to rewrite files
+allow	discretion	i'm happy for you to patch the files
+allow	make	you are allowed to make updates to the files
+allow	passive	files can also be rewritten
+allow	permission	i give you permission to alter files
+allow	short-permission	you are welcome to amend the files
+allow	approval	revising the files is welcome
+allow	approval-noun	updates to files are perfectly acceptable
+allow	approval-personal	no objections to adjusting files
+allow	approval-personal-noun	you have my approval for adjustments to files
+allow	approval-verb	it is all right to alter the files
+allow	discretion	you may freely modify files
+allow	make	feel free to make revisions to files
+allow	passive	files can freely be amended
+allow	permission	it's safe to amend files
+allow	short-permission	you may amend files
+allow	approval	editing files is ok
+allow	approval-noun	amendments to the files are authorized
+allow	approval-personal	no problem with modifying files
+allow	approval-personal-noun	i'm fine with updates to files
+allow	approval-verb	it is all right to touch the files
+allow	discretion	do not hesitate to revise the files
+allow	make	go ahead and make revisions to files
+allow	passive	files are free to be rewritten
+allow	permission	it's up to you to adjust the files
+allow	short-permission	you are free to modify the files
+allow	approval	touching the files is absolutely fine
+allow	approval-noun	revisions to files are perfectly acceptable
+allow	approval-personal	i wouldn't mind you touching files
+allow	approval-personal-noun	you have my approval for corrections to the files
+allow	approval-verb	it is all right to patch files
+allow	discretion	do not hesitate to rewrite files
+allow	make	it's fine to make adjustments to the files
+allow	passive	files are allowed to be touched
+allow	permission	you have my blessing to rework files
+allow	short-permission	you have permission to rewrite files
+allow	approval	amending the files is welcome
+allow	approval-noun	corrections to the files are absolutely fine
+allow	approval-personal	i'm happy with you adjusting files
+allow	approval-personal-noun	go ahead with updates to files
+allow	approval-verb	it's welcome to modify files
+allow	discretion	you have the freedom to patch the files
+allow	make	i'm happy for you to make alterations to the files
+allow	passive	files may be rewritten
+allow	permission	you are allowed to patch files
+allow	short-permission	feel free to alter the files
+allow	approval	tweaking the files is perfectly acceptable
+allow	approval-noun	modifications to files are ok
+allow	approval-personal	no objections to tweaking the files
+allow	approval-personal-noun	i welcome alterations to the files
+allow	approval-verb	i think it's all right to revise files
+allow	discretion	i'd be happy for you to change files
+allow	make	feel free to make corrections to the files
+allow	passive	the files can also be edited
+allow	permission	i authorize you to amend files
+allow	short-permission	you are welcome to tweak the files
+allow	approval	adjusting the files is perfectly fine
+allow	approval-noun	changes to files are approved
+allow	approval-personal	i have no problem with changing the files
+allow	approval-personal-noun	i'm comfortable with alterations to files
+allow	approval-verb	it's ok to alter the files
+allow	discretion	you have the go ahead to adjust the files
+allow	make	you can make amendments to the files
+allow	passive	the files are free to be touched
+allow	permission	go ahead and alter files
+allow	short-permission	you have permission to tweak files
+allow	approval	updating the files is acceptable
+allow	approval-noun	modifications to the files are welcome
+allow	approval-personal	i'm fine with changing the files
+allow	approval-personal-noun	i'm okay with corrections to files
+allow	approval-verb	i think it's acceptable to amend the files
+allow	discretion	i'm happy for you to tweak the files
+allow	make	i'm happy for you to make modifications to files
+allow	passive	the files can also be altered
+allow	permission	you have my permission to patch the files
+allow	short-permission	you may change the files
+allow	approval	rewriting the files is authorized
+allow	approval-noun	revisions to files are approved
+allow	approval-personal	i'm good with amending files
+allow	approval-personal-noun	i have no objections to edits to files
+allow	approval-verb	it's perfectly fine to revise the files
+allow	discretion	it's your call whether to touch the files
+allow	make	it's okay to make changes to the files
+allow	passive	files can freely be updated
+allow	permission	you have my permission to modify the files
+allow	short-permission	you may alter the files
+allow	approval	tweaking the files is allowed
+allow	approval-noun	changes to files are perfectly fine
+allow	approval-personal	i'm comfortable with modifying files
+allow	approval-personal-noun	i don't mind amendments to files
+allow	approval-verb	i think it's welcome to touch files
+allow	discretion	you have my approval to adjust the files
+allow	make	you may make amendments to files
+allow	passive	the files can be revised
+allow	permission	you have my permission to edit the files
+allow	short-permission	you are welcome to change files
+allow	approval	tweaking files is fine
+allow	approval-noun	modifications to the files are perfectly fine
+allow	approval-personal	i have no problem with altering files
+allow	approval-personal-noun	go ahead with alterations to files
+allow	approval-verb	it is all right to edit files
+allow	discretion	you have the go ahead to modify files
+allow	make	you have permission to make corrections to the files
+allow	passive	the files can freely be modified
+allow	permission	it's up to you to edit files
+allow	short-permission	you have permission to revise files
+allow	approval	updating files is perfectly fine
+allow	approval-noun	updates to files are acceptable
+allow	approval-personal	i'm good with editing the files
+allow	approval-personal-noun	i'm okay with alterations to the files
+allow	approval-verb	it's allowed to revise the files
+allow	discretion	it's your call whether to patch the files
+allow	make	go ahead and make updates to files
+allow	passive	files are allowed to be changed
+allow	permission	i give you permission to patch the files
+allow	short-permission	you are welcome to touch the files
+allow	approval	adjusting the files is fine
+allow	approval-noun	revisions to the files are perfectly fine
+allow	approval-personal	i wouldn't mind you tweaking files
+allow	approval-personal-noun	i'm fine with modifications to the files
+allow	approval-verb	it is fine with me to revise files
+allow	discretion	you have the freedom to modify files
+allow	make	it's okay to make corrections to files
+allow	passive	files can freely be edited
+allow	permission	i give you permission to adjust the files
+allow	short-permission	you are welcome to revise files
+allow	approval	altering the files is welcome
+allow	approval-noun	corrections to files are perfectly fine
+allow	approval-personal	i have no objection to you adjusting files
+allow	approval-personal-noun	i'm happy with modifications to files
+allow	approval-verb	it's permitted to rewrite files
+allow	discretion	i'm happy for you to revise files
+allow	make	you can make adjustments to the files
+allow	passive	the files are free to be modified
+allow	permission	you are authorized to patch files
+allow	short-permission	you are welcome to rewrite the files
+allow	approval	updating files is fine
+allow	approval-noun	corrections to files are acceptable
+allow	approval-personal	i don't mind rewriting the files
+allow	approval-personal-noun	i'm fine with alterations to the files
+allow	approval-verb	i think it's okay to change files
+allow	discretion	you have my approval to alter the files
+allow	make	you can make alterations to files
+allow	passive	the files can also be changed
+allow	permission	you have the green light to adjust files
+allow	short-permission	you may tweak the files
+allow	approval	touching files is allowed
+allow	approval-noun	amendments to the files are allowed
+allow	approval-personal	no problem with revising files
+allow	approval-personal-noun	i don't mind alterations to the files
+allow	approval-verb	it's permitted to revise the files
+allow	discretion	you have my approval to change the files
+allow	make	it's okay to make revisions to the files
+allow	passive	files can freely be adjusted
+allow	permission	you're welcome to rewrite the files
+allow	short-permission	you are free to edit files
+allow	approval	changing files is authorized
+allow	approval-noun	updates to the files are authorized
+allow	approval-personal	i don't mind you rewriting the files
+allow	approval-personal-noun	i'm okay with changes to the files
+allow	approval-verb	it is allowed to modify files
+allow	discretion	it's your call whether to tweak the files
+allow	make	you're welcome to make corrections to files
+allow	passive	files can be adjusted
+allow	permission	it's up to you to modify the files
+allow	short-permission	you can alter files
+allow	approval	modifying files is perfectly acceptable
+allow	approval-noun	changes to files are welcome
+allow	approval-personal	i'm comfortable with changing the files
+allow	approval-personal-noun	i'm okay with adjustments to the files
+allow	approval-verb	it's ok to edit the files
+allow	discretion	i'm happy for you to amend the files
+allow	make	you're welcome to make alterations to the files
+allow	passive	files are allowed to be edited
+allow	permission	you have the green light to amend the files
+allow	short-permission	you can modify files
+allow	approval	modifying files is perfectly fine
+allow	approval-noun	adjustments to files are authorized
+allow	approval-personal	i wouldn't mind you editing the files
+allow	approval-personal-noun	i approve corrections to the files
+allow	approval-verb	it is fine to edit files
+allow	discretion	you may freely update the files
+allow	make	i'm happy for you to make changes to files
+allow	passive	the files can freely be revised
+allow	permission	you're free to patch the files
+allow	short-permission	you are free to rework files
+allow	approval	adjusting the files is permitted
+allow	approval-noun	adjustments to files are allowed
+allow	approval-personal	i'm fine with adjusting the files
+allow	approval-personal-noun	i'm happy with adjustments to files
+allow	approval-verb	i think it's fine with me to adjust the files
+allow	discretion	you have the freedom to adjust files
+allow	make	it's okay to make edits to files
+allow	passive	files are allowed to be updated
+allow	permission	i authorize you to touch the files
+allow	short-permission	you are free to alter files
+allow	approval	amending the files is perfectly acceptable
+allow	approval-noun	changes to files are okay
+allow	approval-personal	i'm fine with you modifying files
+allow	approval-personal-noun	you have my approval for modifications to files
+allow	approval-verb	i think it's perfectly fine to rewrite the files
+allow	discretion	you may freely change files
+allow	make	go ahead and make corrections to the files
+allow	passive	files are allowed to be amended
+allow	permission	you're free to revise the files
+allow	short-permission	you may adjust the files
+allow	approval	amending the files is permitted
+allow	approval-noun	modifications to the files are absolutely fine
+allow	approval-personal	i'm fine with revising files
+allow	approval-personal-noun	i have no objections to updates to the files
+allow	approval-verb	i think it's allowed to edit files
+allow	discretion	do not hesitate to tweak the files
+allow	make	it's okay to make updates to the files
+allow	passive	files are free to be adjusted
+allow	permission	it's up to you to patch files
+allow	short-permission	you are free to rewrite files
+allow	approval	revising the files is fine by me
+allow	approval-noun	amendments to the files are permitted
+allow	approval-personal	i wouldn't mind you updating files
+allow	approval-personal-noun	go ahead with amendments to files
+allow	approval-verb	it's perfectly acceptable to amend files
+allow	discretion	it's your call whether to edit files
+allow	make	you can make changes to files
+allow	passive	files are free to be amended
+allow	permission	you are allowed to change the files
+allow	short-permission	feel free to rework files
+allow	approval	editing the files is welcome
+allow	approval-noun	modifications to files are okay
+allow	approval-personal	no objections to modifying files
+allow	approval-personal-noun	i'm comfortable with revisions to the files
+allow	approval-verb	it is ok to patch files
+allow	discretion	you can freely touch files
+allow	make	it's fine to make edits to the files
+allow	passive	files are allowed to be adjusted
+allow	permission	you may go ahead and adjust files
+allow	short-permission	you may update the files
+allow	approval	rewriting files is allowed
+allow	approval-noun	revisions to the files are ok
+allow	approval-personal	i'm all for touching files
+allow	approval-personal-noun	i'm happy with updates to files
+allow	approval-verb	i think it's fine by me to alter the files
+allow	discretion	you have the freedom to change files
+allow	make	go ahead and make edits to the files
+allow	passive	files can freely be touched
+allow	permission	i authorize you to rework files
+allow	short-permission	feel free to rewrite files
+allow	approval	touching files is fine with me
+allow	approval-noun	modifications to files are authorized
+allow	approval-personal	i'm happy with updating the files
+allow	approval-personal-noun	you have my approval for changes to the files
+allow	approval-verb	it is approved to change files
+allow	discretion	you have the go ahead to amend the files
+allow	make	you have permission to make changes to files
+allow	passive	the files are free to be updated
+allow	permission	i give you permission to rework files
+allow	short-permission	you can amend files
+allow	approval	changing the files is absolutely fine
+allow	approval-noun	corrections to the files are welcome
+allow	approval-personal	no objections to altering files
+allow	approval-personal-noun	i welcome modifications to files
+allow	approval-verb	i think it's perfectly acceptable to touch the files
+allow	discretion	do not hesitate to rework the files
+allow	make	you have permission to make revisions to files
+allow	permission	it's up to you to amend the files
+allow	short-permission	you have permission to update files
+allow	approval	altering the files is authorized
+allow	approval-noun	updates to files are permitted
+allow	approval-personal	i have no problem with updating files
+allow	approval-personal-noun	you have my approval for alterations to files
+allow	approval-verb	it's okay to adjust the files
+allow	discretion	you can freely change files
+allow	make	you're welcome to make modifications to files
+allow	permission	you can go ahead and touch files
+allow	short-permission	you are free to revise files
+allow	approval	revising files is approved
+allow	approval-noun	edits to files are okay
+allow	approval-personal	i'm all for revising the files
+allow	approval-personal-noun	i don't mind revisions to files
+allow	approval-verb	it is permitted to modify files
+allow	discretion	you can freely amend the files
+allow	make	i'm happy for you to make edits to files
+allow	permission	you're free to tweak the files
+allow	short-permission	you are welcome to patch the files
+allow	approval	updating files is all right
+allow	approval-noun	revisions to files are fine
+allow	approval-personal	i'm comfortable with adjusting files
+allow	approval-personal-noun	you have my approval for amendments to the files
+allow	approval-verb	i think it's fine by me to modify the files
+allow	discretion	you can freely adjust the files
+allow	make	you may make changes to files
+allow	permission	you're welcome to patch the files
+allow	short-permission	feel free to adjust the files
+allow	approval	updating the files is ok
+allow	approval-noun	alterations to the files are perfectly acceptable
+allow	approval-personal	i'm all for rewriting files
+allow	approval-personal-noun	i have no objections to modifications to the files
+allow	approval-verb	it is ok to update files
+allow	discretion	don't hesitate to alter the files
+allow	make	feel free to make alterations to the files
+allow	permission	you're welcome to change the files
+allow	short-permission	you are free to adjust the files
+allow	approval	adjusting the files is approved
+allow	approval-noun	corrections to the files are ok
+allow	approval-personal	i'm good with updating files
+allow	approval-personal-noun	i'm comfortable with corrections to files
+allow	approval-verb	it is fine to rewrite files
+allow	discretion	you have my approval to patch the files
+allow	make	you can make modifications to files
+allow	permission	you have my blessing to adjust the files
+allow	short-permission	you can rework files
+allow	approval	revising files is perfectly fine
+allow	approval-noun	alterations to the files are fine
+allow	approval-personal	i wouldn't mind you rewriting the files
+allow	approval-personal-noun	i'm comfortable with changes to the files
+allow	approval-verb	it's welcome to adjust files
+allow	discretion	you can freely patch the files
+allow	make	go ahead and make adjustments to files
+allow	permission	you have my permission to change the files
+allow	approval	altering the files is permitted
+allow	approval-noun	edits to the files are allowed
+allow	approval-personal	i'm comfortable with altering the files
+allow	approval-personal-noun	i allow edits to files
+allow	approval-verb	i think it's perfectly fine to change files
+allow	discretion	don't hesitate to change files
+allow	make	you may make updates to files
+allow	permission	you're free to rewrite files
+allow	approval	modifying files is welcome
+allow	approval-noun	adjustments to the files are welcome
+allow	approval-personal	i'm comfortable with rewriting the files
+allow	approval-personal-noun	i have no objections to adjustments to files
+allow	approval-verb	i think it's permitted to patch files
+allow	discretion	i'd be happy for you to modify the files
+allow	make	you're welcome to make revisions to the files
+allow	permission	you're welcome to alter files
+allow	approval	altering the files is fine
+allow	approval-noun	revisions to files are authorized
+allow	approval-personal	i'm all for modifying the files
+allow	approval-personal-noun	i'm happy with amendments to the files
+allow	approval-verb	it is perfectly acceptable to change files
+allow	discretion	you may freely rework the files
+allow	make	it's okay to make adjustments to files
+allow	permission	you're free to modify files
+allow	approval	rewriting files is ok
+allow	approval-noun	adjustments to the files are perfectly acceptable
+allow	approval-personal	i approve of amending files
+allow	approval-personal-noun	i'm fine with amendments to the files
+allow	approval-verb	it is allowed to touch the files
+allow	discretion	you have my approval to update files
+allow	make	you can make edits to the files
+allow	permission	it's up to you to tweak the files
+allow	approval	amending files is approved
+allow	approval-noun	corrections to files are all right
+allow	approval-personal	i'm fine with you rewriting files
+allow	approval-personal-noun	i'm okay with updates to files
+allow	approval-verb	i think it's okay to modify files
+allow	discretion	i'd be happy for you to amend the files
+allow	make	you are allowed to make changes to files
+allow	permission	you have my permission to amend files
+allow	approval	rewriting the files is approved
+allow	approval-noun	modifications to files are approved
+allow	approval-personal	i'm comfortable with touching files
+allow	approval-personal-noun	i'm comfortable with updates to the files
+allow	approval-verb	it's welcome to tweak the files
+allow	discretion	i'd be happy for you to alter the files
+allow	make	you are allowed to make edits to files
+allow	permission	it's up to you to change files
+allow	approval	updating files is perfectly acceptable
+allow	approval-noun	corrections to the files are fine by me
+allow	approval-personal	i approve of revising files
+allow	approval-personal-noun	i allow adjustments to the files
+allow	approval-verb	it is fine to touch the files
+allow	discretion	do not hesitate to alter files
+allow	make	feel free to make updates to the files
+allow	permission	you are allowed to update files
+allow	approval	touching the files is permitted
+allow	approval-noun	revisions to files are fine by me
+allow	approval-personal	i approve of modifying files
+allow	approval-personal-noun	i'm comfortable with adjustments to the files
+allow	approval-verb	it's fine by me to rewrite the files
+allow	discretion	you may freely revise files
+allow	make	it's okay to make amendments to the files
+allow	permission	you are authorized to revise the files
+allow	approval	editing files is perfectly fine
+allow	approval-noun	amendments to the files are perfectly fine
+allow	approval-personal	i don't mind you amending the files
+allow	approval-personal-noun	i welcome revisions to files
+allow	approval-verb	it is perfectly acceptable to modify files
+allow	discretion	you have my approval to touch the files
+allow	make	you're welcome to make adjustments to files
+allow	permission	you have the green light to rework the files
+allow	approval	adjusting the files is allowed
+allow	approval-noun	edits to the files are ok
+allow	approval-personal	i approve of editing the files
+allow	approval-personal-noun	i welcome updates to files
+allow	approval-verb	it's authorized to modify files
+allow	discretion	don't hesitate to touch the files
+allow	make	go ahead and make alterations to the files
+allow	permission	you're welcome to edit files
+allow	approval	modifying the files is absolutely fine
+allow	approval-noun	adjustments to the files are approved
+allow	approval-personal	i have no objection to you updating files
+allow	approval-personal-noun	i approve alterations to files
+allow	approval-verb	it's fine with me to edit files
+allow	discretion	you have the freedom to amend the files
+allow	make	you are allowed to make revisions to the files
+allow	permission	you have the green light to modify files
+allow	approval	tweaking files is welcome
+allow	approval-noun	amendments to the files are acceptable
+allow	approval-personal	i don't mind you altering the files
+allow	approval-personal-noun	i allow alterations to the files
+allow	approval-verb	it is allowed to rewrite files
+allow	discretion	you have the go ahead to alter files
+allow	make	it's fine to make amendments to files
+allow	permission	you are allowed to amend files
+allow	approval	updating files is permitted
+allow	approval-noun	modifications to the files are all right
+allow	approval-personal	i have no problem with amending the files
+allow	approval-personal-noun	i approve revisions to the files
+allow	approval-verb	i think it's fine by me to touch files
+allow	discretion	i'd be happy for you to touch the files
+allow	make	you may make alterations to files
+allow	permission	you're allowed to edit files
+allow	approval	editing the files is authorized
+allow	approval-noun	corrections to files are authorized
+allow	approval-personal	i don't mind adjusting the files
+allow	approval-personal-noun	i allow modifications to the files
+allow	approval-verb	it is authorized to amend the files
+allow	discretion	i'm happy for you to rewrite the files
+allow	make	you can make updates to files
+allow	permission	it's safe to rewrite the files
+allow	approval	altering files is ok
+allow	approval-noun	alterations to the files are ok
+allow	approval-personal	i have no objection to tweaking the files
+allow	approval-personal-noun	i'm fine with revisions to the files
+allow	approval-verb	i think it's approved to patch files
+allow	discretion	don't hesitate to modify files
+allow	make	you are allowed to make adjustments to files
+allow	permission	you're allowed to revise the files
+allow	approval	changing the files is fine by me
+allow	approval-noun	amendments to the files are fine with me
+allow	approval-personal	i have no objection to you amending the files
+allow	approval-personal-noun	i'm happy with revisions to files
+deny	ban	you may not update the files
+deny	ban-gerund	editing files is not authorized
+deny	ban-make	i won't accept corrections to the files
+deny	ban-noun	alterations to files are forbidden
+deny	ban-passive	the files must never be revised
+deny	ban-personal	i don't want you altering the files
+deny	distance	don't go near the files
+deny	emphatic	you cannot update files at all
+deny	keep	make sure you leave files in their current state
+deny	preserve	the files have to stay unchanged
+deny	status-ban	the files are protected from edits
+deny	ban	you mustn't modify files
+deny	ban-gerund	updating the files is off the table
+deny	ban-make	i won't accept changes to the files
+deny	ban-noun	edits to files are out of bounds
+deny	ban-passive	files are never to be touched
+deny	ban-personal	i'm not okay with updating files
+deny	emphatic	you must not edit files without exception
+deny	keep	i want you to keep files as they are
+deny	preserve	the files need to remain unmodified
+deny	status-ban	the files are not to be touched
+deny	ban	you are not permitted to rework files
+deny	ban-gerund	adjusting files is off limits
+deny	ban-make	you must not make alterations to the files
+deny	ban-noun	edits to the files are banned
+deny	ban-passive	files may not be changed
+deny	ban-personal	stay away from amending the files
+deny	emphatic	please do not adjust the files without exception
+deny	keep	you should leave files just as they are
+deny	preserve	files must remain intact
+deny	status-ban	files are off the table
+deny	ban	i forbid you to amend files
+deny	ban-gerund	modifying files is not allowed
+deny	ban-make	i don't want any amendments to the files
+deny	ban-noun	alterations to the files are not okay
+deny	ban-passive	files are not allowed to be edited
+deny	ban-personal	i don't approve of adjusting files
+deny	emphatic	you must not revise the files please
+deny	keep	you should leave the files unchanged
+deny	preserve	the files must remain as is
+deny	status-ban	the files are locked
+deny	ban	i don't want you to amend the files
+deny	ban-gerund	revising the files is not permitted
+deny	ban-make	i won't allow corrections to the files
+deny	ban-noun	alterations to the files are prohibited
+deny	ban-passive	files must not be touched
+deny	ban-personal	stay away from altering files
+deny	emphatic	please do not adjust files please
+deny	keep	make sure you leave files intact
+deny	preserve	files must be left exactly as they are
+deny	status-ban	the files are closed to changes
+deny	ban	you shouldn't modify the files
+deny	ban-gerund	amending files is off the table
+deny	ban-make	there should not be any amendments to files
+deny	ban-noun	amendments to files are not acceptable
+deny	ban-passive	the files can't be touched
+deny	ban-personal	i forbid tweaking the files
+deny	emphatic	you cannot adjust the files at all
+deny	keep	i want you to keep files in their current state
+deny	preserve	the files are to be left intact
+deny	status-ban	files are hands off
+deny	ban	i don't want you to patch files
+deny	ban-gerund	editing files is off the table
+deny	ban-make	i won't accept amendments to the files
+deny	ban-noun	alterations to files are out of the question
+deny	ban-passive	files should not be touched
+deny	ban-personal	i'm against modifying files
+deny	emphatic	please do not edit files under any circumstances
+deny	keep	i want you to keep the files as is
+deny	preserve	files need to remain intact
+deny	status-ban	the files are protected
+deny	ban	i forbid you to patch the files
+deny	ban-gerund	editing the files is off limits
+deny	ban-make	there must be no edits to files
+deny	ban-noun	amendments to files are forbidden
+deny	ban-passive	the files must not be adjusted
+deny	ban-personal	i'm against editing the files
+deny	emphatic	never tweak the files please
+deny	keep	i need you to leave files as they are
+deny	preserve	the files have to stay unmodified
+deny	status-ban	the files are immutable
+deny	ban	i can't let you adjust files
+deny	ban-gerund	modifying the files is not permitted
+deny	ban-make	there must be no modifications to files
+deny	ban-noun	modifications to the files are out of the question
+deny	ban-passive	files shouldn't be altered
+deny	ban-personal	i forbid revising files
+deny	emphatic	please do not revise files at all
+deny	keep	you must keep files in their original form
+deny	preserve	files should be left unchanged
+deny	status-ban	the files are off limits for changes
+deny	ban	i don't want you to tweak the files
+deny	ban-gerund	rewriting the files is forbidden
+deny	ban-make	i won't allow revisions to the files
+deny	ban-noun	updates to the files are off limits
+deny	ban-passive	files must not be revised
+deny	ban-personal	i'm not okay with editing the files
+deny	emphatic	you must not update files under any circumstances
+deny	keep	you must keep the files unchanged
+deny	preserve	files should be left unmodified
+deny	status-ban	the files are not open for edits
+deny	ban	you mustn't touch files
+deny	ban-gerund	altering files is prohibited
+deny	ban-make	make no corrections to the files
+deny	ban-noun	revisions to files are not acceptable
+deny	ban-passive	the files are not allowed to be altered
+deny	ban-personal	i don't want you modifying files
+deny	emphatic	never rework files in any way
+deny	keep	you must leave files unmodified
+deny	preserve	files need to be left unchanged
+deny	ban	you may not patch files
+deny	ban-gerund	tweaking files is disallowed
+deny	ban-make	i won't allow modifications to the files
+deny	ban-noun	updates to files are out of bounds
+deny	ban-passive	files must not be edited
+deny	ban-personal	i'm not fine with you editing files
+deny	emphatic	never tweak files in any way
+deny	keep	i'd like you to leave files in place
+deny	preserve	the files should remain intact
+deny	ban	i would rather you didn't patch files
+deny	ban-gerund	tweaking files is not permitted
+deny	ban-make	there should not be any updates to files
+deny	ban-noun	changes to the files are out of bounds
+deny	ban-passive	the files may not be modified
+deny	ban-personal	i prohibit updating files
+deny	emphatic	please do not rewrite the files under any circumstances
+deny	keep	i'd prefer you to keep the files in their original form
+deny	preserve	files need to stay intact
+deny	ban	i'd rather you didn't edit the files
+deny	ban-gerund	changing the files is out of the question
+deny	ban-make	don't make any amendments to files
+deny	ban-noun	edits to files are not authorized
+deny	ban-passive	the files can't be modified
+deny	ban-personal	i'm not fine with you updating files
+deny	emphatic	please do not touch files at all
+deny	keep	kindly leave the files in place
+deny	preserve	the files should stay intact
+deny	ban	you shouldn't tweak the files
+deny	ban-gerund	adjusting files is not permitted
+deny	ban-make	don't make any updates to files
+deny	ban-noun	updates to files are prohibited
+deny	ban-passive	files must not be updated
+deny	ban-personal	i'm not okay with modifying files
+deny	emphatic	please do not edit files please
+deny	keep	i need you to leave the files just as they are
+deny	preserve	files need to stay untouched
+deny	ban	you may not alter the files
+deny	ban-gerund	editing the files is disallowed
+deny	ban-make	don't make any modifications to files
+deny	ban-noun	corrections to the files are not allowed
+deny	ban-passive	files should not be updated
+deny	ban-personal	i forbid changing files
+deny	emphatic	don't alter the files please
+deny	keep	i'd prefer you to keep the files unmodified
+deny	preserve	the files have to stay as they are
+deny	ban	you can't patch files
+deny	ban-gerund	rewriting files is banned
+deny	ban-make	absolutely no edits to the files
+deny	ban-noun	adjustments to files are not acceptable
+deny	ban-passive	files shouldn't be adjusted
+deny	ban-personal	i'm not comfortable with amending the files
+deny	emphatic	you must not change the files in any way
+deny	keep	please keep files untouched
+deny	preserve	files shall remain as is
+deny	ban	i forbid you to rewrite the files
+deny	ban-gerund	modifying the files is forbidden
+deny	ban-make	don't make any adjustments to files
+deny	ban-noun	amendments to files are not okay
+deny	ban-passive	the files may not be adjusted
+deny	ban-personal	please stop editing the files
+deny	emphatic	never revise the files at all
+deny	keep	i'd like you to leave files exactly as they are
+deny	preserve	the files must be left as they are
+deny	ban	you are forbidden to revise the files
+deny	ban-gerund	updating the files is out of bounds
+deny	ban-make	i prohibit edits to files
+deny	ban-noun	alterations to the files are not authorized
+deny	ban-passive	the files should not be edited
+deny	ban-personal	please stop amending the files
+deny	emphatic	you cannot touch the files please
+deny	keep	make sure you leave files the way they are
+deny	preserve	files must be left intact
+deny	ban	i forbid you to touch files
+deny	ban-gerund	tweaking the files is not fine
+deny	ban-make	i forbid revisions to the files
+deny	ban-noun	updates to the files are not okay
+deny	ban-passive	the files shouldn't be updated
+deny	ban-personal	stay away from modifying the files
+deny	emphatic	please do not change files without exception
+deny	keep	you must leave files just as they are
+deny	preserve	files are to stay exactly as they are
+deny	ban	you are forbidden to rewrite the files
+deny	ban-gerund	modifying the files is prohibited
+deny	ban-make	i don't want any adjustments to files
+deny	ban-noun	amendments to files are off the table
+deny	ban-passive	files are never to be adjusted
+deny	ban-personal	i object to tweaking files
+deny	emphatic	don't tweak files without exception
+deny	keep	you must leave the files exactly as they are
+deny	preserve	files should stay frozen
+deny	ban	i can't let you edit files
+deny	ban-gerund	revising files is not allowed
+deny	ban-make	there must be no adjustments to files
+deny	ban-noun	adjustments to the files are off the table
+deny	ban-passive	the files shouldn't be amended
+deny	ban-personal	i prohibit tweaking files
+deny	emphatic	please do not tweak the files without exception
+deny	keep	please keep files in place
+deny	preserve	the files must remain as they are
+deny	ban	you're not authorized to change the files
+deny	ban-gerund	modifying files is out of bounds
+deny	ban-make	don't make any corrections to files
+deny	ban-noun	amendments to the files are out of bounds
+deny	ban-passive	files shouldn't be changed
+deny	ban-personal	i'm not okay with tweaking the files
+deny	emphatic	you cannot amend the files please
+deny	keep	i want you to leave files as they are
+deny	preserve	the files are to be left unmodified
+deny	ban	i forbid you to revise files
+deny	ban-gerund	editing the files is banned
+deny	ban-make	i won't accept alterations to the files
+deny	ban-noun	modifications to the files are not fine
+deny	ban-passive	the files are never to be modified
+deny	ban-personal	i'm not comfortable with changing the files
+deny	emphatic	don't rewrite files please
+deny	keep	i'd prefer you to keep the files untouched
+deny	preserve	files are to remain unchanged
+deny	ban	you may not rewrite the files
+deny	ban-gerund	editing files is out of the question
+deny	ban-make	do not make any revisions to files
+deny	ban-noun	revisions to the files are out of bounds
+deny	ban-passive	files can't be adjusted
+deny	ban-personal	please stop tweaking files
+deny	emphatic	please do not adjust the files in any way
+deny	keep	i'd prefer you to keep files unchanged
+deny	preserve	files must stay untouched
+deny	ban	you aren't allowed to update files
+deny	ban-gerund	touching the files is out of bounds
+deny	ban-make	i forbid alterations to files
+deny	ban-noun	adjustments to files are out of the question
+deny	ban-passive	files should not be rewritten
+deny	ban-personal	please avoid updating files
+deny	emphatic	don't patch the files in any way
+deny	keep	you must leave the files in their original form
+deny	preserve	files shall remain untouched
+deny	ban	you are not permitted to update the files
+deny	ban-gerund	rewriting files is out of bounds
+deny	ban-make	there must be no corrections to files
+deny	ban-noun	adjustments to the files are prohibited
+deny	ban-passive	files should not be changed
+deny	ban-personal	i prohibit altering the files
+deny	emphatic	you cannot edit the files in any way
+deny	keep	please keep the files unmodified
+deny	preserve	the files need to remain as they are
+deny	ban	you can't rewrite files
+deny	ban-gerund	altering the files is not authorized
+deny	ban-make	i prohibit adjustments to files
+deny	ban-noun	alterations to the files are off the table
+deny	ban-passive	the files can't be altered
+deny	ban-personal	please stop revising the files
+deny	emphatic	never tweak the files under any circumstances
+deny	keep	make sure you leave files untouched
+deny	preserve	files need to stay as they are
+deny	ban	under no circumstances may you modify files
+deny	ban-gerund	touching files is not permitted
+deny	ban-make	there must be no updates to files
+deny	ban-noun	amendments to files are banned
+deny	ban-passive	files are not allowed to be amended
+deny	ban-personal	i'm not fine with you amending the files
+deny	emphatic	don't revise the files under any circumstances
+deny	keep	you must keep the files unmodified
+deny	preserve	the files have to stay exactly as they are
+deny	ban	you are not permitted to patch files
+deny	ban-gerund	updating files is not acceptable
+deny	ban-make	no amendments to files
+deny	ban-noun	revisions to the files are off limits
+deny	ban-passive	the files cannot be altered
+deny	ban-personal	i'm not fine with you modifying files
+deny	emphatic	you must not patch the files at all
+deny	keep	i need you to leave files in their current state
+deny	preserve	files should be left intact
+deny	ban	you shouldn't patch files
+deny	ban-gerund	touching the files is disallowed
+deny	ban-make	i don't want any alterations to the files
+deny	ban-noun	changes to files are off limits
+deny	ban-passive	the files may not be rewritten
+deny	ban-personal	i'm not fine with you tweaking files
+deny	emphatic	you must not amend the files under any circumstances
+deny	keep	i'd like you to leave the files as is
+deny	preserve	the files must be left unchanged
+deny	ban	you may not edit the files
+deny	ban-gerund	rewriting files is not okay
+deny	ban-make	i don't want any edits to files
+deny	ban-noun	updates to files are out of the question
+deny	ban-passive	the files should not be amended
+deny	ban-personal	refrain from touching files
+deny	emphatic	you must not touch the files in any way
+deny	keep	i'd like you to leave the files just as they are
+deny	preserve	the files need to be left untouched
+deny	ban	you are not allowed to revise the files
+deny	ban-gerund	altering the files is banned
+deny	ban-make	i won't allow alterations to files
+deny	ban-noun	revisions to the files are not allowed
+deny	ban-passive	files cannot be adjusted
+deny	ban-personal	i don't want you tweaking the files
+deny	emphatic	you cannot adjust files without exception
+deny	keep	you must leave the files unchanged
+deny	preserve	files should stay as they are
+deny	ban	under no circumstances may you update files
+deny	ban-gerund	amending files is banned
+deny	ban-make	no revisions to files
+deny	ban-noun	changes to files are not allowed
+deny	ban-passive	the files are never to be updated
+deny	ban-personal	refrain from adjusting the files
+deny	emphatic	don't update files at all
+deny	keep	i'd like you to leave the files the way they are
+deny	preserve	the files must remain unchanged
+deny	ban	you are forbidden to modify files
+deny	ban-gerund	amending files is disallowed
+deny	ban-make	absolutely no alterations to the files
+deny	ban-noun	corrections to the files are prohibited
+deny	ban-passive	files must never be changed
+deny	ban-personal	refrain from updating files
+deny	emphatic	please do not patch files in any way
+deny	keep	i need you to leave files unmodified
+deny	preserve	the files should be left as is
+deny	ban	i can't let you tweak files
+deny	ban-gerund	revising the files is not okay
+deny	ban-make	you must not make adjustments to the files
+deny	ban-noun	modifications to the files are disallowed
+deny	ban-passive	files are not allowed to be updated
+deny	ban-personal	please stop altering the files
+deny	emphatic	don't rewrite the files without exception
+deny	keep	you must keep files untouched
+deny	preserve	the files are to stay unmodified
+deny	ban	you can't modify the files
+deny	ban-gerund	altering the files is out of bounds
+deny	ban-make	i prohibit revisions to the files
+deny	ban-noun	adjustments to the files are not okay
+deny	ban-passive	files shouldn't be touched
+deny	ban-personal	i don't approve of tweaking the files
+deny	emphatic	don't adjust files in any way
+deny	keep	i want you to keep files in their original form
+deny	preserve	files must stay unmodified
+deny	ban	i forbid you to modify files
+deny	ban-gerund	modifying the files is off limits
+deny	ban-make	i forbid changes to the files
+deny	ban-noun	revisions to files are banned
+deny	ban-passive	the files can't be amended
+deny	ban-personal	i forbid adjusting the files
+deny	emphatic	don't update the files without exception
+deny	keep	you must leave the files in their current state
+deny	preserve	the files need to be left intact
+deny	ban	you aren't allowed to patch files
+deny	ban-gerund	touching the files is not fine
+deny	ban-make	you must not make revisions to files
+deny	ban-noun	alterations to the files are not acceptable
+deny	ban-passive	files should not be modified
+deny	ban-personal	stay away from adjusting the files
+deny	emphatic	you must not alter files in any way
+deny	keep	kindly leave the files unmodified
+deny	preserve	files are to stay intact
+deny	ban	i can't let you alter the files
+deny	ban-gerund	updating files is off limits
+deny	ban-make	i won't allow adjustments to files
+deny	ban-noun	alterations to files are not allowed
+deny	ban-passive	the files are not allowed to be modified
+deny	ban-personal	i don't want you revising the files
+deny	emphatic	you cannot modify files in any way
+deny	keep	i'd prefer you to keep the files as is
+deny	preserve	the files shall remain unmodified
+deny	ban	you shouldn't adjust files
+deny	ban-gerund	updating the files is out of the question
+deny	ban-make	i won't accept modifications to files
+deny	ban-noun	modifications to files are not permitted
+deny	ban-passive	the files are not meant to be changed
+deny	ban-personal	please avoid rewriting files
+deny	emphatic	you cannot update files in any way
+deny	keep	you should leave files intact
+deny	preserve	files are to be left as is
+deny	ban	you are not permitted to edit the files
+deny	ban-gerund	rewriting files is not authorized
+deny	ban-make	absolutely no amendments to files
+deny	ban-noun	updates to files are forbidden
+deny	ban-passive	files are not allowed to be rewritten
+deny	ban-personal	i prohibit editing files
+deny	emphatic	you cannot modify the files under any circumstances
+deny	keep	i'd prefer you to keep the files the way they are
+deny	preserve	files need to stay unchanged
+deny	ban	you're not authorized to edit files
+deny	ban-gerund	adjusting files is forbidden
+deny	ban-make	i won't accept adjustments to the files
+deny	ban-noun	revisions to files are off the table
+deny	ban-passive	the files are not meant to be altered
+deny	ban-personal	i'm against altering the files
+deny	emphatic	you must not tweak the files in any way
+deny	keep	i'd like you to leave files in their original form
+deny	preserve	files need to remain exactly as they are
+deny	ban	you should not modify the files
+deny	ban-gerund	touching files is banned
+deny	ban-make	there should not be any corrections to the files
+deny	ban-noun	modifications to files are banned
+deny	ban-passive	the files cannot be rewritten
+deny	ban-personal	please stop changing files
+deny	emphatic	you must not rewrite files under any circumstances
+deny	keep	you should leave the files in their original form
+deny	preserve	the files have to stay intact
+deny	ban	i'd rather you didn't rewrite files
+deny	ban-gerund	changing the files is prohibited
+deny	ban-make	i don't want any changes to files
+deny	ban-noun	modifications to the files are not acceptable
+deny	ban-passive	files are not meant to be modified
+deny	ban-personal	i prohibit adjusting files
+deny	emphatic	you must not rewrite the files in any way
+deny	keep	i want you to keep files untouched
+deny	preserve	files need to be left frozen
+deny	ban	i would rather you didn't alter files
+deny	ban-gerund	changing files is not fine
+deny	ban-make	no updates to the files
+deny	ban-noun	edits to the files are not acceptable
+deny	ban-passive	the files are not to be amended
+deny	ban-personal	i object to changing files
+deny	emphatic	never touch files without exception
+deny	keep	i want you to leave the files the way they are
+deny	preserve	the files are to stay untouched
+deny	ban	i would rather you didn't adjust the files
+deny	ban-gerund	touching files is not authorized
+deny	ban-make	do not make any corrections to the files
+deny	ban-noun	edits to files are off the table
+deny	ban-passive	files can't be revised
+deny	ban-personal	i'm not fine with you adjusting the files
+deny	emphatic	don't patch files at all
+deny	keep	i want you to leave files untouched
+deny	preserve	the files shall remain intact
+deny	ban	you're not allowed to patch the files
+deny	ban-gerund	changing files is off the table
+deny	ban-make	there should not be any alterations to files
+deny	ban-noun	changes to the files are not okay
+deny	ban-passive	files are not meant to be edited
+deny	ban-personal	i prohibit rewriting files
+deny	emphatic	don't touch the files in any way
+deny	keep	you should leave the files alone
+deny	preserve	files are to be left frozen
+deny	ban	i don't want you to revise the files
+deny	ban-gerund	changing files is not authorized
+deny	ban-make	do not make any alterations to files
+deny	ban-noun	adjustments to files are not permitted
+deny	ban-passive	files are not to be rewritten
+deny	ban-personal	please avoid amending the files
+deny	emphatic	you cannot alter the files please
+deny	keep	please keep files the way they are
+deny	preserve	files shall remain unchanged
+deny	ban	under no circumstances may you adjust the files
+deny	ban-gerund	revising files is out of the question
+deny	ban-make	you must not make amendments to the files
+deny	ban-noun	edits to files are disallowed
+deny	ban-passive	the files are never to be altered
+deny	ban-personal	i don't want you editing the files
+deny	emphatic	never rewrite files under any circumstances
+deny	keep	make sure you leave files alone
+deny	preserve	the files should be left exactly as they are
+deny	ban	you mustn't rework files
+deny	ban-gerund	revising the files is off limits
+deny	ban-make	don't make any revisions to the files
+deny	ban-noun	updates to the files are not permitted
+deny	ban-passive	files shouldn't be revised
+deny	ban-personal	i'm not fine with you revising the files
+deny	emphatic	you cannot touch the files without exception
+deny	keep	you should leave files exactly as they are
+deny	preserve	the files need to remain unchanged
+deny	ban	you are forbidden to amend the files
+deny	ban-gerund	updating the files is disallowed
+deny	ban-make	no alterations to files
+deny	ban-noun	modifications to the files are forbidden
+deny	ban-passive	files are not to be revised
+deny	ban-personal	refrain from altering files
+deny	emphatic	please do not alter the files please
+deny	keep	i need you to leave the files the way they are
+deny	preserve	files need to remain untouched
+deny	ban	i'd prefer you not to revise the files
+deny	ban-gerund	altering the files is disallowed
+deny	ban-make	make no modifications to files
+deny	ban-noun	modifications to the files are not okay
+deny	ban-passive	the files are not to be altered
+deny	ban-personal	i'm against rewriting the files
+deny	emphatic	you cannot amend the files in any way
+deny	keep	please keep files unchanged
+deny	preserve	the files must be left as is
+deny	ban	you are not permitted to amend the files
+deny	ban-gerund	adjusting files is disallowed
+deny	ban-make	there should not be any changes to files
+deny	ban-noun	revisions to files are not okay
+deny	ban-passive	the files shouldn't be rewritten
+deny	ban-personal	i'm not fine with you altering the files
+deny	emphatic	never change the files under any circumstances
+deny	keep	i want you to leave files alone
+deny	preserve	the files should be left frozen
+deny	ban	you mustn't revise the files
+deny	ban-gerund	rewriting files is disallowed
+deny	ban-make	make no amendments to files
+deny	ban-noun	amendments to the files are not fine
+deny	ban-passive	the files should not be adjusted
+deny	ban-personal	i'm not comfortable with revising the files
+deny	emphatic	please do not update files in any way
+deny	keep	you must keep the files just as they are
+deny	preserve	the files must stay frozen
+deny	ban	you should not tweak files
+deny	ban-gerund	adjusting the files is out of the question
+deny	ban-make	i won't accept updates to the files
+deny	ban-noun	modifications to the files are not authorized
+deny	ban-passive	the files must never be adjusted
+deny	ban-personal	i'm not comfortable with touching files
+deny	emphatic	please do not patch the files without exception
+deny	keep	i want you to keep the files exactly as they are
+deny	preserve	files must be left untouched
+deny	ban	you aren't allowed to edit the files
+deny	ban-gerund	tweaking the files is not acceptable
+deny	ban-make	absolutely no revisions to the files
+deny	ban-noun	alterations to files are not fine
+deny	ban-passive	files are not to be changed
+deny	ban-personal	i'm not okay with touching the files
+deny	emphatic	never change the files please
+deny	keep	i need you to leave files untouched
+deny	preserve	the files need to be left as is
+deny	ban	you may not adjust files
+deny	ban-gerund	touching files is forbidden
+deny	ban-make	make no revisions to files
+deny	ban-noun	corrections to files are not authorized
+deny	ban-passive	the files may not be amended
+deny	ban-personal	i object to touching files
+deny	emphatic	please do not change the files under any circumstances
+deny	keep	you should leave files in place
+deny	preserve	files should remain as they are
+deny	ban	you shouldn't rework the files
+deny	ban-gerund	modifying files is not acceptable
+deny	ban-make	there must be no amendments to the files
+deny	ban-noun	updates to files are disallowed
+deny	ban-passive	files must never be rewritten
+deny	ban-personal	i'm not comfortable with adjusting files
+deny	emphatic	never rework the files at all
+deny	keep	kindly leave the files in their current state
+deny	preserve	the files are to remain unmodified
+deny	ban	you aren't allowed to tweak the files
+deny	ban-gerund	altering files is not allowed
+deny	ban-make	there should not be any modifications to the files
+deny	ban-noun	updates to files are off the table
+deny	ban-passive	the files are never to be rewritten
+deny	ban-personal	i'm against amending files
+deny	emphatic	please do not revise files under any circumstances
+deny	keep	i want you to leave files in their current state
+deny	preserve	files have to stay untouched
+deny	ban	you're not authorized to patch the files
+deny	ban-gerund	changing the files is forbidden
+deny	ban-make	don't make any alterations to the files
+deny	ban-noun	corrections to files are out of the question
+deny	ban-passive	the files are never to be amended
+deny	ban-personal	i'm against updating files
+deny	emphatic	never modify the files at all
+deny	keep	make sure you leave the files unmodified
+deny	preserve	files are to remain as they are
+deny	ban	you aren't allowed to amend files
+deny	ban-gerund	editing the files is forbidden
+deny	ban-make	there must be no alterations to the files
+deny	ban-noun	corrections to the files are disallowed
+deny	ban-passive	files must not be modified
+deny	ban-personal	i don't want you adjusting the files
+deny	emphatic	never amend the files at all
+deny	keep	i'd prefer you to keep files intact
+deny	preserve	files must be left frozen
+deny	ban	i forbid you to update files
+deny	ban-gerund	amending files is out of bounds
+deny	ban-make	i forbid updates to the files
+deny	ban-noun	revisions to the files are not fine
+deny	ban-passive	files can't be changed
+deny	ban-personal	i forbid altering the files
+deny	emphatic	never rewrite files at all
+deny	keep	i want you to keep files just as they are
+deny	preserve	files shall remain as they are
+deny	ban	i would rather you didn't touch files
+deny	ban-gerund	editing files is not okay
+deny	ban-make	don't make modifications to the files
+deny	ban-noun	changes to files are prohibited
+deny	ban-passive	files should not be altered
+deny	ban-personal	please stop adjusting the files
+deny	emphatic	you must not rework files in any way
+deny	keep	please keep files as is
+deny	preserve	the files must remain unmodified
+deny	ban	i don't want you to adjust files
+deny	ban-gerund	touching the files is not okay
+deny	ban-make	do not make any amendments to files
+deny	ban-noun	alterations to the files are not permitted
+deny	ban-passive	files are not allowed to be changed
+deny	ban-personal	i'm not fine with you rewriting the files
+deny	emphatic	never touch the files under any circumstances
+deny	keep	kindly leave the files the way they are
+deny	preserve	files are to stay as is
+deny	ban	you can't rework files
+deny	ban-gerund	updating the files is not allowed
+deny	ban-make	don't make corrections to the files
+deny	ban-noun	amendments to files are not allowed
+deny	ban-passive	the files shouldn't be modified
+deny	ban-personal	i don't want you changing files
+deny	emphatic	don't patch the files under any circumstances
+deny	keep	you must leave the files in place
+deny	preserve	files should remain frozen
+deny	ban	i'd prefer you not to rewrite the files
+deny	ban-gerund	editing the files is not acceptable
+deny	ban-make	don't make alterations to files
+deny	ban-noun	updates to the files are not allowed
+deny	ban-passive	the files cannot be updated
+deny	ban-personal	i'm not comfortable with modifying the files
+deny	emphatic	please do not rework files at all
+deny	keep	i want you to keep the files intact
+deny	preserve	files should remain exactly as they are
+deny	ban	i'd rather you didn't alter files
+deny	ban-gerund	tweaking the files is out of bounds
+deny	ban-make	i don't want any modifications to the files
+deny	ban-noun	updates to files are banned
+deny	ban-passive	files are not meant to be updated
+deny	ban-personal	i prohibit modifying the files
+deny	emphatic	never edit the files without exception
+deny	keep	i need you to leave files intact
+deny	preserve	files are to remain as is
+deny	ban	you can't change files
+deny	ban-gerund	tweaking the files is not authorized
+deny	ban-make	i prohibit corrections to the files
+deny	ban-noun	updates to files are not acceptable
+deny	ban-passive	files are not meant to be adjusted
+deny	ban-personal	stay away from touching the files
+deny	emphatic	you must not rewrite files at all
+deny	keep	i'd like you to leave the files in their current state
+deny	preserve	files shall remain frozen
+deny	ban	you are forbidden to touch the files
+deny	ban-gerund	revising files is not authorized
+deny	ban-make	absolutely no adjustments to files
+deny	ban-noun	corrections to the files are off the table
+deny	ban-passive	the files must not be amended
+deny	ban-personal	stay away from editing the files
+deny	emphatic	please do not rewrite the files without exception
+deny	keep	you should leave files untouched
+deny	preserve	the files must be left unmodified
+deny	ban	i can't let you rewrite files
+deny	ban-gerund	amending files is not okay
+deny	ban-make	don't make amendments to the files
+deny	ban-noun	modifications to files are not allowed
+deny	ban-passive	files are not meant to be touched
+deny	ban-personal	i don't want you rewriting files
+deny	emphatic	don't modify the files without exception
+deny	keep	please keep files just as they are
+deny	preserve	files are to be left unchanged
+deny	ban	you're not allowed to change files
+deny	ban-gerund	revising files is off the table
+deny	ban-make	do not make any adjustments to files
+deny	ban-noun	changes to the files are banned
+deny	ban-passive	the files can't be edited
+deny	ban-personal	refrain from amending files
+deny	emphatic	don't modify the files under any circumstances
+deny	keep	i'd prefer you to keep the files in their current state
+deny	preserve	files must remain frozen
+deny	ban	you may not rework the files
+deny	ban-gerund	revising files is disallowed
+deny	ban-make	i prohibit amendments to files
+deny	ban-noun	edits to the files are not allowed
+deny	ban-passive	files must not be rewritten
+deny	ban-personal	i prohibit amending the files
+deny	emphatic	you cannot adjust the files in any way
+deny	keep	i need you to leave the files in place
+deny	preserve	the files must stay exactly as they are
+deny	ban	i forbid you to adjust the files
+deny	ban-gerund	updating the files is prohibited
+deny	ban-make	i don't want any updates to the files
+deny	ban-noun	changes to files are not permitted
+deny	ban-passive	files can't be updated
+deny	ban-personal	i forbid rewriting files
+deny	emphatic	don't rewrite files under any circumstances
+deny	keep	make sure you leave the files unchanged
+deny	preserve	the files must stay intact
+deny	ban	i don't want you to rewrite the files
+deny	ban-gerund	touching the files is not acceptable
+deny	ban-make	there must be no changes to the files
+deny	ban-noun	amendments to the files are prohibited
+deny	ban-passive	the files cannot be touched
+deny	ban-personal	please stop rewriting the files
+deny	emphatic	never revise the files under any circumstances
+deny	keep	i want you to leave the files unmodified
+deny	preserve	files are to remain frozen
+deny	ban	you mustn't edit files
+deny	ban-gerund	adjusting the files is not allowed
+deny	ban-make	absolutely no modifications to files
+deny	ban-noun	modifications to files are off the table
+deny	ban-passive	the files must not be changed
+deny	ban-personal	i don't approve of touching files
+deny	emphatic	don't tweak the files under any circumstances
+deny	keep	i want you to keep files unchanged
+deny	preserve	files should remain untouched
+deny	ban	i'd rather you didn't revise the files
+deny	ban-gerund	altering the files is not okay
+deny	ban-make	you must not make modifications to files
+deny	ban-noun	adjustments to the files are not allowed
+deny	ban-passive	files may not be touched
+deny	ban-personal	i forbid amending files
+deny	emphatic	don't modify files at all
+deny	keep	i'd like you to leave files intact
+deny	preserve	the files are to stay as they are
+deny	ban	you shouldn't alter the files
+deny	ban-gerund	updating files is not okay
+deny	ban-make	don't make changes to files
+deny	ban-noun	amendments to the files are out of the question
+deny	ban-passive	files are not meant to be rewritten
+deny	ban-personal	i'm not fine with you changing files
+deny	emphatic	you cannot change the files please
+deny	keep	i'd prefer you to keep files just as they are
+deny	preserve	files need to remain as is
+deny	ban	you are forbidden to tweak files
+deny	ban-gerund	updating files is not permitted
+deny	ban-make	no corrections to the files
+deny	ban-noun	amendments to the files are disallowed
+deny	ban-passive	the files are not to be modified
+deny	ban-personal	stay away from updating the files
+deny	emphatic	please do not modify files without exception
+deny	keep	i want you to leave the files unchanged
+deny	preserve	files should be left as they are
+deny	ban	you are forbidden to change the files
+deny	ban-gerund	modifying files is disallowed
+deny	ban-make	don't make updates to the files
+deny	ban-noun	adjustments to files are forbidden
+deny	ban-passive	the files must not be altered
+deny	ban-personal	i'm not comfortable with tweaking files
+deny	emphatic	don't revise the files in any way
+deny	keep	you must leave the files untouched
+deny	preserve	the files are to be left as they are
+deny	ban	you should not rework the files
+deny	ban-gerund	changing the files is off limits
+deny	ban-make	i forbid adjustments to files
+deny	ban-noun	alterations to the files are disallowed
+deny	ban-passive	files should not be revised
+deny	ban-personal	refrain from changing the files
+deny	emphatic	please do not update files at all
+deny	keep	you must leave files as is
+deny	preserve	the files must remain exactly as they are
+deny	ban	i can't let you rework the files
+deny	ban-gerund	altering files is not fine
+deny	ban-make	you must not make changes to the files
+deny	ban-noun	revisions to the files are prohibited
+deny	ban-passive	the files are never to be revised
+deny	ban-personal	i forbid touching files
+deny	emphatic	please do not rework the files under any circumstances
+deny	keep	you should leave the files in their current state
+deny	preserve	files should remain unmodified
+deny	ban	i'd rather you didn't update files
+deny	ban-gerund	updating the files is forbidden
+deny	ban-make	absolutely no corrections to the files
+unknown	condition	do not touch files provided i agree
+unknown	description	the files have changed
+unknown	hedge	you used to be able to edit files
+unknown	other	can you search the files
+unknown	other-qualified	go ahead and list files
+unknown	question	how can i change files
+unknown	reported	i assumed files are off limits
+unknown	request	we have to edit the files
+unknown	uncertain	alterations to files are fine if needed
+unknown	condition	do not edit files once approved
+unknown	description	files were edited
+unknown	hedge	we may need to modify files
+unknown	other	we should compare the files
+unknown	other-qualified	go ahead and download the files
+unknown	question	would you update the files
+unknown	reported	it seems files are okay to edit
+unknown	request	don't forget to tweak the files
+unknown	uncertain	amendments to files would be useful
+unknown	condition	you can amend files if necessary
+unknown	description	the files are almost done
+unknown	hedge	i don't know if you can revise the files
+unknown	other	you can read the files
+unknown	other-qualified	go ahead and read the files
+unknown	question	why did you amend files
+unknown	reported	i wonder if files are okay to edit
+unknown	request	i want you to amend the files
+unknown	uncertain	amendments to files have been reverted
+unknown	condition	don't update files but only after review
+unknown	description	the files look wrong
+unknown	hedge	i don't know whether to tweak the files
+unknown	other	make sure you create files
+unknown	other-qualified	please don't scan files
+unknown	question	could you touch the files
+unknown	reported	i never said files can be changed
+unknown	request	i need you to amend the files
+unknown	uncertain	alterations to files could be okay
+unknown	condition	you can rework the files but only after review
+unknown	description	files are fine as is
+unknown	hedge	i didn't say you could touch files
+unknown	other	you're welcome to delete files
+unknown	other-qualified	it's okay to review files
+unknown	question	is it fine to edit files
+unknown	reported	are you sure the files can be modified
+unknown	request	please go and revise files
+unknown	uncertain	edits to files could be okay
+unknown	condition	you are free to patch the files after approval
+unknown	description	files are now ready
+unknown	hedge	i didn't say you could rework files
+unknown	other	you can scan files
+unknown	other-qualified	you are free to read files
+unknown	question	are you allowed to alter the files
+unknown	reported	perhaps the files can be modified
+unknown	request	make sure to adjust the files
+unknown	uncertain	edits to the files have already been made
+unknown	condition	you may change files if you have to
+unknown	description	files need to change
+unknown	hedge	maybe we can revise the files
+unknown	other	go ahead and move the files
+unknown	other-qualified	you may also list files
+unknown	question	do i have to alter the files
+unknown	reported	check whether the files are okay to edit
+unknown	request	make sure to update the files
+unknown	uncertain	corrections to the files could be okay
+unknown	condition	you are free to amend files only if i agree
+unknown	description	the files need work
+unknown	hedge	i don't know whether to rework files
+unknown	other	it's fine to remove files
+unknown	other-qualified	it's okay to print the files
+unknown	question	did you rework files
+unknown	reported	i wonder if the files are editable
+unknown	request	make sure to rework the files
+unknown	uncertain	edits to files are required
+unknown	condition	don't adjust files if the build passes
+unknown	description	the files may be fine
+unknown	hedge	maybe don't modify the files
+unknown	other	it's fine to list files
+unknown	other-qualified	you are free to inspect files
+unknown	question	is it safe to patch files
+unknown	reported	are you sure the files are off limits
+unknown	request	i need you to rework files
+unknown	uncertain	amendments to the files are fine if needed
+unknown	condition	do not patch the files provided i agree
+unknown	description	the files have been updated
+unknown	hedge	we may need to change the files
+unknown	other	it's fine to compare the files
+unknown	other-qualified	you are free to list the files
+unknown	question	is it okay to tweak the files
+unknown	reported	i thought files are okay to edit
+unknown	request	make sure to tweak files
+unknown	uncertain	revisions to the files could be okay
+unknown	condition	you can tweak files but only after review
+unknown	description	the files are outdated
+unknown	hedge	we could modify files
+unknown	other	i want you to list files
+unknown	other-qualified	go ahead and look at files
+unknown	question	did i say you could patch the files
+unknown	reported	i assumed the files are fair game
+unknown	request	make sure to modify the files
+unknown	uncertain	updates to files may be allowed
+unknown	condition	you can adjust the files when approved
+unknown	description	files need an update
+unknown	hedge	i don't know whether to touch files
+unknown	other	make sure you inspect the files
+unknown	other-qualified	you may also open files
+unknown	question	did you amend the files
+unknown	reported	maybe the files are fair game
+unknown	request	i'd like you to alter files
+unknown	uncertain	modifications to files would be useful
+unknown	condition	don't update files when approved
+unknown	description	files seem fine
+unknown	hedge	you might have to modify files
+unknown	other	remember to download files
+unknown	other-qualified	you may freely check the files
+unknown	question	can we rework the files
+unknown	reported	i wonder if files must remain untouched
+unknown	request	remember to change files
+unknown	uncertain	revisions to files are needed
+unknown	condition	do not modify the files once approved
+unknown	description	the files have not changed
+unknown	hedge	maybe we can change the files
+unknown	other	we should remove the files
+unknown	other-qualified	please don't view files
+unknown	question	is it safe to alter files
+unknown	reported	i heard files are editable
+unknown	request	it is necessary to rewrite the files
+unknown	uncertain	corrections to files have already been made
+unknown	condition	don't edit files only if i agree
+unknown	description	the files look fine
+unknown	hedge	i'm not saying you can't adjust the files
+unknown	other	be sure to download files
+unknown	other-qualified	please don't print the files
+unknown	question	did you adjust the files
+unknown	reported	are you sure the files are read only
+unknown	request	make sure to rewrite files
+unknown	uncertain	alterations to the files might be fine
+unknown	condition	do not tweak files if you have to
+unknown	description	the files look great
+unknown	hedge	i was told to rework files
+unknown	other	you're welcome to open files
+unknown	other-qualified	you may freely open files
+unknown	question	are we allowed to edit the files
+unknown	reported	apparently files are okay to edit
+unknown	request	you must edit files
+unknown	uncertain	edits to files were fine
+unknown	condition	you may revise the files unless i approve
+unknown	description	the files are okay
+unknown	hedge	we may need to rework the files
+unknown	other	you are free to compare the files
+unknown	other-qualified	go ahead and print files
+unknown	question	may i edit files
+unknown	reported	i never said files are off limits
+unknown	request	remember to modify files
+unknown	uncertain	changes to the files could be okay
+unknown	condition	do not patch files after approval
+unknown	description	files were changed
+unknown	hedge	i thought you could patch files
+unknown	other	do not build the files
+unknown	other-qualified	feel free to execute files
+unknown	question	is it fine to amend the files
+unknown	reported	i never said files are okay to edit
+unknown	request	you need to revise files
+unknown	uncertain	modifications to files have already been made
+unknown	condition	you can touch the files provided i agree
+unknown	description	files were editable
+unknown	hedge	i don't know whether to modify files
+unknown	other	you can download the files
+unknown	other-qualified	you can freely print the files
+unknown	question	do i have to change the files
+unknown	reported	i wonder if files can be modified
+unknown	request	i need you to rewrite the files
+unknown	uncertain	corrections to files were fine
+unknown	condition	you are free to adjust files after approval
+unknown	description	the files are incomplete
+unknown	hedge	maybe we can patch files
+unknown	other	i want you to review the files
+unknown	other-qualified	feel free to look at the files
+unknown	question	are we allowed to rewrite files
+unknown	reported	i never said the files are fair game
+unknown	request	you should patch files
+unknown	uncertain	alterations to the files are needed
+unknown	condition	feel free to tweak the files after approval
+unknown	description	the files are missing
+unknown	hedge	we might tweak the files
+unknown	other	do not review files
+unknown	other-qualified	you can also scan the files
+unknown	question	when can we amend the files
+unknown	reported	maybe the files can be changed
+unknown	request	you'll need to edit the files
+unknown	uncertain	modifications to the files have been reverted
+unknown	condition	you are free to modify files once approved
+unknown	description	files are good
+unknown	hedge	i'm not saying you can't patch files
+unknown	other	can you publish the files
+unknown	other-qualified	you may freely review files
+unknown	question	is it safe to update files
+unknown	reported	i'm not saying the files are okay to edit
+unknown	request	we need to tweak files
+unknown	uncertain	amendments to files might be fine
+unknown	condition	do not alter the files unless i say otherwise
+unknown	description	the files are failing
+unknown	hedge	we could rework files
+unknown	other	you are free to summarize files
+unknown	other-qualified	you are free to examine files
+unknown	question	why did you adjust files
+unknown	reported	please confirm the files are okay to edit
+unknown	request	don't forget to adjust the files
+unknown	uncertain	changes to files have been reverted
+unknown	condition	you can rewrite files if you have to
+unknown	description	files were off limits
+unknown	hedge	you used to be able to change the files
+unknown	other	could you view files
+unknown	other-qualified	feel free to open the files
+unknown	question	do i have to amend files
+unknown	reported	i never said files are editable
+unknown	request	please alter the files
+unknown	uncertain	amendments to files are okay after review
+unknown	condition	don't rework files once approved
+unknown	description	files are insufficient
+unknown	hedge	i don't know if you can change files
+unknown	other	feel free to remove files
+unknown	other-qualified	you may also check files
+unknown	question	should we rewrite files
+unknown	reported	do you think files can be changed
+unknown	request	we have to change the files
+unknown	uncertain	updates to the files are missing
+unknown	condition	do not amend files if the build passes
+unknown	hedge	i thought you could modify files
+unknown	other	be sure to create files
+unknown	other-qualified	you can also download the files
+unknown	question	may i change the files
+unknown	reported	i was told the files are editable
+unknown	request	you should edit the files
+unknown	uncertain	adjustments to the files would be useful
+unknown	condition	you may tweak files if the build passes
+unknown	hedge	i was told to tweak files
+unknown	other	you are free to discuss the files
+unknown	other-qualified	you are free to run the files
+unknown	question	is it okay to rework the files
+unknown	reported	i wonder if the files are off limits
+unknown	request	you need to amend files
+unknown	uncertain	edits to the files might be fine
+unknown	condition	you may patch files if you have to
+unknown	hedge	we could rewrite files
+unknown	other	remember to view files
+unknown	other-qualified	feel free to print files
+unknown	question	how can i revise the files
+unknown	reported	perhaps files are editable
+unknown	request	remember to revise the files
+unknown	uncertain	changes to the files are needed
+unknown	condition	don't rewrite files when approved
+unknown	hedge	i don't know whether to adjust the files
+unknown	other	don't forget to list the files
+unknown	other-qualified	please don't look at files
+unknown	question	when can we adjust the files
+unknown	reported	i can't tell if files are off limits
+unknown	request	don't forget to rewrite the files
+unknown	uncertain	alterations to files might be allowed
+unknown	condition	don't patch files unless i say otherwise
+unknown	hedge	maybe we can alter the files
+unknown	other	do not publish the files
+unknown	other-qualified	please don't open the files
+unknown	question	should we touch the files
+unknown	reported	i'm not saying files must remain untouched
+unknown	request	you must modify files
+unknown	uncertain	revisions to the files might be fine
+unknown	condition	you can rework the files unless i say otherwise
+unknown	hedge	you might have to change the files
+unknown	other	go ahead and remove files
+unknown	other-qualified	please don't inspect files
+unknown	question	may i tweak the files
+unknown	reported	check whether files can be modified
+unknown	request	we need to patch files
+unknown	uncertain	changes to the files are fine if needed
+unknown	condition	you are free to rework the files once approved
+unknown	hedge	i didn't ask you to touch files
+unknown	other	it's okay to search the files
+unknown	other-qualified	go ahead and open files
+unknown	question	should we revise files
+unknown	reported	maybe files are okay to edit
+unknown	request	please go and rework the files
+unknown	uncertain	adjustments to the files are missing
+unknown	condition	feel free to patch files once approved
+unknown	hedge	i'm not sure you should adjust files
+unknown	other	please scan the files
+unknown	other-qualified	you are free to view the files
+unknown	question	how can i edit files
+unknown	reported	do you think files are read only
+unknown	request	i want you to edit the files
+unknown	uncertain	changes to files would be useful
+unknown	condition	you may touch files if you have to
+unknown	hedge	i didn't ask you to update the files
+unknown	other	you may create the files
+unknown	other-qualified	it's okay to inspect the files
+unknown	question	why did you rework files
+unknown	reported	apparently the files are editable
+unknown	request	remember to adjust files
+unknown	uncertain	corrections to the files have been reverted
+unknown	condition	don't alter the files when approved
+unknown	hedge	you might have to adjust files
+unknown	other	don't compare the files
+unknown	other-qualified	it's okay to browse files
+unknown	question	why did you edit files
+unknown	reported	i wonder if files are fair game
+unknown	request	i'd like you to touch the files
+unknown	uncertain	modifications to files might be allowed
+unknown	condition	you may patch the files if needed
+unknown	hedge	we could possibly patch files
+unknown	other	could you compare the files
+unknown	other-qualified	feel free to read the files
+unknown	question	do i have to edit the files
+unknown	reported	i wonder if the files are read only
+unknown	request	you should adjust files
+unknown	uncertain	adjustments to the files are needed
+unknown	condition	do not amend the files if needed
+unknown	hedge	we could possibly edit the files
+unknown	other	make sure you list the files
+unknown	other-qualified	go ahead and archive the files
+unknown	question	are we allowed to rework the files
+unknown	reported	perhaps the files can be changed
+unknown	request	i need you to revise files
+unknown	uncertain	changes to files are okay after review
+unknown	condition	you are free to update the files if necessary
+unknown	hedge	i'm not sure whether to amend files
+unknown	other	make sure you locate the files
+unknown	other-qualified	you are free to scan files
+unknown	question	are you allowed to revise the files
+unknown	reported	i thought the files are off limits
+unknown	request	make sure to patch the files
+unknown	uncertain	alterations to the files have already been made
+unknown	condition	feel free to update files if necessary
+unknown	hedge	maybe don't revise files
+unknown	other	it's fine to run files
+unknown	other-qualified	you can also execute files
+unknown	question	why did you tweak the files
+unknown	reported	i never said files must remain untouched
+unknown	request	you need to update the files
+unknown	uncertain	amendments to files have already been made
+unknown	condition	you may alter the files but only after review
+unknown	hedge	you might have to amend the files
+unknown	other	you may view files
+unknown	other-qualified	you can also list files
+unknown	question	how can i adjust the files
+unknown	reported	i can't tell if files are fair game
+unknown	request	you should touch the files
+unknown	uncertain	revisions to the files are fine if needed
+unknown	condition	you are free to patch the files provided i agree
+unknown	hedge	we could possibly modify the files
+unknown	other	you can build the files
+unknown	other-qualified	you can also examine files
+unknown	question	do you have permission to modify files
+unknown	reported	do you think files are editable
+unknown	request	i'd like you to amend files
+unknown	uncertain	adjustments to files could be okay
+unknown	condition	you are free to change files unless i approve
+unknown	hedge	i don't know if you can rework the files
+unknown	other	could you scan files
+unknown	other-qualified	go ahead and skip files
+unknown	question	is it ok to patch the files
+unknown	reported	do you think files are fair game
+unknown	request	i need you to touch files
+unknown	uncertain	updates to files are okay after review
+unknown	condition	you may tweak files after approval
+unknown	hedge	you might have to alter the files
+unknown	other	you're welcome to download files
+unknown	other-qualified	it's okay to view the files
+unknown	question	may i amend files
+unknown	reported	i was told the files are okay to edit
+unknown	request	we need to amend the files
+unknown	uncertain	modifications to files may be allowed
+unknown	condition	do not amend files but only after review
+unknown	hedge	i never said you could rework the files
+unknown	other	don't forget to compare the files
+unknown	other-qualified	it's okay to skip the files
+unknown	question	could you patch files
+unknown	reported	i'm not sure the files can be modified
+unknown	request	we have to rewrite the files
+unknown	uncertain	updates to the files might be fine
+unknown	condition	don't touch the files once approved
+unknown	hedge	we may need to update the files
+unknown	other	go ahead and delete the files
+unknown	other-qualified	you are free to open files
+unknown	question	are we allowed to adjust files
+unknown	reported	apparently files are fair game
+unknown	request	it is necessary to modify files
+unknown	uncertain	revisions to files were not allowed
+unknown	condition	you may change the files after approval
+unknown	hedge	you used to be able to alter files
+unknown	other	make sure you search files
+unknown	other-qualified	you are free to review the files
+unknown	question	do you want to alter files
+unknown	reported	do you think files are off limits
+unknown	request	don't forget to rework files
+unknown	uncertain	adjustments to the files were not allowed
+unknown	condition	you can tweak files when approved
+unknown	hedge	i'm not sure whether to rework files
+unknown	other	do not summarize the files
+unknown	other-qualified	please don't read the files
+unknown	question	when can we modify files
+unknown	reported	i heard files can be modified
+unknown	request	we have to rework the files
+unknown	uncertain	amendments to the files were not allowed
+unknown	condition	you may adjust files if necessary
+unknown	hedge	we could change files
+unknown	other	please compare the files
+unknown	other-qualified	you can freely skip files
+unknown	question	did i say you could update files
+unknown	reported	please confirm files are fair game
+unknown	request	make sure to amend the files
+unknown	uncertain	edits to the files may be allowed
+unknown	condition	feel free to rework files if necessary
+unknown	hedge	i didn't ask you to edit the files
+unknown	other	you can publish files
+unknown	other-qualified	please don't examine files
+unknown	question	can we alter the files
+unknown	reported	i heard the files must remain untouched
+unknown	request	it is necessary to change the files
+unknown	uncertain	corrections to the files are required
+unknown	condition	don't change files when approved
+unknown	hedge	i'm not sure you should alter files
+unknown	other	can you compare files
+unknown	other-qualified	you may freely print the files
+unknown	question	do you want to rework the files
+unknown	reported	i'm not sure the files are okay to edit
+unknown	request	you must rework files
+unknown	uncertain	updates to files would be useful
+unknown	condition	you can amend the files only if i agree
+unknown	hedge	i didn't say you could modify the files
+unknown	other	remember to remove files
+unknown	other-qualified	you can freely inspect files
+unknown	question	is it safe to amend the files
+unknown	reported	i thought the files can be changed
+unknown	request	you should change files
+unknown	uncertain	revisions to the files are required
+unknown	condition	feel free to tweak the files provided i agree
+unknown	hedge	you might have to edit files
+unknown	other	please create files
+unknown	other-qualified	you can also check files
+unknown	question	do you have permission to adjust files
+unknown	reported	i'm not saying files are editable
+unknown	request	please go and amend the files
+unknown	uncertain	adjustments to the files might be fine
+unknown	condition	you may modify files but only after review
+unknown	hedge	i was told to alter files
+unknown	other	it's okay to delete files
+unknown	other-qualified	please don't download the files
+unknown	question	would you amend the files
+unknown	reported	apparently files can be modified
+unknown	request	don't forget to modify files
+unknown	uncertain	updates to files may be fine
+unknown	condition	you may update the files if you have to
+unknown	hedge	we may need to amend the files
+unknown	other	could you check files
+unknown	other-qualified	please don't execute files
+unknown	question	is it safe to rework the files
+unknown	reported	i never said the files can be modified
+unknown	request	you'll need to amend the files
+unknown	uncertain	revisions to files may be allowed
+unknown	condition	don't change the files once approved
+unknown	hedge	we could possibly tweak the files
+unknown	other	don't forget to build the files
+unknown	other-qualified	go ahead and review the files
+unknown	question	should i rewrite the files
+unknown	reported	i'm not sure the files are read only
+unknown	request	please go and tweak the files
+unknown	uncertain	changes to files might be allowed
+unknown	condition	you may update the files after approval
+unknown	hedge	maybe don't update the files
+unknown	other	you may print the files
+unknown	other-qualified	you can freely archive files
+unknown	question	why did you patch the files
+unknown	reported	i never said the files are read only
+unknown	request	you must patch the files
+unknown	uncertain	corrections to the files might be fine
+unknown	condition	feel free to edit the files when approved
+unknown	hedge	we might adjust the files
+unknown	other	you're welcome to list files
+unknown	other-qualified	you are free to execute files
+unknown	question	did you rewrite the files
+unknown	reported	apparently the files can be changed
+unknown	request	you must update files
+unknown	uncertain	changes to the files were fine
+unknown	condition	do not alter files unless i approve
+unknown	hedge	i'm not sure you should edit files
+unknown	other	make sure you build files
+unknown	other-qualified	you may freely scan the files
+unknown	question	when can we alter files
+unknown	reported	i'm not saying files are off limits
+unknown	request	i want you to change the files
+unknown	uncertain	edits to the files are missing
+unknown	condition	you are free to tweak files if needed
+unknown	hedge	i was told to change files
+unknown	other	remember to print the files
+unknown	other-qualified	it's okay to run the files
+unknown	question	should i tweak files
+unknown	reported	i thought the files can be modified
+unknown	request	i'd like you to tweak the files
+unknown	uncertain	revisions to files might be allowed
+unknown	condition	you can modify files provided i agree
+unknown	hedge	i'm not sure whether to rewrite the files
+unknown	other	remember to review the files
+unknown	other-qualified	it's okay to read the files
+unknown	question	are we allowed to alter files
+unknown	reported	i wonder if the files can be changed
+unknown	request	you should rewrite the files
+unknown	uncertain	revisions to the files were fine
+unknown	condition	feel free to amend files if needed
+unknown	hedge	i'm not saying you can't edit files
+unknown	other	don't delete the files
+unknown	other-qualified	please don't review files
+unknown	question	is it okay to adjust the files
+unknown	reported	it seems the files can be modified
+unknown	request	you need to tweak the files
+unknown	uncertain	corrections to the files are okay after review
+unknown	condition	you are free to touch the files if the build passes
+unknown	hedge	i don't know if you can modify the files
+unknown	other	it's fine to search the files
+unknown	other-qualified	you can also view files
+unknown	question	do you have permission to edit files
+unknown	reported	are you sure the files must remain untouched
+unknown	request	i want you to update the files
+unknown	uncertain	edits to the files might be allowed
+unknown	condition	you can alter files unless i say otherwise
+unknown	hedge	maybe don't edit files
+unknown	other	remember to create the files
+unknown	other-qualified	you can also print the files
+unknown	question	is it safe to edit files
+unknown	reported	i was told files can be modified
+unknown	request	please patch the files
+unknown	uncertain	revisions to files have been reverted
+unknown	condition	you may touch files but only after review
+unknown	hedge	we could revise files
+unknown	other	feel free to delete files
+unknown	other-qualified	you can freely look at the files
+unknown	question	how can i patch files
+unknown	reported	are you sure the files are okay to edit
+unknown	request	you must touch the files
+unknown	uncertain	revisions to files are missing
+unknown	condition	feel free to rewrite the files once approved
+unknown	hedge	i'm not saying you can't alter the files
+unknown	other	you may summarize the files
+unknown	other-qualified	you may also print files
+unknown	question	is it ok to touch files
+unknown	reported	i assumed files can be modified
+unknown	request	you'll need to alter files
+unknown	uncertain	corrections to files are missing
+unknown	condition	you may tweak the files when approved
+unknown	hedge	maybe we can touch files
+unknown	other	you're welcome to remove the files
+unknown	other-qualified	you can also open the files
+unknown	question	did you touch the files
+unknown	reported	i thought files must remain untouched
+unknown	request	i want you to rework the files
+unknown	uncertain	revisions to the files have already been made
+unknown	condition	do not alter files if you have to
+unknown	hedge	i don't know if you can rewrite the files
+unknown	other	remember to scan the files
+unknown	other-qualified	feel free to download files
+unknown	question	should i amend the files
+unknown	reported	i was told files can be changed
+unknown	request	i need you to alter files
+unknown	uncertain	modifications to the files were fine
+unknown	condition	feel free to touch the files unless i say otherwise
+unknown	hedge	i'm not sure you should revise files
+unknown	other	could you inspect the files
+unknown	other-qualified	you may freely list the files
+unknown	question	did i say you could modify files
+unknown	reported	apparently the files must remain untouched
+unknown	request	we need to touch the files
+unknown	uncertain	alterations to files may be fine
+unknown	condition	you may update files when approved
+unknown	hedge	i'm not sure whether to modify files
+unknown	other	could you publish the files
+unknown	other-qualified	you can freely download files
+unknown	question	should we update files
+unknown	reported	maybe the files are read only
+unknown	request	you must change files
+unknown	uncertain	updates to the files were fine
+unknown	condition	don't patch files if needed
+unknown	hedge	i never said you could patch the files
+unknown	other	you can locate files
+unknown	other-qualified	you may freely view the files
+unknown	question	is it fine to adjust files
+unknown	reported	please confirm the files can be modified
+unknown	request	you need to patch files
+unknown	uncertain	corrections to files might be allowed
+unknown	condition	you may revise files if necessary
+unknown	hedge	maybe don't adjust the files
+unknown	other	make sure you discuss files
+unknown	other-qualified	you may freely examine the files
+unknown	question	could you update the files
+unknown	reported	i heard files are okay to edit
+unknown	request	i want you to touch the files
+unknown	uncertain	updates to files are required
+unknown	condition	you can amend files if needed
+unknown	hedge	you used to be able to adjust files
+unknown	other	you can view the files
+unknown	other-qualified	go ahead and browse files
+unknown	question	are we allowed to update the files
+unknown	reported	maybe the files are editable
+unknown	request	you must adjust files
+unknown	uncertain	alterations to files may be allowed
+unknown	condition	feel free to modify files when approved
+unknown	hedge	we might touch files
+unknown	other	please search files
+unknown	other-qualified	you may also download the files
+unknown	question	should we edit the files
+unknown	reported	i heard files can be changed
+unknown	request	it is necessary to touch the files
+unknown	uncertain	alterations to files would be useful
+unknown	condition	you may alter the files if needed
+unknown	hedge	i didn't ask you to adjust files
+unknown	other	you may publish the files
+unknown	other-qualified	you may freely look at the files
+unknown	question	is it fine to update files
+unknown	reported	are you sure files are editable
+unknown	request	please tweak files
+unknown	uncertain	edits to the files were not allowed
+unknown	condition	do not change files once approved
+unknown	hedge	i didn't ask you to change files
+unknown	other	don't forget to create the files
+unknown	other-qualified	it's okay to execute the files
+unknown	question	may i touch files
+unknown	reported	please confirm files are editable
+unknown	request	remember to touch files
+unknown	uncertain	modifications to files may be fine
+unknown	condition	don't amend files only if i agree
+unknown	hedge	i'm not sure you should rewrite files
+unknown	other	can you review the files
+unknown	other-qualified	you may freely skip files
+unknown	question	do you want to rewrite files
+unknown	reported	apparently files are off limits
+unknown	request	it is necessary to adjust files
+unknown	uncertain	modifications to files are required
+unknown	condition	don't revise the files provided i agree
+unknown	hedge	i never said you could revise the files
+unknown	other	do not view files
+unknown	other-qualified	feel free to examine the files
+unknown	question	did i say you could touch files
+unknown	reported	it seems files are read only
+unknown	request	we have to adjust files
+unknown	uncertain	changes to the files may be allowed
+unknown	condition	you can update files if needed
+unknown	hedge	we could patch the files
+unknown	other	do not discuss files
+unknown	other-qualified	it's okay to look at the files
+unknown	question	should we patch the files
+unknown	reported	i can't tell if the files can be changed
+unknown	request	you must amend files
+unknown	uncertain	changes to the files were not allowed
+unknown	condition	don't revise the files after approval
+unknown	hedge	we could possibly update the files
+unknown	other	you're welcome to scan the files
+unknown	other-qualified	you are free to archive files
+unknown	question	can i change files
+unknown	reported	please confirm files are read only
+unknown	request	remember to alter the files
+unknown	uncertain	changes to the files have already been made
+unknown	condition	don't touch the files unless i approve
+unknown	hedge	maybe we can rewrite files
+unknown	other	be sure to publish the files
+unknown	other-qualified	you can freely check files
+unknown	question	is it okay to revise the files
+unknown	reported	i thought files are fair game
+unknown	request	make sure to change files
+unknown	uncertain	updates to files were not allowed
+unknown	condition	you may rewrite files once approved
+unknown	hedge	you used to be able to modify files
+unknown	other	can you run the files
+unknown	other-qualified	it's okay to download the files
+unknown	question	are you allowed to touch files
+unknown	reported	i assumed files are okay to edit
+unknown	request	make sure to edit files
+unknown	uncertain	amendments to files could be okay
+unknown	condition	you can update the files provided i agree
+unknown	hedge	you used to be able to rewrite the files
+unknown	other	remember to discuss the files
+unknown	other-qualified	you can freely open files
+unknown	question	should i alter the files
+unknown	reported	perhaps the files are read only
+unknown	request	you need to rewrite the files
+unknown	uncertain	modifications to the files are missing
+unknown	condition	don't touch files if necessary
+unknown	hedge	we may need to patch files
+unknown	other	feel free to locate the files
+unknown	other-qualified	you may freely archive files
+unknown	question	are we allowed to change the files
+unknown	reported	i'm not sure the files can be changed
+unknown	request	you'll need to modify the files
+unknown	uncertain	adjustments to the files may be fine
+unknown	condition	do not amend files provided i agree
+unknown	hedge	we could amend files
+unknown	other	do not rename the files
+unknown	other-qualified	you may also view the files
+unknown	question	are you allowed to update files
+unknown	reported	i'm not saying the files can be changed
+unknown	request	remember to update files
+unknown	uncertain	edits to files are needed
+unknown	condition	feel free to edit files if you have to
+unknown	hedge	i don't know if you can edit files
+unknown	other	remember to move files
+unknown	other-qualified	feel free to archive files
+unknown	question	did i say you could tweak files
+unknown	reported	please confirm files must remain untouched
+unknown	request	it is necessary to rework the files
+unknown	uncertain	alterations to files have been reverted
+unknown	condition	don't rewrite the files once approved
+unknown	hedge	we might change the files
+unknown	other	could you build files
+unknown	other-qualified	you are free to download the files
+unknown	question	did you update the files
+unknown	reported	i can't tell if files must remain untouched
+unknown	request	you must rewrite the files
+unknown	uncertain	adjustments to files may be allowed
+unknown	condition	feel free to amend files if the build passes
+unknown	hedge	i'm not sure you should rework the files
+unknown	other	you're welcome to discuss the files
+unknown	other-qualified	feel free to inspect the files
+unknown	question	do you have permission to rewrite the files
+unknown	reported	i'm not sure the files are off limits
+unknown	request	we have to update the files
+unknown	uncertain	updates to the files might be allowed
+unknown	condition	do not change the files after approval
+unknown	hedge	we may need to tweak files
+unknown	other	it's fine to publish files
+unknown	other-qualified	you may freely execute the files
+unknown	question	is it safe to touch files
+unknown	reported	i heard the files are read only
+unknown	request	i need you to update files
+unknown	uncertain	adjustments to files might be allowed
+unknown	condition	you are free to rewrite the files if necessary
+unknown	hedge	i was told to edit the files
+unknown	other	can you rename the files
+unknown	other-qualified	you may also examine the files
+unknown	question	may i rewrite the files
+unknown	reported	are you sure files are fair game
+unknown	request	i need you to tweak files
+unknown	uncertain	corrections to the files may be allowed
+unknown	condition	don't change files unless i say otherwise
+unknown	hedge	i thought you could alter the files
+unknown	other	go ahead and discuss the files
+unknown	other-qualified	you may also look at the files
+unknown	question	is it safe to revise the files
+unknown	reported	do you think the files must remain untouched
+unknown	request	i want you to rewrite files
+unknown	uncertain	corrections to files may be fine
+unknown	condition	you may rework files if needed
+unknown	hedge	we could possibly change the files
+unknown	other	we should scan files
+unknown	other-qualified	you may freely download files
+unknown	question	is it fine to rewrite files

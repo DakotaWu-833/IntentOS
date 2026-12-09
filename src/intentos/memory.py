@@ -115,7 +115,8 @@ class ScopeMem:
             actions = intent.proposal.actions
             fields = {"actions": actions} if len(actions) == 2 else actions[0].model_dump()
             intent = Intent(source=intent.source, scope=intent.scope, scope_reply=intent.scope_reply,
-                            confirmed=True, **fields)
+                            confirmed=True, requires_explicit_request=intent.proposal.requires_explicit_request,
+                            **fields)
         if intent.question:
             return intent, None
         payload = {"intent": intent.model_dump(mode="json"), "conditions": conditions(intent.scope, context)}
@@ -137,6 +138,12 @@ class ScopeMem:
             grouped.setdefault(rule.intent.key, []).append(rule)
         chosen, conflicts = {}, []
         for key, candidates in grouped.items():
+            # An existing task permission predating a protected project default
+            # cannot count as the fresh explicit request named by that default.
+            protected = max((r.id for r in candidates if r.intent.requires_explicit_request), default=0)
+            if protected:
+                candidates = [r for r in candidates if not
+                              (r.id < protected and r.intent.scope == Scope.TASK and r.intent.value)]
             maximal = [r for r in candidates if not any(
                 r.conditions.items() < other.conditions.items() for other in candidates)]
             if len({r.intent.value for r in maximal}) > 1:

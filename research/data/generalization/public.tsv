@@ -1,0 +1,12 @@
+pytest-9.2.0/.github/PULL_REQUEST_TEMPLATE.md	Include documentation when adding new features.
+pytest-9.2.0/.github/PULL_REQUEST_TEMPLATE.md	Include new tests or update existing tests when applicable.
+pytest-9.2.0/CONTRIBUTING.rst	Write documentation
+pytest-9.2.0/CONTRIBUTING.rst	Run all the tests
+pytest-9.2.0/CONTRIBUTING.rst	Build the documentation locally with the following command:
+attrs-26.1.0/.github/CONTRIBUTING.md	Always add tests and docs for your code.
+attrs-26.1.0/.github/CONTRIBUTING.md	This will build the documentation, watch for changes, and rebuild it whenever you save a file.
+attrs-26.1.0/.github/PULL_REQUEST_TEMPLATE.md	The documentation has been updated.
+black-26.12.0/.github/PULL_REQUEST_TEMPLATE.md	Tests are required for all bugfixes and new features.
+black-26.12.0/.github/PULL_REQUEST_TEMPLATE.md	Add / update tests if necessary?
+black-26.12.0/.github/PULL_REQUEST_TEMPLATE.md	Add new / update outdated documentation?
+ruff-0.17.6/crates/ruff_python_parser/CONTRIBUTING.md	The parser crate supports writing inline tests.
