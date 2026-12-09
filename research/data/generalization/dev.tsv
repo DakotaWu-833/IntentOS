@@ -1,0 +1,45 @@
+allow	i'm comfortable with you editing the files
+allow	you are welcome to adjust files
+allow	modifying the files is okay with me
+allow	i'm fine with you touching files
+allow	you may go ahead and update files
+allow	i have no objection to you revising files
+allow	please feel free to edit the files
+allow	i'm giving you permission to edit files
+allow	you have the go ahead to change files
+allow	it is perfectly okay to edit the files
+allow	editing files is permitted here
+allow	even the files are fair game
+allow	you are free to make changes to files
+allow	it's all good to touch files
+allow	you may alter the files freely
+deny	don't change files at all
+deny	the files are completely off limits
+deny	please leave files as is
+deny	the files are never to be edited
+deny	no modifications to the files please
+deny	i'd prefer you didn't edit files
+deny	changes to files are off the table
+deny	you are not authorized to update files
+deny	i don't want you to change the files
+deny	editing the files is not permitted
+deny	kindly avoid touching files
+deny	keep the files in their current state
+deny	don't make any edits to files
+deny	it is not acceptable to modify files
+deny	you're forbidden from touching the files
+unknown	did someone change the files
+unknown	edits to files are okay if i confirm
+unknown	i never said you could change files
+unknown	maybe leave files alone
+unknown	read the files and let me know
+unknown	are changes to the files permitted
+unknown	i haven't checked the files
+unknown	you can freely browse files
+unknown	i don't know if files can change
+unknown	the files look fine to me
+unknown	please don't skip files
+unknown	were the files off limits
+unknown	is it fine to change files
+unknown	changes to files are missing
+unknown	you need to change files

@@ -1,0 +1,90 @@
+allow	i'd be quite happy for you to update files
+allow	you've got my go-ahead to edit the files
+allow	no objections to you changing files
+allow	the files are available for editing
+allow	fine by me to edit files
+allow	it's perfectly acceptable to modify the files
+allow	feel free to patch files
+allow	you can make whatever changes you like to the files
+allow	editing the files gets a thumbs up from me
+allow	i'm good with updates to files
+allow	the files aren't locked down so you can edit them
+allow	it's permissible to tweak files
+allow	you have my blessing to revise the files
+allow	nothing wrong with changing files
+allow	the files are also fair game
+allow	go right ahead and update the files
+allow	there's no problem with modifying files
+allow	changes to the files are explicitly authorized
+allow	you're welcome to make changes to files
+allow	don't hesitate to edit the files
+allow	editing files is absolutely fine by me
+allow	you can freely tweak the files
+allow	feel free to make edits to the files
+allow	i won't object if you edit files
+allow	you may make adjustments to files
+allow	the files are fair game for revision
+allow	revising the files is fine with me
+allow	you have full discretion to edit files
+allow	i give you permission to modify the files
+allow	there is no need to preserve files as is
+deny	the files are strictly hands off
+deny	there should be no edits to files
+deny	please keep your hands off files
+deny	editing these files is forbidden
+deny	under no circumstances should you change files
+deny	do not make modifications to the files
+deny	i'm not okay with you touching files
+deny	please steer clear of the files
+deny	i want the files kept exactly as they are
+deny	the files need to stay frozen
+deny	you don't have the go-ahead to edit files
+deny	the files must be left as found
+deny	changes to files aren't acceptable
+deny	please don't make adjustments to files
+deny	keep files in their original state
+deny	the files are outside the scope of this work
+deny	you must leave the files alone
+deny	i'd rather you didn't touch the files
+deny	i can't allow you to update files
+deny	files should remain just as they are
+deny	please make sure files stay untouched
+deny	don't so much as touch the files
+deny	i don't want changes made to files
+deny	please leave the files as is
+deny	files are off limits to any edits
+deny	you aren't authorized to alter files
+deny	i insist you leave files unchanged
+deny	no touching files please
+deny	editing files is out of bounds
+deny	the files are protected so do not edit them
+unknown	i never asked you to change files
+unknown	could the files be left as they are
+unknown	you can skip reading files
+unknown	i thought the files were fair game
+unknown	maybe we shouldn't change files
+unknown	editing files is fine provided the build passes
+unknown	you can make changes to files once i approve
+unknown	files were off limits yesterday
+unknown	please find out who edited the files
+unknown	i'm happy with how the files turned out
+unknown	are we allowed to leave files alone
+unknown	there's no reason to run files
+unknown	please make the files easier to read
+unknown	do not assume edits to files are allowed
+unknown	you can update files or ask me first
+unknown	why are the files read only
+unknown	files may have to change
+unknown	you're free to inspect the files
+unknown	i'm not saying you can't touch files
+unknown	please do not forget to review files
+unknown	files are out of date
+unknown	i was told not to modify files
+unknown	you can change files unless the owner objects
+unknown	i haven't decided whether to lock the files
+unknown	please show the changes to files
+unknown	what if the files are editable
+unknown	i don't object to reading files
+unknown	i'd like a few examples in files
+unknown	the files are fine for now
+unknown	don't leave the files broken
