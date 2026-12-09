@@ -102,7 +102,8 @@ def check_predictions(model, report):
 
 
 def test_packaged_model_reproduces_predictions():
-    check_predictions(MODEL, json.loads((ROOT / "research/results/edits-v0.5.json").read_text()))
+    legacy = EnglishEditModel(ROOT / "models/english-edit-v0.5/english_edit.json")
+    check_predictions(legacy, json.loads((ROOT / "research/results/edits-v0.5.json").read_text()))
 
 
 @pytest.mark.skipif(not os.getenv("INTENTOS_BASE_SNAPSHOT"), reason="requires local pinned base model")

@@ -51,6 +51,15 @@
   #editor .row { flex-wrap:wrap }
   #question { white-space:pre-line }
   #mode { margin-top:10px }
+  #feedback { box-shadow:none; margin-top:14px }
+  #feedback summary { padding:10px 14px }
+  #feedback .body { padding:0 14px 14px; display:grid; gap:10px }
+  #clause { background:#f5f5fb; padding:8px 12px; border-radius:8px }
+  #feedback select { border:1px solid var(--line); padding:6px 8px; color:var(--ink); border-radius:7px; background:white; font:inherit }
+  #feedback button:disabled { cursor:default }
+  #feedback label { font-size:13px; font-weight:400 }
+  #examples { justify-content:flex-end }
+  @media(max-width:810px) { #examples { justify-content:flex-start } }
   [hidden] { display:none!important }
   #contexts { margin-bottom:14px }
   #contexts button { padding:8px 16px }
@@ -91,7 +100,7 @@
     <div class="row">
       <label for="text">英文指令</label>
       <div class="options" id="examples" aria-label="试用示例">
-        <button>口语表达</button><button>两条规则</button><button>项目偏好</button><button>缺少范围</button><button>条件不清</button>
+        <button>项目例外</button><button>本次授权</button><button>否定表达</button><button>口语表达</button><button>两条规则</button><button>项目偏好</button><button>缺少范围</button><button>条件不清</button>
       </div>
     </div>
     <textarea id="text" rows="2" maxlength="4096" spellcheck="false"></textarea>
@@ -136,12 +145,32 @@
         </section>
       </div>
     </div>
+    <details id="feedback" hidden>
+      <summary>训练反馈 <span id="sampleCount" class="hint">· 仅保留在本页</span></summary>
+      <div class="body">
+        <p class="hint">仅收录单条英文表达。文件类别已替换为 files，请核对样本中没有私密内容。确认规则不会自动收录样本。</p>
+        <code id="clause"></code>
+        <div class="options">
+          <select id="label" aria-label="正确含义"><option value="">选择正确含义</option><option value="allow">允许修改</option><option value="deny">禁止修改</option><option value="unknown">需要澄清或无关</option></select>
+          <label><input id="consent" type="checkbox">我同意将这条样本用于本地训练</label>
+          <button id="record" disabled>收录本条</button>
+        </div>
+        <div class="options">
+          <button id="download" disabled>导出反馈 JSONL</button>
+          <button id="discard" disabled>清空反馈</button>
+          <small id="feedbackState" role="status">刷新后清空。导出后需另外训练，当前模型不会改变。</small>
+        </div>
+      </div>
+    </details>
     <details><summary>查看 SDK 输出 <span class="hint"> · JSON</span></summary><pre id="json"></pre></details>
   </div>
 </main>
 <script>
 const el = id => document.getElementById(id);
 const examples = [
+  "In this project, don't edit tests unless I explicitly ask.",
+  "For this task, you may edit tests.",
+  "In this repo, I'm not okay with you editing tests.",
   "For this task, the docs are fair game but the tests are off limits.",
   "For this patch, leave the tests alone, but you can update the docs.",
   "In this repo, you may edit tests but keep the documentation unchanged.",
@@ -172,6 +201,44 @@ function clearView() {
   showHistory();
 }
 let requestNumber = 0;
+const feedback = new Map();
+function feedbackState(message) {
+  el("sampleCount").textContent = "· 已收录 " + feedback.size + " 条 · 仅保留在本页";
+  el("download").disabled = el("discard").disabled = feedback.size === 0;
+  el("label").value = "";
+  el("consent").checked = false;
+  el("record").disabled = true;
+  el("feedbackState").textContent = message;
+}
+function showSample(data) {
+  const clause = data.feedback_clause;
+  el("feedback").hidden = !clause && !feedback.size;
+  el("clause").textContent = clause || "本条含多项操作或无法提取单条样本。";
+  el("label").disabled = el("consent").disabled = !clause;
+  feedbackState("刷新后清空。导出后需另外训练，当前模型不会改变。");
+}
+el("label").onchange = el("consent").onchange = () => {
+  el("record").disabled = !latest.feedback_clause || !el("label").value || !el("consent").checked;
+};
+el("record").onclick = () => {
+  const text = latest.feedback_clause;
+  if (!text || !el("label").value || !el("consent").checked) return;
+  feedback.set(text, {text, label:el("label").value, consent:true});
+  feedbackState("已收录。同一表达再次标注时会替换旧标签。");
+};
+el("discard").onclick = () => {
+  feedback.clear();
+  feedbackState("本页已收录的样本已清空。");
+};
+el("download").onclick = () => {
+  const lines = [...feedback.values()].map(row => JSON.stringify(row)).join("\n") + "\n";
+  const url = URL.createObjectURL(new Blob([lines], {type:"application/x-ndjson"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "intentos-feedback.jsonl";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
 
 function select(group, selected) {
   for (const button of el(group).children) button.setAttribute("aria-pressed", button === selected);
@@ -207,7 +274,7 @@ function render(button) {
   for (const [key, title, icon] of [["tests.edit", "测试文件", "<>"], ["docs.edit", "项目文档", "Aa"]]) {
     const rule = contract.rules[key];
     const label = contract.conflicts.includes(key) ? "规则冲突" : rule ? (rule.intent.value ? "允许修改" : "禁止修改") : "无规则";
-    item("rules", icon, title, rule ? scopes[rule.intent.scope] + " · " + key : key,
+    item("rules", icon, title, rule ? scopes[rule.intent.scope] + (rule.intent.requires_explicit_request ? " · 等待本次明确授权" : " · " + key) : key,
          label, rule ? (rule.intent.value ? "allow" : "deny") : "");
   }
   for (const [path, check] of Object.entries(checks)) {
@@ -247,7 +314,9 @@ async function run(scope_reply = null, confirmation = null) {
     const data = await response.json();
     if (request !== requestNumber) return;
     latest = data;
-    el("status").textContent = "本地运行 · v" + data.version;
+    showSample(data);
+    const legacy = data.models?.edit !== "english-edit-v0.6";
+    el("status").textContent = "本地运行 · v" + (legacy ? (data.models ? "0.5.0" : "0.4.0") : data.version);
     el("status").className = "ready";
     if (continuous() && data.revision !== null) {
       turns.push(turn);
@@ -272,12 +341,23 @@ async function run(scope_reply = null, confirmation = null) {
         const summary = proposal.actions.map(a => (a.value ? "允许修改" : "禁止修改") +
           (a.key === "tests.edit" ? "测试文件" : "项目文档")).join("，");
         el("question").textContent = scopes[proposal.scope] + " · " + summary + "。\n请核对以上理解。确认前不会写入规则。";
+        if (proposal.requires_explicit_request) {
+          const target = proposal.actions[0].key === "docs.edit" ? "项目文档" : "测试文件";
+          el("question").textContent = "当前项目默认禁止修改" + target + "，只有后续明确授权的任务可以例外。" +
+            (target === "测试文件" ? "\n勾选「连续试验」后确认，再点「本次授权」，可比较当前任务和同项目新任务。" : "");
+        }
         el("review").hidden = false;
+      }
+    }
+    if (legacy) {
+      [...el("examples").children].slice(0,3).forEach(b => b.hidden = true);
+      if (text === examples[0] && el("examples").firstElementChild.getAttribute("aria-pressed") === "true") {
+        return el("examples").children[data.models ? 3 : 4].click();
       }
     }
     if (!data.models) {
       el("continuous").disabled = true;
-      el("examples").firstElementChild.disabled = true;
+      el("examples").children[3].disabled = true;
       el("mode").textContent = "此服务仍在运行旧版本，仅支持明确指令。请重启服务加载新模型。";
     }
     render(el("switcher").firstElementChild);
@@ -314,11 +394,12 @@ el("text").onkeydown = event => {
 };
 el("confirm").onclick = () => run(latest.intent.scope_reply ?? null, latest.intent.proposal);
 el("rewrite").onclick = () => { clearView(); el("text").focus(); el("text").select(); };
-el("continuous").onchange = el("reset").onclick = () => {
+el("continuous").onchange = el("reset").onclick = event => {
   turns = [];
   snapshots = [];
   clearView();
   el("mode").textContent = continuous() ? "从下一条指令开始连续试验。关闭后清空本页记录。" : "已切换到独立试跑。";
+  if (event.target === el("continuous") && continuous() && el("text").value === examples[0]) run();
 };
 el("undo").onclick = () => {
   turns.pop();
@@ -327,6 +408,7 @@ el("undo").onclick = () => {
   select("examples", null);
   if (!turns.length) return;
   latest = snapshots.at(-1);
+  showSample(latest);
   el("text").value = turns.at(-1).text;
   el("results").hidden = el("output").hidden = false;
   el("mode").textContent = "已撤回，下面是上一步的规则。";

@@ -44,7 +44,7 @@ def compact(train, out):
     return lambda rows: [model.scores(x) for x, _ in rows], save, {}
 
 
-def lora(train, out, snapshot):
+def lora(train, out, snapshot, epochs=32):
     import torch
     from peft import LoraConfig, TaskType, get_peft_model
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
@@ -64,7 +64,7 @@ def lora(train, out, snapshot):
     optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=0.002)
     rows = list(train)
     model.train()
-    for _ in range(32):
+    for _ in range(epochs):
         rng.shuffle(rows)
         for start in range(0, len(rows), 16):
             examples = rows[start:start + 16]

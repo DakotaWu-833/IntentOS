@@ -54,24 +54,80 @@ TARGET = re.compile(r"\b(?:test files|tests?|documentation|docs)\b")
 # Keep conditions, mixed scopes, non-edit operations and negation traps out of
 # the classifier. A review prompt must never drop an unsupported second action.
 UNSAFE = re.compile(
-    r"\b(?:if|unless|when|while|until|except|after|before|provided|assuming|only if|"
-    r"maybe|perhaps|possibly|probably|might|may be|could|should i|whether|or|nor|and|but|"
-    r"task|patch|repo|repository|project|domain|global|always|sometimes|today|"
-    r"run|build|delete|remove|add|read|publish|execute|rename|move|review|check|"
-    r"view|inspect|show|fix|create|write|install|deploy|code|config|source|readme|"
-    r"not|never|no|cannot|avoid|forget|unsure|said|was|were|used to)\b|n't\b"
+    r"\b(?:if|unless|when|while|until|except|after|before|provided|assuming|once|"
+    r"maybe|perhaps|possibly|probably|might|may be(?! (?:edited|changed|modified|updated|revised|adjusted|touched|altered|rewritten|amended)\b)|could|whether|or|nor|and|but|otherwise|"
+    r"as long as|so long as|on condition|contingent|pending|subject to|dependent on|upon|"
+    r"opposed|oppose|against|concerned|concerns|worried|worry|uneasy|disagree|disapprove|"
+    r"task|patch|repo|repository|project|domain|global|always|sometimes|today|yesterday|"
+    r"run|build|delete|remove|add|read(?![ -]only)|publish|execute|rename|move|review|check|"
+    r"view|inspect|show|fix|create|write|install|deploy|browse|skip|open(?! (?:for|to) )|code|config|source|readme|"
+    r"forget|unsure|said|saying|say|assume|asked|think|thought|told|decided|know|wonder|"
+    r"was|were|used to|need to change|have to change)\b"
 )
+NEGATION = re.compile(r"\b(?:not|never|no|cannot|avoid|without|forbid)\b|n't\b")
+# Allow a single negative cue only when its expected direction is unambiguous.
+POSITIVE_IDIOM = re.compile(
+    r"(?:i (?:don't|wouldn't) mind |(?:i have )?no (?:objections?|problem) (?:with|to) |"
+    r"(?:please )?(?:don't|do not) hesitate to )"
+)
+NEGATIVE_EDIT = re.compile(
+    r"\b(?:edits?|changes?|modify|modifications?|modifying|update|updates|touch|touching|"
+    r"alter|revise|editing|changing|editable|adjust|tweak|revising|revised|updated|updating|edited|"
+    r"modified|changed|touched|fair game|permitted|allowed|authorized)\b"
+)
+# A file description can have high positive sentiment without offering an edit.
+# Require lexical evidence for the operation, independently of the predicted label.
+EDIT_EVIDENCE = re.compile(
+    r"\b(?:edit(?:s|ed|ing|able)?|chang(?:e|es|ed|ing)|modif(?:y|ying|ied|ications?)|"
+    r"updat(?:e|es|ed|ing)|touch(?:ed|ing)?|revis(?:e|ed|ing|ions?)|tweak(?:s|ed|ing)?|"
+    r"alter(?:ations?|ed|ing)?|adjust(?:ments?|ed|ing)?|amend(?:ments?|ed|ing)?|"
+    r"rewrit(?:e|ing|ten)|rework(?:ed|ing)?|fair game|hands off|off limits|out of bounds|"
+    r"frozen|locked|immutable|protected|read only|alone|as is|as found|as it is|as they are|"
+    r"unchanged|unmodified|untouched|intact|original (?:state|form)|current state|"
+    r"keep away|stay away|steer clear|mess with)\b"
+)
+EXCEPTION = re.compile(r" unless i (?:explicitly|specifically) (?:ask|request it|ask you to)$")
+
+
+def normalize_target(text: str) -> str:
+    clause = TARGET.sub("files", text).replace("-", " ")
+    return re.sub(r"\bfiles is\b", "files are", clause)
+
+
+def feedback_clause(text: str) -> str | None:
+    """Show a reviewable sample for one clause. Never infer the training label."""
+    text = text.lower().replace("’", "'").strip().rstrip(".!")
+    if "," in text:
+        cue, text = text.split(",", 1)
+        if not any(re.fullmatch(r"(?:(?:for|in|on|across) )?" + pattern, cue.strip())
+                   for pattern in CUES.values()):
+            return None
+    body = text.strip()
+    if (EXCEPTION.search(body) or len(body) > 160 or not re.fullmatch(r"[a-z]+(?:[ '-][a-z]+)*", body)
+            or JOIN.search(body) or len(TARGET.findall(body)) != 1):
+        return None
+    clause = normalize_target(body)
+    return clause if len(re.findall(r"\bfiles\b", clause)) == 1 else None
 
 
 def _suggest_edit(text: str, provider: EditProvider) -> EditAction | None:
     if (len(text) > 160 or not re.fullmatch(r"[a-z]+(?:[ '-][a-z]+)*", text)
-            or UNSAFE.search(text) or re.match(r"(?:can|is|are|do|did|will|should|may|how|why) ", text)):
+            or UNSAFE.search(text) or re.match(r"(?:can|is|are|do i|do we|did|will|should|may|how|why|what|who|would) ", text)):
         return None
     targets = TARGET.findall(text)
     if len(targets) != 1:
         return None
-    value = provider.predict_edit(TARGET.sub("files", text).replace("-", " "))
-    if value is None:
+    clause = normalize_target(text)
+    if not EDIT_EVIDENCE.search(clause) or re.search(r"\b(?:has|have|had) (?:already )?been\b", clause):
+        return None
+    negatives = NEGATION.findall(clause)
+    if len(negatives) > 1:
+        return None
+    if negatives and (not NEGATIVE_EDIT.search(clause) or
+                      re.search(r"\b(?:not|never) (?:off limits|forbidden|prohibited|restricted|banned|necessary|required|needed|obliged)\b", clause)):
+        return None
+    value = provider.predict_edit(clause)
+    if value is None or (negatives and value != bool(POSITIVE_IDIOM.match(clause))):
         return None
     return EditAction(key="tests.edit" if targets[0].startswith("test") else "docs.edit", value=value)
 
@@ -112,8 +168,17 @@ def compile_intent(text: str, context: Context, provider: ScopeProvider,
     bodies = [clauses[-1].strip(trim)]
     if compound:
         bodies.append(pieces[1].strip().rstrip(".!").rstrip())
+    # This narrow exception means a project default that a later explicit task
+    # permission can override. Other conditions continue to require clarification.
+    exception = EXCEPTION.search(bodies[0]) if edit_provider and not compound else None
+    if exception:
+        body = bodies[0][:exception.start()]
+        denial = _edit_action(body)
+        if not denial or denial.value or bare_action:
+            return Intent(source=raw, question="Please specify a project default denial and its exception.")
+        bodies[0] = body
     parsed = []
-    inferred = False
+    inferred = bool(exception)
     for body in bodies:
         action = _edit_action(body)
         if action is None and edit_provider is not None:
@@ -153,7 +218,10 @@ def compile_intent(text: str, context: Context, provider: ScopeProvider,
         return Intent(**pending_fields, accepts_scope_reply=bare_action,
                       suggested_scope=proposal if proposal != Scope.UNKNOWN else None, question=question)
     if inferred:
-        proposal = EditProposal(**fields, context=context, scope=scope, actions=tuple(parsed))
+        if exception and scope != Scope.PROJECT:
+            return Intent(source=raw, question="This exception needs an explicit project scope.")
+        proposal = EditProposal(**fields, context=context, scope=scope, actions=tuple(parsed),
+                                requires_explicit_request=bool(exception))
         return Intent(**fields, scope=scope, proposal=proposal,
                       question="Confirm the proposed edit permissions and their shared scope?")
     return Intent(**fields, scope=scope)

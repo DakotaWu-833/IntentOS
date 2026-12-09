@@ -11,6 +11,7 @@ from pydantic import Field
 from intentos import Context, EditProposal, EnglishEditModel, Identity, RevisionConflict, ScopeMem
 from intentos.api import create_app
 from intentos.coding import verify
+from intentos.compiler import feedback_clause
 from intentos.types import ContractModel
 
 
@@ -69,8 +70,8 @@ def preview(request: Preview):
             checks = {path: verify(contract, {}, {path: "changed"}) for path in FILES} if contract.revision else {}
             views[name] = {"context": context, "contract": contract, "checks": checks}
         return {"version": version("intentos-scopemem"), "intent": intent,
-                "models": {"edit": "english-edit-v0.5", "scope": "english-scope-v0.2" if SCOPES else None},
-                "revision": revision, "views": views}
+                "models": {"edit": "english-edit-v0.6", "scope": "english-scope-v0.2" if SCOPES else None},
+                "revision": revision, "views": views, "feedback_clause": feedback_clause(request.text)}
     except RevisionConflict as exc:
         raise HTTPException(409, str(exc)) from exc
     finally:

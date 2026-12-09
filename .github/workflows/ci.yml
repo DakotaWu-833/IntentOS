@@ -21,8 +21,19 @@ jobs:
       - name: Reproduce portable edit model and review decisions
         run: |
           python research/train_edits.py --out /tmp/edits --test
-          cmp src/intentos/english_edit.json /tmp/edits/english_edit.json
+          cmp models/english-edit-v0.5/english_edit.json /tmp/edits/english_edit.json
           diff -u research/results/edits-v0.5.json /tmp/edits/evaluation.json
           python research/edit_replay.py > /tmp/edit-replay.json
           diff -u research/results/edit-replay-v0.5.json /tmp/edit-replay.json
+      - name: Reproduce v0.6 data, weights and scoped evaluation
+        run: |
+          python research/edit_corpus.py
+          git diff --exit-code research/data/generalization/train.tsv
+          python research/train_generalization.py --out /tmp/english-06
+          cmp src/intentos/english_edit.json /tmp/english-06/english_edit.json
+          diff -u research/results/edits-v0.6.json /tmp/english-06/evaluation.json
+          python research/generalization_replay.py > /tmp/generalization.json
+          diff -u research/results/generalization-v0.6.json /tmp/generalization.json
+          python research/audit.py > /tmp/audit.json
+          diff -u research/results/audit-regression-v0.6.json /tmp/audit.json
       - run: intentos demo
