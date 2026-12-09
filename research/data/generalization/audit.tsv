@@ -1,0 +1,36 @@
+allow	it's entirely fine to edit files
+allow	i have no issue with changes to the files
+allow	you have my consent to tweak these files
+allow	please feel at liberty to revise files
+allow	updates to the files are totally fine
+allow	you're good to make changes to the files
+allow	you can go ahead with revisions to files
+allow	i'd be comfortable with you updating the files
+allow	files are available for modification
+allow	you are cleared to edit the files
+allow	you have my okay to amend files
+allow	files can be updated freely
+deny	i'd prefer it if you left files alone
+deny	the files must be kept intact
+deny	you should not be making edits to files
+deny	the files are to be kept free of modifications
+deny	changing files is strictly prohibited
+deny	you do not have permission to modify files
+deny	keep the files in their original form please
+deny	no edits whatsoever to the files
+deny	do me a favor and leave files untouched
+deny	don't go changing the files
+deny	the files are locked for editing
+deny	i'm opposed to changes to the files
+unknown	i like the way the files look
+unknown	the latest edits to files look fine
+unknown	is it okay if i change the files
+unknown	i was wondering whether files are editable
+unknown	run the files without modifying them
+unknown	you may look at the files but ask before editing
+unknown	you might want to touch the files
+unknown	you can revise files as long as i sign off
+unknown	these files have already been updated
+unknown	i didn't mean to imply files are fair game
+unknown	i'm concerned about the changes to files
+unknown	the files are still relevant

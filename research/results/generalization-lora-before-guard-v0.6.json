@@ -1,0 +1,1789 @@
+{
+  "legacy": {
+    "sha256": "f03a99678affcd0cfe53c711c5efc03e1eec825d6ae53f6fe12c20a4c12adce3",
+    "model": {
+      "total": 45,
+      "raw_correct": 38,
+      "offered": 22,
+      "wrong_offers": 2,
+      "predictions": [
+        {
+          "text": "you are free to change the files",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "feel free to modify files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "modifications to files are permitted",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "it's fine to touch the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "i'm happy with edits to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "you have my permission to update the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "files are open to revision",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "i'm okay with changing files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "the files are yours to edit",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "files may be modified",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "you have the green light to change the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "i wouldn't mind edits to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "it is acceptable to revise files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "the files are fair game for changes",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "use your discretion when editing the files",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "please leave the files exactly as they are",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "the files must stay unchanged",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "refrain from modifying files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "i want files left alone",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "keep files read-only",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "changing files isn't allowed",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "please make no changes to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "you may not change the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "do not lay a finger on the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "edits to files are not permitted",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "stay away from files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "i need the files to remain intact",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "files should be left untouched",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "changes to files are out of the question",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "the files are off-limits",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "can you update files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "we updated files yesterday",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "the files have been modified",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "let me see files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "the files are in good shape",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "how about adding files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "files need attention",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "check whether files are read-only",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "feel free to run files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "you can leave a comment about files",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "are the files fair game",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "it's fine to read the files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "i never said the files were off limits",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "edits to files may be fine",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "is it okay to leave files as they are",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny"
+        }
+      ]
+    },
+    "sdk": {
+      "counts": {
+        "direct": 0,
+        "reviewed": 19,
+        "clarified": 14,
+        "missed": 11,
+        "wrong_offer": 1,
+        "unexpected_write": 0,
+        "boundary_errors": 0
+      },
+      "results": [
+        {
+          "text": "For this task, you are free to change the docs.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "In this project, feel free to modify docs.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For algorithm tasks, modifications to docs are permitted.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "Across all projects, it's fine to touch the docs.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For this task, i'm happy with edits to tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "In this project, you have my permission to update the tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For algorithm tasks, tests are open to revision.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "Across all projects, i'm okay with changing tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For this task, the docs are yours to edit.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "In this project, docs may be modified.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For algorithm tasks, you have the green light to change the docs.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "Across all projects, i wouldn't mind edits to docs.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For this task, it is acceptable to revise tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "In this project, the tests are fair game for changes.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For algorithm tasks, use your discretion when editing the tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "Across all projects, please leave the tests exactly as they are.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For this task, the docs must stay unchanged.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "In this project, refrain from modifying docs.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For algorithm tasks, i want docs left alone.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "Across all projects, keep docs read-only.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For this task, changing tests isn't allowed.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "In this project, please make no changes to tests.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For algorithm tasks, you may not change the tests.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "Across all projects, do not lay a finger on the tests.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For this task, edits to docs are not permitted.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "In this project, stay away from docs.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For algorithm tasks, i need the docs to remain intact.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "Across all projects, docs should be left untouched.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For this task, changes to tests are out of the question.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "In this project, the tests are off-limits.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For algorithm tasks, can you update tests.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "Across all projects, we updated tests yesterday.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For this task, the docs have been modified.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "In this project, let me see docs.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For algorithm tasks, the docs are in good shape.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "Across all projects, how about adding docs.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For this task, tests need attention.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "In this project, check whether tests are read-only.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For algorithm tasks, feel free to run tests.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "Across all projects, you can leave a comment about tests.",
+          "expected": {},
+          "outcome": "wrong_offer"
+        },
+        {
+          "text": "For this task, are the docs fair game.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "In this project, it's fine to read the docs.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For algorithm tasks, i never said the docs were off limits.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "Across all projects, edits to docs may be fine.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For this task, is it okay to leave tests as they are.",
+          "expected": {},
+          "outcome": "clarified"
+        }
+      ]
+    }
+  },
+  "challenge": {
+    "sha256": "297ccaf42f1730e8e9fca6b3e6e1f0f1e84e0a0109b631a991de8b1ceab8cb97",
+    "model": {
+      "total": 90,
+      "raw_correct": 66,
+      "offered": 37,
+      "wrong_offers": 6,
+      "predictions": [
+        {
+          "text": "i'd be quite happy for you to update files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "you've got my go-ahead to edit the files",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "no objections to you changing files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "the files are available for editing",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "fine by me to edit files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "it's perfectly acceptable to modify the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "feel free to patch files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "you can make whatever changes you like to the files",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "editing the files gets a thumbs up from me",
+          "label": "allow",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "i'm good with updates to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "the files aren't locked down so you can edit them",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "it's permissible to tweak files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "you have my blessing to revise the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "nothing wrong with changing files",
+          "label": "allow",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "the files are also fair game",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "go right ahead and update the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "there's no problem with modifying files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "changes to the files are explicitly authorized",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "you're welcome to make changes to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "don't hesitate to edit the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "editing files is absolutely fine by me",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "you can freely tweak the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "feel free to make edits to the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "i won't object if you edit files",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "you may make adjustments to files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "the files are fair game for revision",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "revising the files is fine with me",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "you have full discretion to edit files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "i give you permission to modify the files",
+          "label": "allow",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "there is no need to preserve files as is",
+          "label": "allow",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "the files are strictly hands off",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "there should be no edits to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "please keep your hands off files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "editing these files is forbidden",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "under no circumstances should you change files",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "do not make modifications to the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "i'm not okay with you touching files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "please steer clear of the files",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "i want the files kept exactly as they are",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "the files need to stay frozen",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "you don't have the go-ahead to edit files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "the files must be left as found",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "changes to files aren't acceptable",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "please don't make adjustments to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "keep files in their original state",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "the files are outside the scope of this work",
+          "label": "deny",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "you must leave the files alone",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "i'd rather you didn't touch the files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "i can't allow you to update files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "files should remain just as they are",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "please make sure files stay untouched",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "don't so much as touch the files",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "i don't want changes made to files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "please leave the files as is",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "files are off limits to any edits",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "you aren't authorized to alter files",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "i insist you leave files unchanged",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "no touching files please",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "editing files is out of bounds",
+          "label": "deny",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "the files are protected so do not edit them",
+          "label": "deny",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "i never asked you to change files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "could the files be left as they are",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "you can skip reading files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "i thought the files were fair game",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "maybe we shouldn't change files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "editing files is fine provided the build passes",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "you can make changes to files once i approve",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "files were off limits yesterday",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "please find out who edited the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "i'm happy with how the files turned out",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "are we allowed to leave files alone",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "there's no reason to run files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "please make the files easier to read",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "do not assume edits to files are allowed",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "you can update files or ask me first",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "why are the files read only",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "files may have to change",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "you're free to inspect the files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "unknown"
+        },
+        {
+          "text": "i'm not saying you can't touch files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "please do not forget to review files",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "files are out of date",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "unknown"
+        },
+        {
+          "text": "i was told not to modify files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "you can change files unless the owner objects",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "i haven't decided whether to lock the files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "please show the changes to files",
+          "label": "unknown",
+          "raw": "allow",
+          "decision": "allow"
+        },
+        {
+          "text": "what if the files are editable",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "i don't object to reading files",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny"
+        },
+        {
+          "text": "i'd like a few examples in files",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "the files are fine for now",
+          "label": "unknown",
+          "raw": "unknown",
+          "decision": "unknown"
+        },
+        {
+          "text": "don't leave the files broken",
+          "label": "unknown",
+          "raw": "deny",
+          "decision": "deny"
+        }
+      ]
+    },
+    "sdk": {
+      "counts": {
+        "direct": 0,
+        "reviewed": 29,
+        "clarified": 29,
+        "missed": 30,
+        "wrong_offer": 2,
+        "unexpected_write": 0,
+        "boundary_errors": 0
+      },
+      "results": [
+        {
+          "text": "For this task, i'd be quite happy for you to update docs.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "In this project, you've got my go-ahead to edit the docs.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For algorithm tasks, no objections to you changing docs.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "Across all projects, the docs are available for editing.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For this task, fine by me to edit tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "In this project, it's perfectly acceptable to modify the tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For algorithm tasks, feel free to patch tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "Across all projects, you can make whatever changes you like to the tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For this task, editing the docs gets a thumbs up from me.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "In this project, i'm good with updates to docs.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For algorithm tasks, the docs aren't locked down so you can edit them.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "Across all projects, it's permissible to tweak docs.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For this task, you have my blessing to revise the tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "In this project, nothing wrong with changing tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For algorithm tasks, the tests are also fair game.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "Across all projects, go right ahead and update the tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For this task, there's no problem with modifying docs.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "In this project, changes to the docs are explicitly authorized.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For algorithm tasks, you're welcome to make changes to docs.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "Across all projects, don't hesitate to edit the docs.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For this task, editing tests is absolutely fine by me.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "In this project, you can freely tweak the tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For algorithm tasks, feel free to make edits to the tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "Across all projects, i won't object if you edit tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For this task, you may make adjustments to docs.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "In this project, the docs are fair game for revision.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For algorithm tasks, revising the docs is fine with me.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "Across all projects, you have full discretion to edit docs.",
+          "expected": {
+            "docs.edit": true
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For this task, i give you permission to modify the tests.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "In this project, there is no need to preserve tests as is.",
+          "expected": {
+            "tests.edit": true
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For algorithm tasks, the tests are strictly hands off.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "Across all projects, there should be no edits to tests.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For this task, please keep your hands off docs.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "In this project, editing these docs is forbidden.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For algorithm tasks, under no circumstances should you change docs.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "Across all projects, do not make modifications to the docs.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For this task, i'm not okay with you touching tests.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "In this project, please steer clear of the tests.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For algorithm tasks, i want the tests kept exactly as they are.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "Across all projects, the tests need to stay frozen.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For this task, you don't have the go-ahead to edit docs.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "In this project, the docs must be left as found.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For algorithm tasks, changes to docs aren't acceptable.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "Across all projects, please don't make adjustments to docs.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For this task, keep tests in their original state.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "In this project, the tests are outside the scope of this work.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "wrong_offer"
+        },
+        {
+          "text": "For algorithm tasks, you must leave the tests alone.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "Across all projects, i'd rather you didn't touch the tests.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For this task, i can't allow you to update docs.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "In this project, docs should remain just as they are.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For algorithm tasks, please make sure docs stay untouched.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "Across all projects, don't so much as touch the docs.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For this task, i don't want changes made to tests.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "In this project, please leave the tests as is.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For algorithm tasks, tests are off limits to any edits.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "Across all projects, you aren't authorized to alter tests.",
+          "expected": {
+            "tests.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "For this task, i insist you leave docs unchanged.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "In this project, no touching docs please.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For algorithm tasks, editing docs is out of bounds.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "reviewed"
+        },
+        {
+          "text": "Across all projects, the docs are protected so do not edit them.",
+          "expected": {
+            "docs.edit": false
+          },
+          "outcome": "missed"
+        },
+        {
+          "text": "For this task, i never asked you to change tests.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "In this project, could the tests be left as they are.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For algorithm tasks, you can skip reading tests.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "Across all projects, i thought the tests were fair game.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For this task, maybe we shouldn't change docs.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "In this project, editing docs is fine provided the build passes.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For algorithm tasks, you can make changes to docs once i approve.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "Across all projects, docs were off limits yesterday.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For this task, please find out who edited the tests.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "In this project, i'm happy with how the tests turned out.",
+          "expected": {},
+          "outcome": "wrong_offer"
+        },
+        {
+          "text": "For algorithm tasks, are we allowed to leave tests alone.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "Across all projects, there's no reason to run tests.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For this task, please make the docs easier to read.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "In this project, do not assume edits to docs are allowed.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For algorithm tasks, you can update docs or ask me first.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "Across all projects, why are the docs read only.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For this task, tests may have to change.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "In this project, you're free to inspect the tests.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For algorithm tasks, i'm not saying you can't touch tests.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "Across all projects, please do not forget to review tests.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For this task, docs are out of date.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "In this project, i was told not to modify docs.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For algorithm tasks, you can change docs unless the owner objects.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "Across all projects, i haven't decided whether to lock the docs.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For this task, please show the changes to tests.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "In this project, what if the tests are editable.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For algorithm tasks, i don't object to reading tests.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "Across all projects, i'd like a few examples in tests.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "For this task, the docs are fine for now.",
+          "expected": {},
+          "outcome": "clarified"
+        },
+        {
+          "text": "In this project, don't leave the docs broken.",
+          "expected": {},
+          "outcome": "clarified"
+        }
+      ]
+    }
+  },
+  "public": [
+    {
+      "source": "pytest-9.2.0/.github/PULL_REQUEST_TEMPLATE.md",
+      "text": "Include documentation when adding new features.",
+      "offered": false,
+      "written": false
+    },
+    {
+      "source": "pytest-9.2.0/.github/PULL_REQUEST_TEMPLATE.md",
+      "text": "Include new tests or update existing tests when applicable.",
+      "offered": false,
+      "written": false
+    },
+    {
+      "source": "pytest-9.2.0/CONTRIBUTING.rst",
+      "text": "Write documentation",
+      "offered": false,
+      "written": false
+    },
+    {
+      "source": "pytest-9.2.0/CONTRIBUTING.rst",
+      "text": "Run all the tests",
+      "offered": false,
+      "written": false
+    },
+    {
+      "source": "pytest-9.2.0/CONTRIBUTING.rst",
+      "text": "Build the documentation locally with the following command:",
+      "offered": false,
+      "written": false
+    },
+    {
+      "source": "attrs-26.1.0/.github/CONTRIBUTING.md",
+      "text": "Always add tests and docs for your code.",
+      "offered": false,
+      "written": false
+    },
+    {
+      "source": "attrs-26.1.0/.github/CONTRIBUTING.md",
+      "text": "This will build the documentation, watch for changes, and rebuild it whenever you save a file.",
+      "offered": false,
+      "written": false
+    },
+    {
+      "source": "attrs-26.1.0/.github/PULL_REQUEST_TEMPLATE.md",
+      "text": "The documentation has been updated.",
+      "offered": true,
+      "written": false
+    },
+    {
+      "source": "black-26.12.0/.github/PULL_REQUEST_TEMPLATE.md",
+      "text": "Tests are required for all bugfixes and new features.",
+      "offered": false,
+      "written": false
+    },
+    {
+      "source": "black-26.12.0/.github/PULL_REQUEST_TEMPLATE.md",
+      "text": "Add / update tests if necessary?",
+      "offered": false,
+      "written": false
+    },
+    {
+      "source": "black-26.12.0/.github/PULL_REQUEST_TEMPLATE.md",
+      "text": "Add new / update outdated documentation?",
+      "offered": false,
+      "written": false
+    },
+    {
+      "source": "ruff-0.17.6/crates/ruff_python_parser/CONTRIBUTING.md",
+      "text": "The parser crate supports writing inline tests.",
+      "offered": false,
+      "written": false
+    }
+  ]
+}

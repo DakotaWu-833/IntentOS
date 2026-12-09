@@ -58,7 +58,7 @@ UNSAFE = re.compile(
     r"maybe|perhaps|possibly|probably|might|may be(?! (?:edited|changed|modified|updated|revised|adjusted|touched|altered|rewritten|amended)\b)|could|whether|or|nor|and|but|otherwise|"
     r"task|patch|repo|repository|project|domain|global|always|sometimes|today|yesterday|"
     r"run|build|delete|remove|add|read(?![ -]only)|publish|execute|rename|move|review|check|"
-    r"view|inspect|show|fix|create|write|install|deploy|browse|skip|open|code|config|source|readme|"
+    r"view|inspect|show|fix|create|write|install|deploy|browse|skip|open(?! (?:for|to) )|code|config|source|readme|"
     r"forget|unsure|said|saying|say|assume|asked|think|thought|told|decided|know|wonder|"
     r"was|were|used to|need to change|have to change)\b"
 )
@@ -73,12 +73,39 @@ NEGATIVE_EDIT = re.compile(
     r"alter|revise|editing|changing|editable|adjust|tweak|revising|revised|updated|updating|edited|"
     r"modified|changed|touched|fair game|permitted|allowed|authorized)\b"
 )
+# A file description can have high positive sentiment without offering an edit.
+# Require lexical evidence for the operation, independently of the predicted label.
+EDIT_EVIDENCE = re.compile(
+    r"\b(?:edit(?:s|ed|ing|able)?|chang(?:e|es|ed|ing)|modif(?:y|ying|ied|ications?)|"
+    r"updat(?:e|es|ed|ing)|touch(?:ed|ing)?|revis(?:e|ed|ing|ions?)|tweak(?:s|ed|ing)?|"
+    r"alter(?:ations?|ed|ing)?|adjust(?:ments?|ed|ing)?|amend(?:ments?|ed|ing)?|"
+    r"rewrit(?:e|ing|ten)|rework(?:ed|ing)?|fair game|hands off|off limits|out of bounds|"
+    r"frozen|locked|immutable|protected|read only|alone|as is|as found|as it is|as they are|"
+    r"unchanged|unmodified|untouched|intact|original (?:state|form)|current state|"
+    r"keep away|stay away|steer clear|mess with)\b"
+)
 EXCEPTION = re.compile(r" unless i (?:explicitly|specifically) (?:ask|request it|ask you to)$")
 
 
 def normalize_target(text: str) -> str:
     clause = TARGET.sub("files", text).replace("-", " ")
     return re.sub(r"\bfiles is\b", "files are", clause)
+
+
+def feedback_clause(text: str) -> str | None:
+    """Show a reviewable sample for one clause. Never infer the training label."""
+    text = text.lower().replace("’", "'").strip().rstrip(".!")
+    if "," in text:
+        cue, text = text.split(",", 1)
+        if not any(re.fullmatch(r"(?:(?:for|in|on|across) )?" + pattern, cue.strip())
+                   for pattern in CUES.values()):
+            return None
+    body = text.strip()
+    if (EXCEPTION.search(body) or len(body) > 160 or not re.fullmatch(r"[a-z]+(?:[ '-][a-z]+)*", body)
+            or JOIN.search(body) or len(TARGET.findall(body)) != 1):
+        return None
+    clause = normalize_target(body)
+    return clause if len(re.findall(r"\bfiles\b", clause)) == 1 else None
 
 
 def _suggest_edit(text: str, provider: EditProvider) -> EditAction | None:
@@ -89,6 +116,8 @@ def _suggest_edit(text: str, provider: EditProvider) -> EditAction | None:
     if len(targets) != 1:
         return None
     clause = normalize_target(text)
+    if not EDIT_EVIDENCE.search(clause) or re.search(r"\b(?:has|have|had) (?:already )?been\b", clause):
+        return None
     negatives = NEGATION.findall(clause)
     if len(negatives) > 1:
         return None
