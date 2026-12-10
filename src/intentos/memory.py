@@ -1,5 +1,6 @@
 """Transactional event log. The host binds Identity before creating a session."""
 import json
+from collections.abc import Callable
 from contextlib import nullcontext
 from threading import RLock
 
@@ -8,8 +9,11 @@ from sqlalchemy import (JSON, Column, Integer, MetaData, String, Table, UniqueCo
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.pool import StaticPool
 
-from .compiler import EditProvider, ExplicitScope, ScopeProvider, compile_intent
-from .types import Context, Contract, EditProposal, Identity, Intent, Rule, Scope
+from .compiler import EditProvider, ExplicitScope, ScopeProvider, compile_intent, reference_value
+from .types import (Condition, Context, Contract, EditAction, EditProposal, Identity,
+                    Intent, ReviewBasis, Rule, Scope)
+
+EvidenceProvider = Callable[[Identity, Context, Condition], str | None]
 
 
 class RevisionConflict(ValueError):
@@ -36,7 +40,8 @@ def conditions(scope: Scope, context: Context) -> dict[str, str]:
 
 class ScopeMem:
     def __init__(self, url: str = "sqlite://", provider: ScopeProvider | None = None,
-                 *, edit_provider: EditProvider | None = None):
+                 *, edit_provider: EditProvider | None = None,
+                 evidence_provider: EvidenceProvider | None = None):
         options = {}
         if url in {"sqlite://", "sqlite:///:memory:"}:
             options = {"poolclass": StaticPool, "connect_args": {"check_same_thread": False}}
@@ -45,6 +50,7 @@ class ScopeMem:
         metadata.create_all(self.engine)
         self.provider = provider or ExplicitScope()
         self.edit_provider = edit_provider
+        self.evidence_provider = evidence_provider
 
     def compile(self, text: str, context: Context, *, scope_reply: str | None = None) -> Intent:
         return compile_intent(text, context, self.provider, scope_reply=scope_reply,
@@ -106,16 +112,91 @@ class ScopeMem:
                     return retry(duplicate)
             raise RevisionConflict("Concurrent update. Re-read the contract.") from exc
 
+    def _evidence(self, who, context, condition):
+        # The host returns a stable, non-secret ID for a verified observation.
+        # An unavailable provider cannot enable a task exception.
+        if self.evidence_provider is None:
+            return None
+        try:
+            value = self.evidence_provider(who, context, condition)
+        except Exception:
+            return None
+        if isinstance(value, str) and value.strip() == value and 0 < len(value) <= 128:
+            return value
+        return None
+
+    def _review_context(self, who, context, intent, expected, scope_reply):
+        ref = reference_value(intent.source) if self.edit_provider and scope_reply is None else None
+        if ref is None and intent.question and not intent.proposal:
+            return intent
+        with self._lock, self.engine.connect() as conn:
+            history = self._history(conn, who)
+        # Reconstruct the original precondition on retries. _append still checks
+        # the live revision and compares the entire payload on duplicate IDs.
+        if expected < 0 or expected > len(history):
+            raise RevisionConflict("Stale revision. Re-read the contract.")
+        history = history[:expected]
+        active = self._active(history)
+        applicable = [r for r in active.values()
+                      if all(getattr(context,k) == v for k,v in r.conditions.items())]
+        source = intent.source
+        reference_id = None
+        if ref is not None:
+            # Only the immediately preceding committed single-target correction
+            # in this project can supply a referent. Never search older turns.
+            last = history[-1]["payload"].get("intent") if history else None
+            if not last or not last.get("key") or last.get("scope") not in ("project","task"):
+                return Intent(source=source, question="Which files does 'them' refer to?")
+            target = max(active.values(), key=lambda r: r.id, default=None)
+            if (target not in applicable or target.intent.model_dump(mode="json") != last
+                    or any(r.intent.key == target.intent.key and r.intent.value != target.intent.value
+                           and r.intent.scope == Scope.DOMAIN for r in applicable)):
+                return Intent(source=source, question="Which files does 'them' refer to here?")
+            reference_id = target.id
+            scope = Scope.TASK
+            actions = (EditAction(key=target.intent.key, value=ref),)
+        else:
+            scope = intent.scope
+            actions = intent.proposal.actions if intent.proposal else intent.actions or (
+                EditAction(key=intent.key, value=intent.value),)
+        guards = {r.intent.key:r for r in applicable if r.intent.scope == Scope.PROJECT
+                  and r.intent.basis and r.intent.basis.condition}
+        guarded = [a for a in actions if a.key in guards]
+        if guarded and scope == Scope.PROJECT:
+            return Intent(source=source, question="Revoke the conditional project rule before replacing it.")
+        grant = next((a for a in guarded if a.value), None)
+        basis = ReviewBasis(reference_id=reference_id, revision=expected)
+        if grant and scope == Scope.TASK:
+            if len(actions) != 1:
+                return Intent(source=source, question="Review the conditional task exception separately.")
+            guard = guards[grant.key]
+            condition = guard.intent.basis.condition
+            evidence = self._evidence(who, context, condition)
+            if not evidence:
+                return Intent(source=source, question="Verified evidence is required before task approval.",
+                              basis=basis.model_copy(update={"condition":condition, "guard_id":guard.id}))
+            basis = basis.model_copy(update={"condition":condition, "guard_id":guard.id,
+                                             "evidence_id":evidence})
+        elif ref is None:
+            return intent
+        proposal = EditProposal(source=source, context=context, scope=scope, actions=actions,
+                                scope_reply=intent.scope_reply, basis=basis)
+        return Intent(source=source, scope=scope, scope_reply=intent.scope_reply, proposal=proposal,
+                      question="Confirm this task-only exception?" if basis.guard_id else
+                               "Confirm the referenced files and this task's permission?")
+
     def correct(self, who: Identity, context: Context, text: str, request_id: str, expected: int,
                 *, scope_reply: str | None = None, confirmation: EditProposal | None = None):
         intent = self.compile(text, context, scope_reply=scope_reply)
+        intent = self._review_context(who, context, intent, expected, scope_reply)
         if confirmation is not None:
             if intent.proposal is None or confirmation != intent.proposal:
                 raise RevisionConflict("Proposal changed. Review the correction again.")
             actions = intent.proposal.actions
             fields = {"actions": actions} if len(actions) == 2 else actions[0].model_dump()
             intent = Intent(source=intent.source, scope=intent.scope, scope_reply=intent.scope_reply,
-                            confirmed=True, requires_explicit_request=intent.proposal.requires_explicit_request,
+                            confirmed=True, basis=intent.proposal.basis,
+                            requires_explicit_request=intent.proposal.requires_explicit_request,
                             **fields)
         if intent.question:
             return intent, None
@@ -140,6 +221,19 @@ class ScopeMem:
         for key, candidates in grouped.items():
             # An existing task permission predating a protected project default
             # cannot count as the fresh explicit request named by that default.
+            gates = {r.id:r for r in candidates if r.intent.scope == Scope.PROJECT and
+                     r.intent.basis and r.intent.basis.condition}
+            def valid(rule):
+                basis = rule.intent.basis
+                if basis and basis.guard_id is not None:
+                    guard = gates.get(basis.guard_id)
+                    return bool(guard and guard.intent.basis.condition == basis.condition and
+                                basis.evidence_id and basis.evidence_id ==
+                                self._evidence(who, context, basis.condition))
+                return not (gates and rule.intent.scope == Scope.TASK and rule.intent.value)
+            candidates = [r for r in candidates if valid(r)]
+            if not candidates:
+                continue
             protected = max((r.id for r in candidates if r.intent.requires_explicit_request), default=0)
             if protected:
                 candidates = [r for r in candidates if not

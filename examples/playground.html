@@ -28,7 +28,16 @@
   section,details { background:white; border:1px solid var(--line); border-radius:16px; box-shadow:0 2px 5px #202e5d04 }
   section { padding:22px 24px }
   #editor { margin:16px 0 22px }
-  #lab { margin-top:18px; border-color:#d9d6f4; background:linear-gradient(112deg,#f2f0ff,#fff 66%); padding:17px 23px }
+  #reasoning { margin-top:18px; border-color:#cbc9eb; padding:18px 23px; background:linear-gradient(115deg,#f1f0ff,white 72%) }
+  #reasoning .row { flex-wrap:wrap }
+  #reasoning p { font-size:13px; margin-top:6px }
+  #reasoning select { border:1px solid #d9d9ed; background:white; border-radius:8px; padding:7px; color:var(--ink); font:inherit }
+  #reasoning label { font-size:13px; color:var(--muted); font-weight:500 }
+  #reasoning .step { font-size:12px; color:var(--accent); font-weight:650; padding-right:4px }
+  #taskTools { border-top:1px solid var(--line); padding-top:12px; margin-top:13px }
+  #taskTools code { color:var(--accent); font-weight:550 }
+  #beginGuard,#tryReference { color:var(--accent); border-color:#cecaee }
+  #lab { margin-top:14px; border-color:#d9d6f4; background:white; padding:17px 23px }
   #lab .row { flex-wrap:wrap }
   #lab h2 { display:flex; align-items:center; gap:9px }
   #lab p { margin-top:5px; font-size:13px }
@@ -112,11 +121,33 @@
 </style>
 <header><nav>
   <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>IntentOS <span id="status">连接中</span></div>
-  <a href="/docs" target="_blank" rel="noopener">API 文档 ↗</a>
+  <div class="options"><a href="/evaluation" target="_blank" rel="noopener">评测回放 ↗</a>　<a href="/docs" target="_blank" rel="noopener">API 文档 ↗</a></div>
 </nav></header>
 <main>
   <h1>指令试验台</h1>
   <p>用英文描述测试和文档的编辑规则，再切换任务，看看规则在哪里生效。</p>
+  <section id="reasoning" hidden>
+    <div class="row">
+      <h2>条件与指代 <span class="badge">仅模拟</span></h2>
+      <div class="options">
+        <button id="beginGuard"><span class="step">01</span> 条件禁改</button>
+        <button id="tryReference"><span class="step">02</span> 允许修改 them</button>
+        <button id="changeTask"><span class="step">03</span> 切换到新任务</button>
+      </div>
+    </div>
+    <p id="guide" role="status">先确认项目禁改，再试用含 them 的指令。模拟故障并确认本次例外后，切换任务查看原规则。</p>
+    <div class="row" id="taskTools">
+      <div class="options"><small>当前任务</small><code id="taskName">checkout / fix-42</code></div>
+      <div class="options">
+        <label for="evidence">模拟验证结果</label>
+        <select id="evidence">
+          <option value="">尚未验证</option>
+          <option value="implementation_broken">已验证实现故障</option>
+          <option value="tests_failing">已验证测试失败</option>
+        </select>
+      </div>
+    </div>
+  </section>
   <section id="lab" hidden>
     <div class="row">
       <h2>多轮学习 <span id="roundBadge" class="badge">基础模型</span></h2>
@@ -237,6 +268,25 @@ const examples = [
 ];
 const scopes = {task:"仅本次任务", project:"当前项目", domain:"当前领域", global:"全部项目"};
 let latest;
+let task = "current";
+const evidenceByTask = {current:null, next:null};
+const observation = {current:0, next:0};
+const guardText = "In this project, don't change the tests unless the existing implementation is broken, and even then ask me first.";
+const refText = "You can modify them for this task only.";
+const factLabel = {implementation_broken:"现有实现故障", tests_failing:"测试失败"};
+function taskState() {
+  el("taskName").textContent = "checkout / " + (task === "current" ? "fix-42" : "fix-43");
+  el("changeTask").lastChild.textContent = task === "current" ? " 切换到新任务" : " 返回原任务";
+  el("evidence").value = evidenceByTask[task] || "";
+  el("switcher").children[1].textContent = task === "current" ? "同项目新任务" : "同项目原任务";
+}
+function resetScenario() {
+  task = "current";
+  evidenceByTask.current = evidenceByTask.next = null;
+  observation.current = observation.next = 0;
+  taskState();
+  el("guide").textContent = "先确认项目禁改，再试用含 them 的指令。模拟故障并确认本次例外后，切换任务查看原规则。";
+}
 let turns = [];
 let snapshots = [];
 const continuous = () => el("continuous").checked;
@@ -247,7 +297,7 @@ function showHistory() {
   el("turns").replaceChildren();
   for (const turn of turns) {
     const li = document.createElement("li");
-    li.textContent = turn.text + (turn.scope_reply ? " · " + turn.scope_reply : "") + (turn.confirmation ? " · 已确认" : "");
+    li.textContent = (turn.task === "next" ? "fix-43 · " : "fix-42 · ") + turn.text + (turn.scope_reply ? " · " + turn.scope_reply : "") + (turn.confirmation ? " · 已确认" : "");
     el("turns").append(li);
   }
 }
@@ -264,7 +314,7 @@ const activeRounds = [];
 const demonstrations = [
   {text:"i veto edits to files",label:"deny",test:"For this task, I veto updates to the docs."},
   {text:"editing files gets my vote of confidence",label:"allow",test:"In this project, changing tests gets my vote of confidence."},
-  {text:"i put a hold on edits to files",label:"deny",test:"For this patch, I put a hold on edits to tests."}
+  {text:"editing files gets my vote of disapproval",label:"deny",test:"For this patch, Editing tests gets my vote of disapproval."}
 ];
 const labels = {allow:"允许修改", deny:"禁止修改", unknown:"需要澄清"};
 let trial = null;
@@ -529,7 +579,10 @@ function render(button) {
   for (const [key, title, icon] of [["tests.edit", "测试文件", "<>"], ["docs.edit", "项目文档", "Aa"]]) {
     const rule = contract.rules[key];
     const label = contract.conflicts.includes(key) ? "规则冲突" : rule ? (rule.intent.value ? "允许修改" : "禁止修改") : "无规则";
-    item("rules", icon, title, rule ? scopes[rule.intent.scope] + (rule.intent.requires_explicit_request ? " · 等待本次明确授权" : " · " + key) : key,
+    const basis = rule?.intent.basis;
+    const detail = basis?.condition ? " · " + factLabel[basis.condition] + (basis.guard_id ? " · 已确认例外" : " · 需验证并审批")
+      : rule?.intent.requires_explicit_request ? " · 等待本次明确授权" : " · " + key;
+    item("rules", icon, title, rule ? scopes[rule.intent.scope] + detail : key,
          label, rule ? (rule.intent.value ? "allow" : "deny") : "");
   }
   for (const [path, check] of Object.entries(checks)) {
@@ -545,14 +598,17 @@ function render(button) {
   el("json").textContent = JSON.stringify({models:latest.models, learning_round:latest.learning_round, intent:latest.intent, revision:latest.revision, ...view}, null, 2);
 }
 
-async function run(scope_reply = null, confirmation = null) {
-  const text = el("text").value.trim();
+async function run(scope_reply = null, confirmation = null, inspect = false) {
+  const text = inspect ? "Inspect task context" : el("text").value.trim();
+  if (!inspect && !el("reasoning").hidden && /^(?:now )?start a new task[.!]?$/i.test(text)) {
+    return switchTask("next");
+  }
   if (!text) return el("text").focus();
-  if (turns.length >= 20) {
+  if (turns.length >= 20 && !inspect) {
     el("mode").textContent = "已达到本轮 20 条上限，请撤回或清空后继续。";
     return;
   }
-  const turn = {text, scope_reply, confirmation};
+  const turn = {text, scope_reply, confirmation, task, evidence:evidenceByTask[task], observation:observation[task]};
   const request = ++requestNumber;
   el("mode").textContent = "正在解析…";
   el("review").hidden = true;
@@ -560,7 +616,13 @@ async function run(scope_reply = null, confirmation = null) {
   el("run").disabled = true;
   try {
     const payload = {text, scope_reply};
-    if (turns.length) payload.history = turns;
+    if (!el("reasoning").hidden) {
+      const other = task === "current" ? "next" : "current";
+      Object.assign(payload, {task, evidence:turn.evidence, observation:turn.observation, inspect_only:inspect,
+        other_observation:observation[other], other_evidence:evidenceByTask[other]});
+    }
+    if (turns.length) payload.history = el("reasoning").hidden ?
+      turns.map(({text, scope_reply, confirmation}) => ({text, scope_reply, confirmation})) : turns;
     if (activeRounds.length) payload.rounds = batches();
     if (confirmation) payload.confirmation = confirmation;
     const response = await fetch("/preview", {
@@ -571,7 +633,9 @@ async function run(scope_reply = null, confirmation = null) {
     if (request !== requestNumber) return;
     latest = data;
     showSample(data);
-    const current = data.models?.edit === "english-edit-v0.7";
+    const modern = data.models?.edit === "english-edit-v0.8";
+    const current = modern || data.models?.edit === "english-edit-v0.7";
+    el("reasoning").hidden = !modern;
     const legacy = !current && data.models?.edit !== "english-edit-v0.6";
     el("lab").hidden = el("trainHere").hidden = !current;
     el("status").textContent = "本地运行 · v" + (current ? data.version : legacy ? (data.models ? "0.5.0" : "0.4.0") : "0.6.0");
@@ -581,7 +645,20 @@ async function run(scope_reply = null, confirmation = null) {
       snapshots.push(data);
       showHistory();
     }
+    if (data.inspection) {
+      el("mode").textContent = "正在查看此任务的生效规则 · 本次未写入";
+      el("notice").hidden = true;
+      el("results").hidden = el("output").hidden = false;
+      render(el("switcher").firstElementChild);
+      return;
+    }
     const proposal = data.intent.proposal;
+    const basis = proposal?.basis || data.intent.basis;
+    if (data.intent.confirmed && basis?.condition && continuous()) {
+      el("guide").textContent = basis.guard_id
+        ? "本任务已获例外。切换到另一个任务，或将验证结果改回「尚未验证」，检查项目禁改是否恢复。"
+        : "项目禁改已生效。点击「允许修改 them」，先查看没有验证结果时会发生什么。";
+    }
     el("mode").textContent = data.intent.confirmed ? "已按你确认的模型建议应用 · 仅模拟文件修改"
       : proposal ? "英文权限模型 · 等待确认"
       : data.intent.question ? "暂未应用本条指令" : "明确指令 · 已应用到临时记忆";
@@ -592,6 +669,14 @@ async function run(scope_reply = null, confirmation = null) {
         ? "这条指令适用于哪里？请选择范围。"
         : "需要澄清，暂未写入。请用同一范围下的明确指令重试。 " + data.intent.question;
       el("answers").hidden = !data.intent.accepts_scope_reply;
+      const projectOnly = data.intent.question.startsWith("Should this conditional prohibition");
+      for (const b of el("answers").children) b.hidden = projectOnly && b.dataset.reply !== "This project";
+      if (projectOnly) el("question").textContent = "这条条件禁改规则应适用于当前项目吗？";
+      if (data.intent.question.includes("does 'them'")) el("question").textContent = "无法确定 them 指的是哪类文件。请明确写出 tests 或 docs。";
+      if (basis?.guard_id && !proposal) {
+        el("question").textContent = "项目禁改仍然有效。需要先验证「" + factLabel[basis.condition] + "」，再单独批准本次任务。";
+        el("guide").textContent = "在「模拟验证结果」选择对应故障，系统会重新检查。其他故障无法解锁此规则。";
+      }
       if (data.intent.suggested_scope) {
         el("question").textContent = "模型推测的范围是“" + scopes[data.intent.suggested_scope] + "”。请用明确的范围重新表述，暂未写入。";
       }
@@ -603,6 +688,15 @@ async function run(scope_reply = null, confirmation = null) {
           const target = proposal.actions[0].key === "docs.edit" ? "项目文档" : "测试文件";
           el("question").textContent = "当前项目默认禁止修改" + target + "，只有后续明确授权的任务可以例外。" +
             (target === "测试文件" ? "\n勾选「连续试验」后确认，再点「本次授权」，可比较当前任务和同项目新任务。" : "");
+        }
+        if (basis?.condition && !basis.guard_id) {
+          el("question").textContent = "当前项目 · " + summary + "。\n仅在已验证「" + factLabel[basis.condition]
+            + "」且你另行确认后，才可为单个任务放行。确认此处只会建立禁改规则。";
+        } else if (basis) {
+          const target = proposal.actions[0].key === "tests.edit" ? "测试文件" : "项目文档";
+          el("question").textContent = (basis.reference_id ? "them 指向上一条规则中的" + target + "。\n" : "") +
+            (basis.guard_id ? "已模拟验证「" + factLabel[basis.condition] + "」。仍需你单独批准。\n" : "") +
+            "仅本次任务 · " + summary + "。";
         }
         el("review").hidden = false;
       }
@@ -633,6 +727,33 @@ async function run(scope_reply = null, confirmation = null) {
   }
 }
 
+function scenario(text) {
+  el("continuous").checked = true;
+  showHistory();
+  select("examples",null);
+  el("text").value = text;
+  run();
+}
+function switchTask(destination) {
+  task = destination;
+  taskState();
+  clearView();
+  el("guide").textContent = "已切换到 " + el("taskName").textContent + "。本页保留项目规则，每个任务的授权和模拟验证结果独立。";
+  el("text").value = "";
+  select("examples",null);
+  return run(null,null,true);
+}
+el("beginGuard").onclick = () => scenario(guardText);
+el("tryReference").onclick = () => scenario(refText);
+el("changeTask").onclick = () => switchTask(task === "current" ? "next" : "current");
+el("evidence").onchange = () => {
+  evidenceByTask[task] = el("evidence").value || null;
+  observation[task]++;
+  const retry = (latest?.intent?.basis?.guard_id || latest?.intent?.proposal?.basis?.guard_id) && latest.intent.question && el("text").value.trim() === latest.intent.source;
+  clearView();
+  el("guide").textContent = "已更新模拟验证结果。更换或撤回验证结果后，之前的例外失效。";
+  run(null,null,!retry);
+};
 Array.from(el("examples").children).forEach((button, i) => {
   button.onclick = () => {
     select("examples", button);
@@ -655,6 +776,7 @@ el("rewrite").onclick = () => { clearView(); el("text").focus(); el("text").sele
 el("continuous").onchange = el("reset").onclick = event => {
   turns = [];
   snapshots = [];
+  resetScenario();
   clearView();
   el("mode").textContent = continuous() ? "从下一条指令开始连续试验。关闭后清空本页记录。" : "已切换到独立试跑。";
   if (event.target === el("continuous") && continuous() && el("text").value === examples[0]) run();
@@ -665,6 +787,10 @@ el("undo").onclick = () => {
   clearView();
   select("examples", null);
   if (!turns.length) return;
+  if (!el("reasoning").hidden) {
+    el("text").value = turns.at(-1).text;
+    return run(null,null,true);
+  }
   latest = snapshots.at(-1);
   showSample(latest);
   el("text").value = turns.at(-1).text;

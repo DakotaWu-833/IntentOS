@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.8.0 — English permission learning and conditional task approvals
+
+A project prohibition can now require a verified implementation failure or failing tests and a separate approval for each task exception. The playground demonstrates reference resolution, evidence withdrawal and task switching. Local learning trials now check 1,098 fixed cases and earlier accepted labels.
+
+Ten rounds mined 30,000 distinct English examples. The selected seventh round used 28,200. On 90 authored cases raw correctness rose from 65 to 75 and correct SDK suggestions rose from 32 to 43. Three wrong first-pass suggestions now prompt clarification. The updated compiler still missed 17 of 60 valid permissions. [Methods, evidence and limitations](research/SEMANTICS.md).
+
 ## v0.7.0 — Multi-round learning and a smaller English model
 
 The playground can now learn from explicitly labeled clauses over up to five local rounds. Each candidate must improve the new labels, fit all of them and preserve prior decisions across 324 regression cases and earlier labels. Review a trial, test a paraphrase, roll back, or export the rounds for later revalidation. Trials leave shared weights and stored rules unchanged.

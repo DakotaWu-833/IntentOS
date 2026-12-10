@@ -9,6 +9,8 @@
 | 0.5 — Reviewed edit proposals | Trained portable and LoRA classifiers, opt-in SDK and REST review, ephemeral multi-turn playground and replay checks. |
 | 0.6 — English generalization | Expanded portable and LoRA training, audited suggestions, project exceptions, opt-in local labels and offline retraining. |
 | 0.7 — Multi-round learning | Mined examples, two trained teachers, a smaller distilled classifier, first-pass and post-fix results, local opt-in trials with regression checks, export, replay and rollback. |
+| 0.8 — Conditional task approvals | Ten rounds of mining, first and regression replays, host evidence, single-target references and fresh approvals. |
+| Next — Chinese pilot | Measure Chinese task and project corrections on reserved phrases, including negation, reported permission and the cost of clarification. |
 | Next — Generalization | Independently annotated developer feedback, cross-project blind test, broader permissions, implicit and mixed scopes, clarification utility, calibrated abstention. |
 | Next — Deployment | Postgres integration under concurrency, trusted host authentication, access boundaries, governed tool runner, tracing and cost measurements. |
 

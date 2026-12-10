@@ -113,17 +113,26 @@ REST clients send the returned `intent.proposal` object as `confirmation` on the
 
 ### Project exceptions and local feedback
 
-Try **项目例外** with **连续试验** enabled. Confirm “In this project, don't edit tests unless I explicitly ask.” Then select **本次授权** and compare the current task with a new task in the same project. Only a later task permission overrides this project default. The SDK exposes `requires_explicit_request` on the proposal and saved intent. Other conditions still need clarification.
+Try **项目例外** with **连续试验** enabled. Confirm “In this project, don't edit tests unless I explicitly ask.” Then select **本次授权** and compare the current task with a new task in the same project. Only a later task permission overrides this project default. The SDK exposes `requires_explicit_request` on the proposal and saved intent. For a project condition backed by a host check, try the following example.
+
+### Try a conditional task approval
+
+1. Click **01 条件禁改**, then **确认并应用**. The project now prohibits editing tests unless the implementation is verified broken and you separately approve an exception.
+2. Click **02 允许修改 them**. Without a matching observation, the default holds. Under **模拟验证结果** choose **已验证实现故障**. Check the referenced target and click **确认并应用**.
+3. Click **03 切换到新任务**. The project prohibition still applies to the new task. Return to the original task and choose **尚未验证**. Selecting the same fault again requires fresh approval.
+4. Click **评测回放** to inspect 90 recorded decisions without changing your session. Click **清空** before trying the local training examples below.
+
+The playground simulates checks and file changes. For the trusted host evidence interface, model metrics and reproduction commands see [v0.8 methods](research/SEMANTICS.md).
 
 ### Try multiple learning rounds
 
-If the default port is in use, run `python -m uvicorn examples.playground:app --host 127.0.0.1 --port 8769` and open [the alternate playground](http://127.0.0.1:8769/). Look for **本地运行 · v0.7.0**.
+If the default port is in use, run `python -m uvicorn examples.playground:app --host 127.0.0.1 --port 8769` and open [the alternate playground](http://127.0.0.1:8769/). Look for **本地运行 · v0.8.0**.
 
 1. Select **试跑示例训练**. Review the before and after decisions, then click **试用本轮**. The playground tests a different wording, “For this task, I veto updates to the docs.” Expect a proposed task prohibition.
 2. Select **试跑第二组示例** and **试用本轮**. A new sentence about changing tests should produce a project permission. You can leave both suggestions unconfirmed.
-3. Select **试跑回归拦截示例**. The third example fits its label but worsens three existing decisions. The second round stays active. Select **退回上一轮** to see the project sentence prompt for clarification again.
+3. Select **试跑回归拦截示例**. The third example fits its label but worsens one existing decision. The second round stays active. Select **退回上一轮** to see the project sentence prompt for clarification again.
 
-To teach your own expression, run a single English instruction mentioning tests or docs. Expand **训练反馈**, review the normalized clause, choose its meaning, opt in and select **收录本条**. Click **用我的标注训练** to compare results. Each trial checks up to 24 samples against 324 fixed cases and all earlier accepted labels. A tab can try up to five accepted rounds. Clear any confirmed **连续试验** history before switching models.
+To teach your own expression, run a single English instruction mentioning tests or docs. Expand **训练反馈**, review the normalized clause, choose its meaning, opt in and select **收录本条**. Click **用我的标注训练** to compare results. Each trial checks up to 24 samples against 1,098 fixed cases and all earlier accepted labels. A tab can try up to five accepted rounds. Clear any confirmed **连续试验** history before switching models.
 
 Only **试用本轮** changes the suggestions in this tab after a successful trial. Confirming a permission never opts a sample into training. Refreshing clears labels and restores the bundled model. Use **导出已试用轮次** before refreshing to keep a copy. **导入学习记录** shows the samples for review and reruns the checks after confirmation. These local JSON files contain plaintext clauses. Keep them private.
 
