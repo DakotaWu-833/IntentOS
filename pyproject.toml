@@ -22,7 +22,7 @@ intentos = "intentos.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-intentos = ["english_edit.json"]
+intentos = ["english_edit.json", "chinese_edit.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
