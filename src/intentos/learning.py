@@ -44,14 +44,14 @@ def decision(model, clause):
     return "unknown"
 
 
-def _steps(base, rows):
+def _steps(base, rows, common):
     # Copy-on-write sparse updates. Only learn local multiword features. Sharing
     # isolated words across all inputs causes unrelated permissions to flip.
     candidate = copy(base)
     candidate.weights = base.weights.copy()
     encoded = []
     for text, label in rows:
-        counts = Counter(t for t in base.encode(text) if " " in t and t not in {"< files", "files >"})
+        counts = Counter(t for t in base.encode(text) if " " in t and t not in common)
         encoded.append((text, LABELS.index(label), counts))
     for epoch in range(1, 33):
         for text, label, counts in encoded:
@@ -73,6 +73,8 @@ class LocalTrainer:
         if not self.checks:
             raise ValueError("Provide independent regression checks.")
         self.reserved = {key(t) for t, _ in self.checks} | {key(t) for t in reserved}
+        frequency = Counter(token for t, _ in self.checks for token in set(model.encode(t)))
+        self.common = {token for token, count in frequency.items() if count >= 12} | {"< files", "files >"}
         self.baseline = tuple(decision(model, t) for t, _ in self.checks)
 
     def replay(self, rounds: tuple[Batch, ...]):
@@ -99,7 +101,7 @@ class LocalTrainer:
                           checks=len(reference), regressions=0, accepted=False, reason="no_gain",
                           predictions=[dict(before=b, after=b, expected=y) for b,y in zip(before, truth)])
             if old_count < len(rows):
-                for epoch, trial in _steps(model, rows):
+                for epoch, trial in _steps(model, rows, self.common):
                     after = [decision(trial, t) for t, _ in rows]
                     report.update(epochs=epoch, after=sum(a == b for a,b in zip(after, truth)),
                                   predictions=[dict(before=b, after=a, expected=y)

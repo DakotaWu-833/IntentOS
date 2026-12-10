@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RESEARCH = ROOT / "research"
 A = {"samples":[{"text":"i veto edits to files", "label":"deny", "consent":True}]}
 B = {"samples":[{"text":"editing files gets my vote of confidence", "label":"allow", "consent":True}]}
-C = {"samples":[{"text":"i put a hold on edits to files", "label":"deny", "consent":True}]}
+C = {"samples":[{"text":"editing files gets my vote of disapproval", "label":"deny", "consent":True}]}
 TEXT = "For this task, I veto updates to the docs."
 
 
@@ -31,7 +31,7 @@ def test_independent_rounds_fit_related_phrases_and_reject_forgetting(playground
     base = json.dumps(trainer.base.weights, sort_keys=True)
     a, b, c = map(Batch.model_validate, (A, B, C))
     first, first_report = trainer.replay((a,))
-    assert first_report[0]["accepted"] and first_report[0]["checks"] == 324
+    assert first_report[0]["accepted"] and first_report[0]["checks"] == 1098
     assert first_report[0]["before"] == 0 and first_report[0]["after"] == 1
     assert decision(first, "i veto updates to the files") == "deny"
     second, reports = trainer.replay((a,b))

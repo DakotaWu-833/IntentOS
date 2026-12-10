@@ -2,7 +2,7 @@
 import re
 from typing import Protocol
 
-from .types import Context, EditAction, EditProposal, Intent, Scope
+from .types import Context, EditAction, EditProposal, Intent, ReviewBasis, Scope
 
 
 class EditProvider(Protocol):
@@ -65,6 +65,7 @@ UNSAFE = re.compile(
     r"was|were|used to|need to change|have to change|already|previously|earlier|"
     r"you made|we made|you did|we did|have made|had made|did make|turned out|"
     r"nothing (?:prevents|stops|prohibits)|no reason to|not object|not opposed|"
+    r"recall|remember|stand in (?:the|your) way|(?:i|we|you|they|he|she) kept|glad we|glad you|"
     r"withdrawing|withdraw|revoking|revoke|tell me|explain why)\b"
 )
 NEGATION = re.compile(r"\b(?:not|never|no|cannot|avoid|without|forbid)\b|n't\b")
@@ -146,6 +147,57 @@ def _reply_cue(reply: str) -> str:
     return qualified[1] if qualified else cue
 
 
+# Full matches keep conditions intact. No evidence is inferred from user text.
+_CONDITIONAL = re.compile(
+    r"(?:(?P<scope>(?:in|for) this (?:project|repo|repository)),\s*)?"
+    r"(?:please )?(?:do not|don't|never) (?:change|edit|modify|touch|update) "
+    r"(?:(?:the|my) )?(?P<target>tests?|test files|docs|documentation) unless "
+    r"(?P<fact>(?:the )?(?:(?:existing|current) )?implementation is broken|(?:the )?tests (?:are failing|fail))"
+    r",? (?:and |but )?(?:even then )?(?:ask me first|get my approval first|ask for my approval first)"
+)
+_REFERENCE = re.compile(
+    r"(?:(?P<prefix>for this (?:task|patch)(?: only)?),\s*)?"
+    r"(?P<verb>you (?:may|can)|do not|don't|never) (?:edit|modify|change|update|touch) them"
+    r"(?P<suffix> for this (?:task|patch)(?: only)?| just this once)?"
+)
+_PROJECT_DENIAL = re.compile(
+    r"(?:please )?(?:never|don't|do not) (?:change|edit|modify|touch|update) "
+    r"(?:(?:the|my) )?(?P<target>tests?|test files|docs|documentation) in this (?:project|repo|repository)"
+)
+
+
+def reference_value(text: str) -> bool | None:
+    match = _REFERENCE.fullmatch(text.lower().replace("’", "'").strip().rstrip(".!"))
+    if match and bool(match["prefix"]) != bool(match["suffix"]):
+        return match["verb"].startswith("you ")
+    return None
+
+
+def _project_review(raw, context, reply):
+    normalized = raw.lower().replace("’", "'").rstrip(".!")
+    guarded = _CONDITIONAL.fullmatch(normalized)
+    match = guarded or _PROJECT_DENIAL.fullmatch(normalized)
+    if not match:
+        return None
+    implicit = guarded and not guarded["scope"]
+    if implicit and (not reply or _reply_cue(reply) not in
+                     {"project", "this project", "this repo", "this repository", "in this project", "for this project"}):
+        return Intent(source=raw, question="Should this conditional prohibition apply to this project?",
+                      accepts_scope_reply=True)
+    if not implicit and reply is not None:
+        return Intent(source=raw, question="The project scope was already specified.")
+    basis = None
+    if guarded:
+        condition = "implementation_broken" if "implementation" in guarded["fact"] else "tests_failing"
+        basis = ReviewBasis(condition=condition)
+    key = "tests.edit" if match["target"].startswith("test") else "docs.edit"
+    proposal = EditProposal(source=raw, context=context, scope=Scope.PROJECT,
+                            actions=(EditAction(key=key, value=False),), scope_reply=reply,
+                            requires_explicit_request=bool(guarded), basis=basis)
+    return Intent(source=raw, scope=Scope.PROJECT, scope_reply=reply, proposal=proposal,
+                  question="Confirm this project prohibition and any conditions on exceptions?")
+
+
 def compile_intent(text: str, context: Context, provider: ScopeProvider,
                    *, scope_reply: str | None = None,
                    edit_provider: EditProvider | None = None) -> Intent:
@@ -155,6 +207,10 @@ def compile_intent(text: str, context: Context, provider: ScopeProvider,
     reply = scope_reply.strip() if scope_reply is not None else None
     if reply is not None and not 0 < len(reply) <= 256:
         raise ValueError("A scope reply must contain 1 to 256 characters.")
+    if edit_provider is not None:
+        special = _project_review(raw, context, reply)
+        if special:
+            return special
     pieces = JOIN.split(raw.lower().replace("’", "'"))
     compound = len(pieces) > 1
     if "?" in raw:

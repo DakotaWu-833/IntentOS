@@ -42,8 +42,15 @@ jobs:
           cmp research/data/refinement/mined.tsv /tmp/refine/mined.tsv
           diff -u research/results/stages-v0.7.json /tmp/refine/stages.json
           python research/distill.py --data research/data/refinement --teacher /tmp/refine/mined/english_edit.json --out /tmp/students
-          cmp src/intentos/english_edit.json /tmp/students/student-4.json
+          cmp models/english-edit-v0.7/english_edit.json /tmp/students/student-4.json
           diff -u research/results/students-v0.7.json /tmp/students/students.json
           python research/refinement_replay.py > /tmp/refinement.json
           diff -u research/results/refinement-regression-v0.7.json /tmp/refinement.json
+      - name: Reproduce v0.8 mining, model selection and evaluation
+        run: |
+          python research/train_semantics.py --out /tmp/semantic-model
+          cmp src/intentos/english_edit.json /tmp/semantic-model/english_edit.json
+          diff -u research/results/rounds-v0.8.json /tmp/semantic-model/rounds.json
+          python research/semantics_replay.py > /tmp/semantic-replay.json
+          diff -u research/results/semantics-regression-v0.8.json /tmp/semantic-replay.json
       - run: intentos demo
