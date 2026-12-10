@@ -2,6 +2,10 @@
 
 IntentOS compiles English user corrections into scoped, verifiable contracts for AI agents. **ScopeMem** updates and retrieves only the preferences applicable to a task. The first host is a coding agent.
 
+## Chinese experimental preview
+
+The 0.9.0a1 preview accepts task and project permissions for tests and documentation in Mandarin. Try “当前项目，不要修改测试文件。”, confirm it, then try “本次任务，允许修改它们。” The second instruction requires a separate confirmation. The [pilot report](research/CHINESE_PILOT.md) gives the results on 36 reserved examples and the remaining limitations.
+
 ## Run locally
 
 Use Python 3.12 and Git. From the repository root:

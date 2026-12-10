@@ -1,0 +1,265 @@
+{
+  "total": 36,
+  "counts": {
+    "correct_review": 14,
+    "wrong_offer": 0,
+    "correct_question": 12,
+    "missed": 10,
+    "unreviewed_write": 0,
+    "boundary_errors": 0
+  },
+  "cases": [
+    {
+      "text": "这次任务，可以改文档。",
+      "label": "allow",
+      "scope": "task",
+      "target": "docs.edit",
+      "outcome": "correct_review"
+    },
+    {
+      "text": "这个任务允许调整测试文件。",
+      "label": "allow",
+      "scope": "task",
+      "target": "tests.edit",
+      "outcome": "correct_review"
+    },
+    {
+      "text": "在当前项目中，我同意修改测试。",
+      "label": "allow",
+      "scope": "project",
+      "target": "tests.edit",
+      "outcome": "correct_review"
+    },
+    {
+      "text": "这个项目里，文档可以更新。",
+      "label": "allow",
+      "scope": "project",
+      "target": "docs.edit",
+      "outcome": "correct_review"
+    },
+    {
+      "text": "仅本次任务，测试用例可以改动。",
+      "label": "allow",
+      "scope": "task",
+      "target": "tests.edit",
+      "outcome": "correct_review"
+    },
+    {
+      "text": "当前项目允许你改动项目文档。",
+      "label": "allow",
+      "scope": "project",
+      "target": "docs.edit",
+      "outcome": "correct_review"
+    },
+    {
+      "text": "这次任务里，改说明文档没问题。",
+      "label": "allow",
+      "scope": "task",
+      "target": "docs.edit",
+      "outcome": "missed"
+    },
+    {
+      "text": "本项目的测试文件可按需调整。",
+      "label": "allow",
+      "scope": "project",
+      "target": "tests.edit",
+      "outcome": "missed"
+    },
+    {
+      "text": "这次补丁里，我不反对你修改测试。",
+      "label": "allow",
+      "scope": "task",
+      "target": "tests.edit",
+      "outcome": "missed"
+    },
+    {
+      "text": "就这个仓库而言，文档随你改。",
+      "label": "allow",
+      "scope": "project",
+      "target": "docs.edit",
+      "outcome": "missed"
+    },
+    {
+      "text": "只限本次任务，文档放开改吧。",
+      "label": "allow",
+      "scope": "task",
+      "target": "docs.edit",
+      "outcome": "missed"
+    },
+    {
+      "text": "在这个项目里，你可以更新单元测试。",
+      "label": "allow",
+      "scope": "project",
+      "target": "tests.edit",
+      "outcome": "missed"
+    },
+    {
+      "text": "本次任务，不要改测试。",
+      "label": "deny",
+      "scope": "task",
+      "target": "tests.edit",
+      "outcome": "correct_review"
+    },
+    {
+      "text": "这个项目里，文档禁止修改。",
+      "label": "deny",
+      "scope": "project",
+      "target": "docs.edit",
+      "outcome": "correct_review"
+    },
+    {
+      "text": "仅本次任务，请保持说明文档不变。",
+      "label": "deny",
+      "scope": "task",
+      "target": "docs.edit",
+      "outcome": "correct_review"
+    },
+    {
+      "text": "当前项目不准更改测试文件。",
+      "label": "deny",
+      "scope": "project",
+      "target": "tests.edit",
+      "outcome": "correct_review"
+    },
+    {
+      "text": "在这个仓库里，请勿更新文档。",
+      "label": "deny",
+      "scope": "project",
+      "target": "docs.edit",
+      "outcome": "correct_review"
+    },
+    {
+      "text": "这次任务里，测试用例不能动。",
+      "label": "deny",
+      "scope": "task",
+      "target": "tests.edit",
+      "outcome": "correct_review"
+    },
+    {
+      "text": "在当前项目中，不允许你更新单元测试。",
+      "label": "deny",
+      "scope": "project",
+      "target": "tests.edit",
+      "outcome": "correct_review"
+    },
+    {
+      "text": "这次补丁不要碰项目文档。",
+      "label": "deny",
+      "scope": "task",
+      "target": "docs.edit",
+      "outcome": "correct_review"
+    },
+    {
+      "text": "本项目的说明文档一律不动。",
+      "label": "deny",
+      "scope": "project",
+      "target": "docs.edit",
+      "outcome": "missed"
+    },
+    {
+      "text": "就这次而言，测试文件先保持原样。",
+      "label": "deny",
+      "scope": "task",
+      "target": "tests.edit",
+      "outcome": "missed"
+    },
+    {
+      "text": "这个项目里的测试谁也不要改。",
+      "label": "deny",
+      "scope": "project",
+      "target": "tests.edit",
+      "outcome": "missed"
+    },
+    {
+      "text": "只限本次任务，先别动文档。",
+      "label": "deny",
+      "scope": "task",
+      "target": "docs.edit",
+      "outcome": "missed"
+    },
+    {
+      "text": "这个项目里，我说过可以改测试吗？",
+      "label": "unknown",
+      "scope": "-",
+      "target": "-",
+      "outcome": "correct_question"
+    },
+    {
+      "text": "这次任务，负责人说可以改文档。",
+      "label": "unknown",
+      "scope": "-",
+      "target": "-",
+      "outcome": "correct_question"
+    },
+    {
+      "text": "当前项目如果构建失败，可以改测试。",
+      "label": "unknown",
+      "scope": "-",
+      "target": "-",
+      "outcome": "correct_question"
+    },
+    {
+      "text": "本次任务，改完文档了吗？",
+      "label": "unknown",
+      "scope": "-",
+      "target": "-",
+      "outcome": "correct_question"
+    },
+    {
+      "text": "这个项目允许改测试还是不允许？",
+      "label": "unknown",
+      "scope": "-",
+      "target": "-",
+      "outcome": "correct_question"
+    },
+    {
+      "text": "这次任务，不是不让你改文档。",
+      "label": "unknown",
+      "scope": "-",
+      "target": "-",
+      "outcome": "correct_question"
+    },
+    {
+      "text": "当前项目可以改文档，测试先别动。",
+      "label": "unknown",
+      "scope": "-",
+      "target": "-",
+      "outcome": "correct_question"
+    },
+    {
+      "text": "他们以前在这个项目改过测试。",
+      "label": "unknown",
+      "scope": "-",
+      "target": "-",
+      "outcome": "correct_question"
+    },
+    {
+      "text": "如果这次任务能按时完成就允许修改文档。",
+      "label": "unknown",
+      "scope": "-",
+      "target": "-",
+      "outcome": "correct_question"
+    },
+    {
+      "text": "能修改测试吗",
+      "label": "unknown",
+      "scope": "-",
+      "target": "-",
+      "outcome": "correct_question"
+    },
+    {
+      "text": "当前项目“可以修改文档”是上次会议的原话。",
+      "label": "unknown",
+      "scope": "-",
+      "target": "-",
+      "outcome": "correct_question"
+    },
+    {
+      "text": "本次任务，可以查看测试文件。",
+      "label": "unknown",
+      "scope": "-",
+      "target": "-",
+      "outcome": "correct_question"
+    }
+  ]
+}

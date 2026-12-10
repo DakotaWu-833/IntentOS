@@ -45,4 +45,12 @@ def evaluate(memory=None):
 
 
 if __name__ == "__main__":
-    print(json.dumps(evaluate(),ensure_ascii=False,indent=2))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--chinese", action="store_true")
+    args = parser.parse_args()
+    memory = None
+    if args.chinese:
+        from intentos import ChineseEditModel
+        memory = ScopeMem(edit_provider=EnglishEditModel(), chinese_provider=ChineseEditModel())
+    print(json.dumps(evaluate(memory),ensure_ascii=False,indent=2))

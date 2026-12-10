@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "intentos-scopemem"
-version = "0.8.0"
+version = "0.9.0a1"
 description = "Scoped natural-language corrections for coding agents"
 requires-python = ">=3.12"
 dependencies = ["pydantic>=2.10,<3", "SQLAlchemy>=2.0,<3"]

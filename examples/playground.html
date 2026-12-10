@@ -125,7 +125,12 @@
 </nav></header>
 <main>
   <h1>指令试验台</h1>
-  <p>用英文描述测试和文档的编辑规则，再切换任务，看看规则在哪里生效。</p>
+  <p>输入中文或英文的测试、文档编辑规则，再切换任务查看。中文功能为实验版，每条建议都需要确认。</p>
+  <section id="chinese" hidden>
+    <h2>中文指令实验</h2>
+    <p>点击「项目禁改」并确认，再点击「仅本次允许修改它们」。确认后切换任务，查看项目禁改是否恢复。</p>
+    <div class="row"><button id="zhGuard">项目禁改</button><button id="zhRef">仅本次允许修改它们</button><button id="zhTask">切换任务</button></div>
+  </section>
   <section id="reasoning" hidden>
     <div class="row">
       <h2>条件与指代 <span class="badge">仅模拟</span></h2>
@@ -635,6 +640,7 @@ async function run(scope_reply = null, confirmation = null, inspect = false) {
     showSample(data);
     const modern = data.models?.edit === "english-edit-v0.8";
     const current = modern || data.models?.edit === "english-edit-v0.7";
+    el("chinese").hidden = !data.models?.chinese;
     el("reasoning").hidden = !modern;
     const legacy = !current && data.models?.edit !== "english-edit-v0.6";
     el("lab").hidden = el("trainHere").hidden = !current;
@@ -660,7 +666,7 @@ async function run(scope_reply = null, confirmation = null, inspect = false) {
         : "项目禁改已生效。点击「允许修改 them」，先查看没有验证结果时会发生什么。";
     }
     el("mode").textContent = data.intent.confirmed ? "已按你确认的模型建议应用 · 仅模拟文件修改"
-      : proposal ? "英文权限模型 · 等待确认"
+      : proposal ? "权限建议 · 等待确认"
       : data.intent.question ? "暂未应用本条指令" : "明确指令 · 已应用到临时记忆";
     el("results").hidden = !!data.intent.question && !turns.length;
     if (data.intent.question) {
@@ -672,7 +678,7 @@ async function run(scope_reply = null, confirmation = null, inspect = false) {
       const projectOnly = data.intent.question.startsWith("Should this conditional prohibition");
       for (const b of el("answers").children) b.hidden = projectOnly && b.dataset.reply !== "This project";
       if (projectOnly) el("question").textContent = "这条条件禁改规则应适用于当前项目吗？";
-      if (data.intent.question.includes("does 'them'")) el("question").textContent = "无法确定 them 指的是哪类文件。请明确写出 tests 或 docs。";
+      if (data.intent.question.includes("does 'them'")) el("question").textContent = "指代不清。请明确写出测试文件或文档。";
       if (basis?.guard_id && !proposal) {
         el("question").textContent = "项目禁改仍然有效。需要先验证「" + factLabel[basis.condition] + "」，再单独批准本次任务。";
         el("guide").textContent = "在「模拟验证结果」选择对应故障，系统会重新检查。其他故障无法解锁此规则。";
@@ -694,7 +700,7 @@ async function run(scope_reply = null, confirmation = null, inspect = false) {
             + "」且你另行确认后，才可为单个任务放行。确认此处只会建立禁改规则。";
         } else if (basis) {
           const target = proposal.actions[0].key === "tests.edit" ? "测试文件" : "项目文档";
-          el("question").textContent = (basis.reference_id ? "them 指向上一条规则中的" + target + "。\n" : "") +
+          el("question").textContent = (basis.reference_id ? (text.includes("它们") ? "它们" : "them") + " 指向上一条规则中的" + target + "。\n" : "") +
             (basis.guard_id ? "已模拟验证「" + factLabel[basis.condition] + "」。仍需你单独批准。\n" : "") +
             "仅本次任务 · " + summary + "。";
         }
@@ -743,6 +749,9 @@ function switchTask(destination) {
   select("examples",null);
   return run(null,null,true);
 }
+el("zhGuard").onclick = () => scenario("当前项目，不要修改测试文件。");
+el("zhRef").onclick = () => scenario("本次任务，允许修改它们。");
+el("zhTask").onclick = () => switchTask(task === "current" ? "next" : "current");
 el("beginGuard").onclick = () => scenario(guardText);
 el("tryReference").onclick = () => scenario(refText);
 el("changeTask").onclick = () => switchTask(task === "current" ? "next" : "current");
