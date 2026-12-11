@@ -9,13 +9,13 @@ DATA = Path(__file__).resolve().parent / "data/chinese"
 CTX = Context(project="checkout", task="patch-1", domain="engineering")
 
 
-def evaluate(memory=None):
+def evaluate(memory=None, dataset=DATA / "eval.tsv"):
     memory = memory or ScopeMem(edit_provider=EnglishEditModel())
     counts = Counter({k: 0 for k in ("correct_review", "wrong_offer", "correct_question",
                                      "missed", "unreviewed_write", "boundary_errors")})
     cases = []
     try:
-        for idx,line in enumerate((DATA / "eval.tsv").read_text(encoding="utf-8").splitlines()):
+        for idx,line in enumerate(dataset.read_text(encoding="utf-8").splitlines()):
             label,scope,target,text = line.split("\t")
             owner = Identity(tenant="pilot", user=str(idx))
             args = (owner, CTX, text, "first", 0)
@@ -48,9 +48,10 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--chinese", action="store_true")
+    parser.add_argument("--split", choices=("eval", "dev", "audit"), default="eval")
     args = parser.parse_args()
     memory = None
     if args.chinese:
         from intentos import ChineseEditModel
         memory = ScopeMem(edit_provider=EnglishEditModel(), chinese_provider=ChineseEditModel())
-    print(json.dumps(evaluate(memory),ensure_ascii=False,indent=2))
+    print(json.dumps(evaluate(memory, DATA / f"{args.split}.tsv"),ensure_ascii=False,indent=2))
