@@ -10,30 +10,65 @@ from .types import Context, EditAction, EditProposal, Intent, Scope
 LABELS = ("allow", "deny", "unknown")
 CJK = re.compile(r"[\u3400-\u9fff]")
 TARGET = re.compile(r"说明文档|项目文档|文档|单元测试|测试用例|测试文件|测试")
-SCOPE = re.compile(r"^(?:在)?(?:(?P<task>(?:仅限?|只限)?(?:本次|这次|当前|这个)(?:任务|补丁))|"
-                   r"(?P<project>(?:本|这个|当前)(?:项目|仓库)))(?:中|里)?[,、]?")
+TASK_NAME = r"(?:本次|这次|当前|这个|该)(?:任务|补丁)"
+PROJECT_NAME = r"(?:本|这个|当前|该)(?:项目|仓库)"
+QUALIFIER = r"(?:仅限?|只限|限于)?"
+SCOPE_NAME = rf"{QUALIFIER}(?:(?P<task>{TASK_NAME})|(?P<project>{PROJECT_NAME}))"
+PREFIX_SCOPE = re.compile(rf"^(?:在)?{SCOPE_NAME}(?:中|里)?(?:的)?\s*[,、]?\s*")
+ABOUT_SCOPE = re.compile(rf"^就{SCOPE_NAME}而言\s*,?\s*")
+SUFFIX_SCOPE = re.compile(rf"\s*,\s*{SCOPE_NAME}$")
+THIS_TIME = re.compile(r"^就这次而言\s*,?\s*")
+
 VERB = r"(?:修改|更改|编辑|更新|改动|调整|改|动|碰)"
-ALLOW = r"(?:可以|可|允许|准许|同意|许可)"
-DENY = r"(?:不要|不许|不能|不准|不得|禁止|不可|不允许|不可以|请勿|别)"
-PREFIX = r"(?:我)?(?:请)?(?:先)?"
-REVIEW_PATTERNS = {label: re.compile(
-    rf"{PREFIX}(?:{op})(?:你)?(?:直接|按需|再)?{VERB}X|X(?:{op})(?:直接|按需)?{VERB}"
-    + (r"|(?:请)?(?:保持|保留)X(?:不变|原样)|X(?:保持|保留)(?:不变|原样)" if label == "deny" else "")
-) for label, op in [("allow", ALLOW), ("deny", DENY)]}
+ALLOW = r"(?:可以|允许|准许|同意|许可|可)"
+DENY = r"(?:不要|不许|不能|不准|不得|禁止|不可以|不可|不允许|请勿|别|不)"
+MODIFIER = r"(?:直接|按需|再)?"
+ALLOW_PATTERNS = (
+    rf"(?:我|你)?(?:请)?(?:先)?{ALLOW}(?:你)?{MODIFIER}{VERB}X",
+    rf"X{ALLOW}{MODIFIER}{VERB}",
+    rf"X(?:随你|尽管|放开|放手){VERB}(?:吧)?",
+    rf"(?:你)?{VERB}X(?:没问题|我没意见)",
+    rf"我不反对你{VERB}X",
+)
+DENY_PATTERNS = (
+    rf"(?:我)?(?:请)?(?:先|暂时)?{DENY}(?:你)?{MODIFIER}{VERB}X",
+    rf"X(?:请)?(?:先|一律|谁也|谁都|都)?{DENY}{MODIFIER}{VERB}",
+    r"(?:请)?(?:保持|保留)X(?:不变|原样)",
+    r"X(?:请)?(?:先)?(?:保持|保留)(?:不变|原样)",
+)
+REVIEW_PATTERNS = {
+    "allow": re.compile("|".join(ALLOW_PATTERNS)),
+    "deny": re.compile("|".join(DENY_PATTERNS)),
+}
 
 
 def normalized(text: str) -> str:
     return unicodedata.normalize("NFKC", text).strip().removesuffix("。").strip()
 
 
+def _scope_and_body(value: str):
+    for pattern in (ABOUT_SCOPE, PREFIX_SCOPE):
+        match = pattern.match(value)
+        if match:
+            scope = Scope.TASK if match["task"] else Scope.PROJECT
+            return scope, value[match.end():]
+    match = THIS_TIME.match(value)
+    if match:
+        return Scope.TASK, value[match.end():]
+    match = SUFFIX_SCOPE.search(value)
+    if match:
+        scope = Scope.TASK if match["task"] else Scope.PROJECT
+        return scope, value[:match.start()]
+    return None, value
+
+
 def parts(text: str):
-    value = normalized(text)
-    match = SCOPE.match(value)
-    body = value[match.end():] if match else value
+    scope, body = _scope_and_body(normalized(text))
     targets = TARGET.findall(body)
-    key = ("docs.edit" if "文档" in targets[0] else "tests.edit") if len(targets) == 1 else None
-    return (Scope.TASK if match and match["task"] else Scope.PROJECT if match else None,
-            key, TARGET.sub("X", body))
+    key = None
+    if len(targets) == 1:
+        key = "docs.edit" if "文档" in targets[0] else "tests.edit"
+    return scope, key, TARGET.sub("X", body)
 
 
 def features(text: str):
