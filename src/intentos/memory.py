@@ -9,6 +9,7 @@ from sqlalchemy import (JSON, Column, Integer, MetaData, String, Table, UniqueCo
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.pool import StaticPool
 
+from .chinese import CJK, ChineseEditModel, task_reference
 from .compiler import EditProvider, ExplicitScope, ScopeProvider, compile_intent, reference_value
 from .types import (Condition, Context, Contract, EditAction, EditProposal, Identity,
                     Intent, ReviewBasis, Rule, Scope)
@@ -41,7 +42,8 @@ def conditions(scope: Scope, context: Context) -> dict[str, str]:
 class ScopeMem:
     def __init__(self, url: str = "sqlite://", provider: ScopeProvider | None = None,
                  *, edit_provider: EditProvider | None = None,
-                 evidence_provider: EvidenceProvider | None = None):
+                 evidence_provider: EvidenceProvider | None = None,
+                 chinese_provider: ChineseEditModel | None = None):
         options = {}
         if url in {"sqlite://", "sqlite:///:memory:"}:
             options = {"poolclass": StaticPool, "connect_args": {"check_same_thread": False}}
@@ -49,10 +51,13 @@ class ScopeMem:
         self.engine = create_engine(url, **options)
         metadata.create_all(self.engine)
         self.provider = provider or ExplicitScope()
+        self.chinese_provider = chinese_provider
         self.edit_provider = edit_provider
         self.evidence_provider = evidence_provider
 
     def compile(self, text: str, context: Context, *, scope_reply: str | None = None) -> Intent:
+        if self.chinese_provider and CJK.search(text):
+            return self.chinese_provider.compile(text, context, scope_reply=scope_reply)
         return compile_intent(text, context, self.provider, scope_reply=scope_reply,
                               edit_provider=self.edit_provider)
 
@@ -127,6 +132,8 @@ class ScopeMem:
 
     def _review_context(self, who, context, intent, expected, scope_reply):
         ref = reference_value(intent.source) if self.edit_provider and scope_reply is None else None
+        if self.chinese_provider and scope_reply is None and CJK.search(intent.source):
+            ref = task_reference(intent.source)
         if ref is None and intent.question and not intent.proposal:
             return intent
         with self._lock, self.engine.connect() as conn:

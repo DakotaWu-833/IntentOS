@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.9.0 — Reviewed Mandarin edit permissions
+
+The playground now accepts Mandarin permissions and prohibitions for tests and documentation. The current task or project can appear before the instruction or after a comma. Every proposed change requires confirmation. A task-only reference to “它们” resolves to one applicable target from the preceding committed instruction and follows the same evidence and scope checks as an English exception.
+
+Four rounds of hard-example mining produced a selected classifier trained on 534 clauses. On 48 newly reserved project-authored instructions, correct review proposals rose from 3 to 20 of 24 actionable cases. All 24 clarification cases prompted questions. The four remaining misses are included in the [evaluation](research/CHINESE_V09.md). In the playground choose **查看中文评测** to inspect all 48 outcomes.
+
 ## v0.8.0 — English permission learning and conditional task approvals
 
 A project prohibition can now require a verified implementation failure or failing tests and a separate approval for each task exception. The playground demonstrates reference resolution, evidence withdrawal and task switching. Local learning trials now check 1,098 fixed cases and earlier accepted labels.
