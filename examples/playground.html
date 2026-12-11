@@ -121,13 +121,13 @@
 </style>
 <header><nav>
   <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>IntentOS <span id="status">连接中</span></div>
-  <div class="options"><a href="/evaluation" target="_blank" rel="noopener">评测回放 ↗</a>　<a href="/docs" target="_blank" rel="noopener">API 文档 ↗</a></div>
+  <div class="options"><a href="/evaluation" target="_blank" rel="noopener">英文评测 ↗</a>　<a href="/docs" target="_blank" rel="noopener">API 文档 ↗</a></div>
 </nav></header>
 <main>
   <h1>指令试验台</h1>
-  <p>输入中文或英文的测试、文档编辑规则，再切换任务查看。中文功能为实验版，每条建议都需要确认。</p>
+  <p>输入中文或英文的测试、文档编辑规则，再切换任务查看。中文建议需要逐条确认。</p>
   <section id="chinese" hidden>
-    <h2>中文指令实验</h2>
+    <div class="row"><h2>中文指令</h2><a href="/evaluation/chinese" target="_blank" rel="noopener">查看中文评测 ↗</a></div>
     <p>点击「项目禁改」并确认，再点击「仅本次允许修改它们」。确认后切换任务，查看项目禁改是否恢复。</p>
     <div class="row"><button id="zhGuard">项目禁改</button><button id="zhRef">仅本次允许修改它们</button><button id="zhTask">切换任务</button></div>
   </section>
@@ -749,7 +749,7 @@ function switchTask(destination) {
   select("examples",null);
   return run(null,null,true);
 }
-el("zhGuard").onclick = () => scenario("当前项目，不要修改测试文件。");
+el("zhGuard").onclick = () => scenario("本项目的测试文件一律不动。");
 el("zhRef").onclick = () => scenario("本次任务，允许修改它们。");
 el("zhTask").onclick = () => switchTask(task === "current" ? "next" : "current");
 el("beginGuard").onclick = () => scenario(guardText);

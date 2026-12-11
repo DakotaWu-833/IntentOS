@@ -1,6 +1,6 @@
 # Mandarin edit-permission pilot · 0.9.0a1
 
-This is an experimental branch. Use the playground or opt in with `ScopeMem(chinese_provider=ChineseEditModel())`. English remains independently configurable. The classifier distinguishes permissions, prohibitions and unclear statements about tests and documentation. Every Chinese proposal requires review. The only accepted scopes are the current project and current task.
+This page records the original alpha experiment at `45ab545`. The follow-up and current reproduction commands are in the [v0.9 evaluation](CHINESE_V09.md). Use the playground or opt in with `ScopeMem(chinese_provider=ChineseEditModel())`. English remains independently configurable. The classifier distinguishes permissions, prohibitions and unclear statements about tests and documentation. Every Chinese proposal requires review. The only accepted scopes are the current project and current task.
 
 ## Experiment and results
 
@@ -21,7 +21,7 @@ Turn on continuous preview with **项目禁改** in the Chinese section. Confirm
 
 ## Reproduce
 
-Use the Python 3.12 development installation from the README.
+Run these historical commands in a checkout of `45ab545` with its Python 3.12 development installation.
 
 ```sh
 out=$(mktemp -d)

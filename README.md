@@ -2,9 +2,9 @@
 
 IntentOS compiles English user corrections into scoped, verifiable contracts for AI agents. **ScopeMem** updates and retrieves only the preferences applicable to a task. The first host is a coding agent.
 
-## Chinese experimental preview
+## Mandarin task and project permissions
 
-The 0.9.0a1 preview accepts task and project permissions for tests and documentation in Mandarin. Try “当前项目，不要修改测试文件。”, confirm it, then try “本次任务，允许修改它们。” The second instruction requires a separate confirmation. The [pilot report](research/CHINESE_PILOT.md) gives the results on 36 reserved examples and the remaining limitations.
+Use “本项目的测试文件一律不动。” to propose a project prohibition. After confirming it, try “本次任务，允许修改它们。” to review a task-only exception. The playground enables Mandarin by default. SDK callers can opt in with `ScopeMem(chinese_provider=ChineseEditModel())`. The [v0.9 evaluation](research/CHINESE_V09.md) includes a 48-instruction audit and the four actionable instructions that still prompted questions.
 
 ## Run locally
 
@@ -130,7 +130,7 @@ The playground simulates checks and file changes. For the trusted host evidence 
 
 ### Try multiple learning rounds
 
-If the default port is in use, run `python -m uvicorn examples.playground:app --host 127.0.0.1 --port 8769` and open [the alternate playground](http://127.0.0.1:8769/). Look for **本地运行 · v0.8.0**.
+If the default port is in use, run `python -m uvicorn examples.playground:app --host 127.0.0.1 --port 8769` and open [the alternate playground](http://127.0.0.1:8769/). Look for **本地运行 · v0.9.0**.
 
 1. Select **试跑示例训练**. Review the before and after decisions, then click **试用本轮**. The playground tests a different wording, “For this task, I veto updates to the docs.” Expect a proposed task prohibition.
 2. Select **试跑第二组示例** and **试用本轮**. A new sentence about changing tests should produce a project permission. You can leave both suggestions unconfirmed.

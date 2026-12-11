@@ -100,6 +100,11 @@ def evaluation():
     return FileResponse(Path(__file__).resolve().parents[1] / "research/results/IntentOS-v0.8.0.html")
 
 
+@app.get("/evaluation/chinese", include_in_schema=False)
+def chinese_evaluation():
+    return FileResponse(Path(__file__).resolve().parents[1] / "research/results/IntentOS-v0.9.0-zh.html")
+
+
 @app.post("/preview")
 def preview(request: Preview):
     """Replay only this tab's supplied history into an isolated temporary store."""
@@ -142,7 +147,7 @@ def preview(request: Preview):
             views[name] = {"context": context, "contract": contract, "checks": checks}
         return {"version": version("intentos-scopemem"), "intent": intent,
                 "inspection": request.inspect_only, "task": request.task,
-                "models": {"chinese": "zh-edit-pilot-1", "edit": "english-edit-v0.8", "scope": "english-scope-v0.2" if SCOPES else None},
+                "models": {"chinese": "zh-edit-v0.9", "edit": "english-edit-v0.8", "scope": "english-scope-v0.2" if SCOPES else None},
                 "learning_round": len(request.rounds), "revision": revision, "views": views, "feedback_clause": None if request.inspect_only else feedback_clause(request.text)}
     except RevisionConflict as exc:
         raise HTTPException(409, str(exc)) from exc

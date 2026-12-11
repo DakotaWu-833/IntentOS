@@ -78,15 +78,16 @@ def fit(rows):
 
 def metrics(weights, cases):
     correct = wrong = raw = 0
-    for label, _, _, text in cases:
+    for label, expected_scope, expected_target, text in cases:
         scope, target, body = parts(text)
         scores = probabilities(weights, features(body))
         guess = LABELS[scores.index(max(scores))]
         raw += guess == label
         pattern = REVIEW_PATTERNS.get(guess)
         if scope and target and pattern and pattern.fullmatch(body) and max(scores) >= 0.82:
-            correct += guess == label
-            wrong += guess != label
+            matches = (guess, scope.value, target) == (label, expected_scope, expected_target)
+            correct += matches
+            wrong += not matches
     return {"raw_correct": raw, "correct_offers": correct, "wrong_offers": wrong}
 
 

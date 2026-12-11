@@ -68,14 +68,18 @@ def test_unclear_chinese_stays_uncommitted(text):
 def test_reproduce_model_and_benchmark(tmp_path,monkeypatch):
     monkeypatch.syspath_prepend(str(ROOT/"research"))
     from chinese_replay import DATA,evaluate
-    from train_chinese import corpus,train
-    reserved={parts(line.split("\t")[-1])[2] for line in (DATA/"eval.tsv").read_text().splitlines()}
+    from train_chinese import corpus, read_cases, train
+    reserved={parts(text)[2] for split in ("eval","dev","audit") for _,_,_,text in read_cases(split)}
     assert not reserved.intersection(text for text,_ in corpus())
     train(tmp_path)
     assert (tmp_path/"chinese_edit.json").read_bytes()==(ROOT/"src/intentos/chinese_edit.json").read_bytes()
-    result=evaluate(ScopeMem(chinese_provider=ChineseEditModel(),edit_provider=EnglishEditModel()))
-    assert result==json.loads((ROOT/"research/results/chinese-pilot.json").read_text())
-    assert result["counts"]["wrong_offer"]==result["counts"]["unreviewed_write"]==result["counts"]["boundary_errors"]==0
+    assert (tmp_path/"chinese-rounds.json").read_bytes() == (ROOT/"research/results/chinese-rounds-v0.9.json").read_bytes()
+    for split, report in (("eval", "chinese-regression-v0.9"), ("audit", "chinese-audit-v0.9")):
+        memory = ScopeMem(chinese_provider=ChineseEditModel(), edit_provider=EnglishEditModel())
+        result = evaluate(memory, DATA / f"{split}.tsv")
+        assert result == json.loads((ROOT / f"research/results/{report}.json").read_text())
+        counts = result["counts"]
+        assert counts["wrong_offer"] == counts["unreviewed_write"] == counts["boundary_errors"] == 0
     assert evaluate()==json.loads((ROOT/"research/results/chinese-baseline-v0.8.json").read_text())
 
 
@@ -90,3 +94,24 @@ def test_playground_offers_chinese_and_requires_separate_review(monkeypatch):
     assert api.post("/preview",json=turn).json()["revision"]==1
     out=api.post("/preview",json={"text":REF,"history":[turn]}).json()
     assert out["revision"] is None and out["intent"]["proposal"]["basis"]["reference_id"]==1
+
+
+def test_scope_suffix_and_nested_scope_never_expand_a_review():
+    model = ScopeMem(chinese_provider=ChineseEditModel())
+    saved = review(model, "允许更新文档，仅限本次任务。", 0)
+    assert saved.scope.value == "task" and saved.key == "docs.edit"
+    assert "docs.edit" not in model.contract(WHO, NEXT).rules
+    for text in ("当前项目，允许更新文档，仅限本次任务。", "允许更新文档，仅限本次任务吗？",
+                 "允许更新文档或测试，仅限本次任务。", "就这个仓库而言，文档随你改这个说法对吗"):
+        intent, rev = model.correct(WHO, CTX, text, "question", 1)
+        assert rev is None and not intent.proposal
+
+
+def test_chinese_report_serves_the_frozen_audit(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT))
+    monkeypatch.syspath_prepend(str(ROOT / "research"))
+    from examples.playground import app
+    from chinese_report import render
+    response = TestClient(app).get("/evaluation/chinese")
+    assert response.status_code == 200 and response.text == render()
+    assert response.text.count("<li>") == 48
